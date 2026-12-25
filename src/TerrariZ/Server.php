@@ -46,7 +46,7 @@ class Server
     /** @var array<int, int> socketId => total queued section frames for current batch */
     private array $sectionTotals = [];
 
-    /** @var array<int, bool> socketId => whether status-clear + Packet 49 were sent for current batch */
+    /** @var array<int, bool> socketId => whether status-clear was sent for current batch */
     private array $sectionsCompletedSent = [];
 
     /** @var array<int, bool> socketId => whether spawn/completion was sent */
@@ -173,6 +173,7 @@ class Server
                     $this->sectionFrameQueues[$id] = [];
                     $this->sectionTotals[$id] = 0;
                     $this->sectionsCompletedSent[$id] = false;
+                    $this->spawnSent[$id] = false;
                     $this->dumpedFirstSection[$id] = false;
                     Logger::log('info', "New Client Joining (socket {$id})");
                 }
@@ -220,6 +221,9 @@ class Server
                     continue;
                 }
                 $this->flushClientBuffer($id);
+                if (isset($this->clients[$id])) {
+                    $this->maybeSendSectionCompletion($id, $sock);
+                }
             }
         }
     }
@@ -319,7 +323,6 @@ class Server
                     }
                 }
 
-                $this->maybeSendSectionCompletion($id, $sock);
                 continue;
             }
 
@@ -351,8 +354,6 @@ class Server
                     Logger::log('debug', "Queued {$count11} Packet 11 section frames into write buffer for socket {$id}");
                 }
             }
-
-            $this->maybeSendSectionCompletion($id, $sock);
         }
         unset($queue);
     }
@@ -377,13 +378,8 @@ class Server
 
         $this->sectionsCompletedSent[$id] = true;
 
-        // Clear status overlay once Packet 10 + Packet 11 are queued for flush
-        StatusPacket::send($sock, $this, 0, '', 0, false);
-
-        // Nudge client completion/spawn state with Packet 49 (slot byte)
-        $rawSlot = isset($this->players[$id]) ? (int) ($this->players[$id]->getId() ?? 0) : 0;
-$slot = max(0, min(254, $rawSlot));
-Packet::writePacket($sock, 49, chr($slot), $this, false);
+        // Clear status overlay only after all Packet 10 + Packet 11 bytes have drained
+        StatusPacket::send($sock, $this, 0, '', 0, true);
     }
 
     public function flushClientBuffer(int $id): void
