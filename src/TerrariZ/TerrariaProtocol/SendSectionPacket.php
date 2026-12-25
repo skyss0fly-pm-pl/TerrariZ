@@ -7,17 +7,19 @@ use TerrariZ\World\World;
 
 class SendSectionPacket
 {
+    public const ID = 10;
+
     public static function encodeFrame(
         World $world,
         int $startX,
         int $startY,
         int $width,
         int $height,
-        bool $compressed = true
+        bool $compressed = false
     ): ?string {
         $payload = $world->buildSectionPayload($startX, $startY, $width, $height, $compressed);
         try {
-            return Packet::encode(10, $payload);
+            return Packet::encode(self::ID, $payload);
         } catch (\OverflowException $e) {
             Logger::log('warning', $e->getMessage() . " at ({$startX},{$startY} {$width}x{$height})");
             return null;
@@ -32,7 +34,7 @@ class SendSectionPacket
         int $width,
         int $height,
         Server $server,
-        bool $compressed = true,
+        bool $compressed = false,
         bool $flushNow = false
     ): void {
         $frame = self::encodeFrame($world, $startX, $startY, $width, $height, $compressed);
