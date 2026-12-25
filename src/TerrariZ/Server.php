@@ -37,6 +37,9 @@ class Server
     /** @var array<int, array<int, string>> socketId => encoded Packet 10 frames */
     private array $sectionQueues = [];
 
+    /** @var array<int, int> socketId => total queued section frames for current batch */
+    private array $sectionTotals = [];
+
     /** @var array<int, bool> socketId => whether spawn/completion was sent */
     private array $spawnSent = [];
 
@@ -69,6 +72,14 @@ class Server
         }
 
         return $config;
+    }
+
+    private function socketId($clientSocket): int
+    {
+        if (is_resource($clientSocket) && function_exists('get_resource_id')) {
+            return get_resource_id($clientSocket);
+        }
+        return (int) $clientSocket;
     }
 
     public function start(): void
@@ -129,11 +140,12 @@ class Server
                         }
                     }
 
-                    $id = (int) $conn;
+                    $id = $this->socketId($conn);
                     $this->clients[$id] = $conn;
                     $this->readBuffers[$id] = '';
                     $this->writeBuffers[$id] = '';
                     $this->sectionQueues[$id] = [];
+                    $this->sectionTotals[$id] = 0;
                     Logger::log('info', "New Client Joining (socket {$id})");
                 }
             }
@@ -142,7 +154,7 @@ class Server
                 if ($sock === $this->serverSocket) {
                     continue;
                 }
-                $id = (int) $sock;
+                $id = $this->socketId($sock);
                 $chunk = @fread($sock, 65536);
 
                 if ($chunk === '' || $chunk === false) {
@@ -169,7 +181,7 @@ class Server
             $this->tickSectionStreaming(6, 524288);
 
             foreach ($write as $sock) {
-                $id = (int) $sock;
+                $id = $this->socketId($sock);
                 if (!isset($this->clients[$id])) {
                     continue;
                 }
@@ -180,7 +192,7 @@ class Server
 
     public function enqueueClientWrite($clientSocket, string $bytes, bool $flushNow = false): void
     {
-        $id = (int) $clientSocket;
+        $id = $this->socketId($clientSocket);
         if (!isset($this->clients[$id])) {
             return;
         }
@@ -193,10 +205,11 @@ class Server
     /** @param array<int, string> $frames */
     public function queueSectionFrames($clientSocket, array $frames): void
     {
-        $id = (int) $clientSocket;
-        if (!isset($this->clients[$id])) {
+        $id = $this->socketId($clientSocket);
+        if (!isset($this->clients[$id]) || $frames === []) {
             return;
         }
+        $this->sectionTotals[$id] = ($this->sectionTotals[$id] ?? 0) + count($frames);
         foreach ($frames as $frame) {
             $this->sectionQueues[$id][] = $frame;
         }
@@ -204,23 +217,33 @@ class Server
 
     public function hasPendingSections($clientSocket): bool
     {
-        return !empty($this->sectionQueues[(int) $clientSocket]);
+        return !empty($this->sectionQueues[$this->socketId($clientSocket)]);
     }
 
     public function markSpawnSent($clientSocket): void
     {
-        $this->spawnSent[(int) $clientSocket] = true;
+        $this->spawnSent[$this->socketId($clientSocket)] = true;
     }
 
     public function isSpawnSent($clientSocket): bool
     {
-        return $this->spawnSent[(int) $clientSocket] ?? false;
+        return $this->spawnSent[$this->socketId($clientSocket)] ?? false;
     }
 
     private function tickSectionStreaming(int $maxSectionsPerClient, int $maxBytesPerClient): void
     {
         foreach ($this->sectionQueues as $id => &$queue) {
-            if (empty($queue) || !isset($this->clients[$id])) {
+            if (!isset($this->clients[$id])) {
+                unset($this->sectionQueues[$id], $this->sectionTotals[$id]);
+                continue;
+            }
+
+            if (empty($queue)) {
+                if (($this->sectionTotals[$id] ?? 0) > 0) {
+                    $total = $this->sectionTotals[$id];
+                    unset($this->sectionTotals[$id]);
+                    Logger::log('debug', "Finished queuing {$total} section frames for socket {$id}");
+                }
                 continue;
             }
 
@@ -236,6 +259,12 @@ class Server
                 $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . $frame;
                 $bufLen += strlen($frame);
                 $sent++;
+            }
+
+            if (empty($queue) && ($this->sectionTotals[$id] ?? 0) > 0) {
+                $total = $this->sectionTotals[$id];
+                unset($this->sectionTotals[$id]);
+                Logger::log('debug', "Finished queuing {$total} section frames for socket {$id}");
             }
         }
         unset($queue);
@@ -278,13 +307,14 @@ class Server
             $this->readBuffers[$id],
             $this->writeBuffers[$id],
             $this->sectionQueues[$id],
+            $this->sectionTotals[$id],
             $this->spawnSent[$id]
         );
     }
 
     public function addPlayer($clientSocket, Player $player): void
     {
-        $sockId = (int) $clientSocket;
+        $sockId = $this->socketId($clientSocket);
 
         if (isset($this->players[$sockId])) {
             $existing = $this->players[$sockId];
@@ -301,8 +331,8 @@ class Server
     }
 
     public function getPlayers(): array { return array_values($this->players); }
-    public function getPlayerBySocket($clientSocket): ?Player { return $this->players[(int) $clientSocket] ?? null; }
-    public function removePlayerBySocket($clientSocket): void { unset($this->players[(int) $clientSocket]); }
+    public function getPlayerBySocket($clientSocket): ?Player { return $this->players[$this->socketId($clientSocket)] ?? null; }
+    public function removePlayerBySocket($clientSocket): void { unset($this->players[$this->socketId($clientSocket)]); }
     public function getWorld(): World { return $this->world; }
     public function getClientStream($player) { return $player->getSocket(); }
 
