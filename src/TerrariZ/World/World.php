@@ -1,16 +1,15 @@
 <?php
 namespace TerrariZ\World;
 
-use TerrariZ\TerrariaProtocol\Packet;
-
 class World
 {
+    public const SECTION_W = 200;
+    public const SECTION_H = 150;
+
     public int $width;
     public int $height;
-
     public int $spawnX;
     public int $spawnY;
-
     public int $worldSurface;
     public int $rockLayer;
 
@@ -19,22 +18,25 @@ class World
     public bool $bloodMoon = false;
     public bool $eclipse = false;
     public int $moonPhase = 0;
-
     public int $worldId;
     public string $name;
     public string $uuid;
     public int $generatorVersion = 1;
-
     public int $moonType = 0;
     public int $treeBG = 0;
     public int $corruptBG = 0;
     public int $jungleBG = 0;
     public int $snowBG = 0;
 
-    /** @var array<int,array<int,Tile>> */
-    public array $tiles = [];
+    /** @var \SplFixedArray<int> active flag (0/1) */
+    public \SplFixedArray $active;
+    /** @var \SplFixedArray<int> tile type (uint16) */
+    public \SplFixedArray $type;
 
-    public function __construct(int $width, int $height, string $name = "TerrariZ World")
+    /** @var array<string, string> cacheKey => compressed payload */
+    private array $sectionCache = [];
+
+    public function __construct(int $width, int $height, string $name = 'TerrariZ World')
     {
         $this->width = $width;
         $this->height = $height;
@@ -42,78 +44,77 @@ class World
 
         $this->spawnX = intdiv($width, 2);
         $this->spawnY = intdiv($height, 2);
-
         $this->worldSurface = intdiv($height, 2);
         $this->rockLayer = $this->worldSurface + 200;
 
-        $this->worldId = random_int(1, PHP_INT_MAX);
+        $this->worldId = random_int(1, 2147483647);
         $this->uuid = random_bytes(16);
+
+        $count = $width * $height;
+        $this->active = new \SplFixedArray($count);
+        $this->type = new \SplFixedArray($count);
     }
 
-    public function getTile(int $x, int $y): Tile
+    public function setTile(int $x, int $y, bool $active, int $type = 0): void
     {
-        return $this->tiles[$x][$y] ??= new Tile();
+        if ($x < 0 || $y < 0 || $x >= $this->width || $y >= $this->height) {
+            return;
+        }
+        $idx = $y * $this->width + $x;
+        $this->active[$idx] = $active ? 1 : 0;
+        $this->type[$idx] = $active ? $type : 0;
+        $this->invalidateSectionAt($x, $y);
     }
 
-    public function getWidth(): int
+    public function invalidateSectionAt(int $x, int $y): void
     {
-        return $this->width;
+        $sx = intdiv($x, self::SECTION_W) * self::SECTION_W;
+        $sy = intdiv($y, self::SECTION_H) * self::SECTION_H;
+        foreach (array_keys($this->sectionCache) as $k) {
+            if (str_starts_with($k, "{$sx}:{$sy}:")) {
+                unset($this->sectionCache[$k]);
+            }
+        }
     }
 
-    public function getHeight(): int
+    public function getWidth(): int { return $this->width; }
+    public function getHeight(): int { return $this->height; }
+
+    public function buildSectionPayload(int $startX, int $startY, int $w, int $h, bool $compressed = true): string
     {
-        return $this->height;
-    }
+        $key = "{$startX}:{$startY}:{$w}:{$h}:" . ($compressed ? '1' : '0');
+        if (isset($this->sectionCache[$key])) {
+            return $this->sectionCache[$key];
+        }
 
-    /* ================================
-       SECTION SERIALIZATION (Packet 10)
-       ================================ */
+        $endX = min($this->width, $startX + $w);
+        $endY = min($this->height, $startY + $h);
+        $raw = '';
 
-    public function serializeTiles(int $startX, int $startY, int $w, int $h): string
-    {
-        $out = "";
-
-        for ($y = $startY; $y < $startY + $h; $y++) {
-            for ($x = $startX; $x < $startX + $w; $x++) {
-                $tile = $this->getTile($x, $y);
-                $out .= $tile->serialize(); // delegate to Tile encoder
+        for ($y = $startY; $y < $endY; $y++) {
+            $row = $y * $this->width;
+            for ($x = $startX; $x < $endX; $x++) {
+                $idx = $row + $x;
+                if (($this->active[$idx] ?? 0) === 1) {
+                    $raw .= "\x02" . pack('v', $this->type[$idx] ?? 0);
+                } else {
+                    $raw .= "\x00";
+                }
             }
         }
 
-        return $out;
-    }
+        $tileData = $compressed ? gzdeflate($raw, 1) : $raw;
+        $payload =
+            Packet::writeBool($compressed) .
+            Packet::writeInt32($startX) .
+            Packet::writeInt32($startY) .
+            Packet::writeInt16($w) .
+            Packet::writeInt16($h) .
+            $tileData .
+            Packet::writeInt16(0) . // chests
+            Packet::writeInt16(0) . // signs
+            Packet::writeInt16(0);  // tile entities
 
-    /* ================================
-       REGION QUERIES (empty OK)
-       ================================ */
-
-    public function getChestsInRegion(int $x, int $y, int $w, int $h): array
-    {
-        return [];
-    }
-
-    public function serializeChests(array $chests): string
-    {
-        return "";
-    }
-
-    public function getSignsInRegion(int $x, int $y, int $w, int $h): array
-    {
-        return [];
-    }
-
-    public function serializeSigns(array $signs): string
-    {
-        return "";
-    }
-
-    public function getTileEntitiesInRegion(int $x, int $y, int $w, int $h): array
-    {
-        return [];
-    }
-
-    public function serializeTileEntities(array $entities): string
-    {
-        return "";
+        return $this->sectionCache[$key] = $payload;
     }
 }
