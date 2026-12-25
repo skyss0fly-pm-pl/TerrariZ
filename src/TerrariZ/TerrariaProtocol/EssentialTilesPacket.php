@@ -2,80 +2,46 @@
 namespace TerrariZ\TerrariaProtocol;
 
 use TerrariZ\Server;
-use TerrariZ\Utils\Logger;
 
-class EssentialTilesPacket implements PacketInterface
+final class EssentialTilesPacket
 {
-    public const PACKET_ID = 8;
-
-    public function handle(array $data, $clientSocket, Server $server): void
+    public static function send($clientSocket, Server $server, int $spawnX, int $spawnY): void
     {
-        $pkt = new Packet($data['data']);
-        $player = $server->getPlayerBySocket($clientSocket);
-        if (!$player || $player->hasReceivedWorld()) {
-            return;
-        }
+        $world = $server->getWorld();
+        $width = $world->getWidth();
+        $height = $world->getHeight();
 
-        try {
-            $spawnX = $pkt->readInt32();
-            $spawnY = $pkt->readInt32();
-            $player->setReceivedWorld(true);
+        $clampedX = max(0, min($width - 1, $spawnX));
+        $clampedY = max(0, min($height - 1, $spawnY));
 
-            $world = $server->getWorld();
-            $width = $world->getWidth();
-            $height = $world->getHeight();
+        $prioX = max(0, min(max(0, $width - 200), intdiv($clampedX, 200) * 200));
+        $prioY = max(0, min(max(0, $height - 150), intdiv($clampedY, 150) * 150));
 
-            $secW = 200;
-            $secH = 150;
-            $cols = (int) ceil($width / $secW);
-            $rows = (int) ceil($height / $secH);
+        $prioW = min(200, $width - $prioX);
+        $prioH = min(150, $height - $prioY);
 
-            StatusPacket::send($clientSocket, $cols * $rows, 'Receiving world data', $server, true);
+        $ranges = [];
+        $frames = [];
 
-            $prioX = max(0, min((int) floor(($width - 1) / $secW) * $secW, (int) floor(max(0, $spawnX) / $secW) * $secW));
-            $prioY = max(0, min((int) floor(($height - 1) / $secH) * $secH, (int) floor(max(0, $spawnY) / $secH) * $secH));
+        $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, true);
+        $ranges[] = [$prioX, $prioY, $prioX + $prioW, $prioY + $prioH];
+        $server->enqueueClientWrite($clientSocket, $firstFrame, true);
 
-            // Priority 1: spawn section flushed immediately
-            SendSectionPacket::send(
-                $clientSocket,
-                $world,
-                $prioX,
-                $prioY,
-                min($secW, $width - $prioX),
-                min($secH, $height - $prioY),
-                $server,
-                true,
-                true
-            );
-
-            // Priority 2: remaining non-overlapping sections
-            $frames = [];
-            for ($sx = 0; $sx < $width; $sx += $secW) {
-                for ($sy = 0; $sy < $height; $sy += $secH) {
-                    if ($sx === $prioX && $sy === $prioY) {
-                        continue;
-                    }
-                    $frame = SendSectionPacket::encodeFrame(
-                        $world,
-                        $sx,
-                        $sy,
-                        min($secW, $width - $sx),
-                        min($secH, $height - $sy),
-                        true
-                    );
-                    if ($frame !== null) {
-                        $frames[] = $frame;
-                    }
+        for ($x = 0; $x < $width; $x += 200) {
+            for ($y = 0; $y < $height; $y += 150) {
+                if ($x === $prioX && $y === $prioY) {
+                    continue;
                 }
+                $w = min(200, $width - $x);
+                $h = min(150, $height - $y);
+                $frames[] = SendSectionPacket::encodeFrame($world, $x, $y, $w, $h, true);
+                $ranges[] = [$x, $y, $x + $w, $y + $h];
             }
-            $server->queueSectionFrames($clientSocket, $frames);
-
-            if (!$server->isSpawnSent($clientSocket)) {
-                $server->markSpawnSent($clientSocket);
-                CompleteConnectionAndSpawnPacket::send($clientSocket, $player, $server);
-            }
-        } catch (\Throwable $e) {
-            Logger::log('error', 'Failed parsing Packet 8: ' . $e->getMessage());
         }
+
+        if ($frames !== []) {
+            $server->queueSectionFrames($clientSocket, $frames);
+        }
+        $server->queueSectionFrames11($clientSocket, $ranges);
     }
 }
