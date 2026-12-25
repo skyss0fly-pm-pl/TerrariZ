@@ -1,17 +1,48 @@
 <?php
 namespace TerrariZ\TerrariaProtocol;
+
 use TerrariZ\Server;
-use TerrariZ\TerrariaProtocol\Packet;
-use TerrariZ\Utils\Logger;
-use TerrariZ\World\World;
 
-class SpawnPlayerPacket 
+final class SpawnPlayerPacket implements PacketInterface
 {
-    public static function send($client, World $world, Server $server): void
-    {
-        $payload  = pack('v', $world->spawnX);
-        $payload .= pack('v', $world->spawnY);
+    public const ID = 12;
 
-        Packet::writePacket($client, 11, $payload, $server);
+    public static function getId(): int
+    {
+        return self::ID;
+    }
+
+    public function handle(array $frame, $clientSocket, Server $server): void
+    {
+        $data = $frame['data'] ?? '';
+        if (strlen($data) < 10) {
+            return;
+        }
+
+        $reader = new Packet($data);
+        $playerId = $reader->readByte();
+        $spawnX = $reader->readInt16();
+        $spawnY = $reader->readInt16();
+        $respawnTimeRemaining = $reader->readInt32();
+        $spawnContext = $reader->readByte();
+
+        $player = $server->getPlayerBySocket($clientSocket);
+        if ($player !== null) {
+            $player->setPosition((float) $spawnX, (float) $spawnY);
+        }
+
+        if ($respawnTimeRemaining <= 0) {
+            $server->markSpawnSent($clientSocket);
+        }
+
+        // Echo Spawn Player [12] to other connected clients if needed
+        foreach ($server->getPlayers() as $other) {
+            $otherSock = $other->getSocket();
+            if ($otherSock !== $clientSocket && is_resource($otherSock)) {
+                Packet::writePacket($otherSock, self::ID, $data, $server, false);
+            }
+        }
+
+        unset($playerId, $spawnContext);
     }
 }
