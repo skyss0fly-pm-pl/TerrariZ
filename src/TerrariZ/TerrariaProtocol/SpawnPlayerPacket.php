@@ -28,21 +28,43 @@ final class SpawnPlayerPacket implements PacketInterface
 
         $player = $server->getPlayerBySocket($clientSocket);
         if ($player !== null) {
-            $player->setPosition((float) $spawnX, (float) $spawnY);
+            if (method_exists($player, 'setPosition')) {
+                $player->setPosition((float) $spawnX, (float) $spawnY);
+            }
+            if (method_exists($player, 'setSpawnContext')) {
+                $player->setSpawnContext($spawnContext);
+            }
         }
 
         if ($respawnTimeRemaining <= 0) {
             $server->markSpawnSent($clientSocket);
+
+            // Sync minimal stats to the spawning client so it exits the loading screen cleanly
+            $slotByte = chr($playerId & 0xFF);
+            Packet::writePacket($clientSocket, 14, $slotByte . Packet::writeBool(true), $server, false);
+            Packet::writePacket(
+                $clientSocket,
+                16,
+                Packet::writeInt16($playerId) . Packet::writeInt16(100) . Packet::writeInt16(100),
+                $server,
+                false
+            );
+            Packet::writePacket(
+                $clientSocket,
+                42,
+                Packet::writeInt16($playerId) . Packet::writeInt16(20) . Packet::writeInt16(20),
+                $server,
+                false
+            );
+            Packet::writePacket($clientSocket, 50, $slotByte . str_repeat("\x00", 44), $server, true);
         }
 
-        // Echo Spawn Player [12] to other connected clients if needed
+        // Echo Spawn Player [12] to other connected clients
         foreach ($server->getPlayers() as $other) {
-            $otherSock = $other->getSocket();
-            if ($otherSock !== $clientSocket && is_resource($otherSock)) {
+            $otherSock = method_exists($other, 'getSocket') ? $other->getSocket() : null;
+            if ($otherSock !== null && $otherSock !== $clientSocket && is_resource($otherSock)) {
                 Packet::writePacket($otherSock, self::ID, $data, $server, false);
             }
         }
-
-        unset($playerId, $spawnContext);
     }
 }
