@@ -112,13 +112,12 @@ class Server
             }
 
             $except = null;
-            $ready = @stream_select($read, $write, $except, 0, 50000); // 50ms tick
+            $ready = @stream_select($read, $write, $except, 0, 50000);
 
             if ($ready === false) {
                 continue;
             }
 
-            // 1. Accept new connections
             if (in_array($this->serverSocket, $read, true)) {
                 while ($conn = @stream_socket_accept($this->serverSocket, 0)) {
                     stream_set_blocking($conn, false);
@@ -139,7 +138,6 @@ class Server
                 }
             }
 
-            // 2. Read & dispatch packets
             foreach ($read as $sock) {
                 if ($sock === $this->serverSocket) {
                     continue;
@@ -168,10 +166,8 @@ class Server
                 }
             }
 
-            // 3. Stream budgeted world sections into write buffers
             $this->tickSectionStreaming(6, 524288);
 
-            // 4. Flush writable sockets
             foreach ($write as $sock) {
                 $id = (int) $sock;
                 if (!isset($this->clients[$id])) {
@@ -316,10 +312,6 @@ class Server
             return 1;
         }
         $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
-        return max($ids) + 1;
-    }
-}
-  $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
         return max($ids) + 1;
     }
 }
