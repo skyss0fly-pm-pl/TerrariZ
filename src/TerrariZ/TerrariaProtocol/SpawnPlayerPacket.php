@@ -12,19 +12,21 @@ final class SpawnPlayerPacket implements PacketInterface
         return self::ID;
     }
 
-    public function handle(array $frame, $clientSocket, Server $server): void
+    public function handle(array $packet, $clientSocket, Server $server): void
     {
-        $data = $frame['data'] ?? '';
-        if (strlen($data) < 10) {
+        $packetId = (int) ($packet['id'] ?? self::ID);
+        $payload  = (string) ($packet['data'] ?? '');
+
+        if (strlen($payload) < 10) {
             return;
         }
 
-        $reader = new Packet($data);
-        $playerId = $reader->readByte();
-        $spawnX = $reader->readInt16();
-        $spawnY = $reader->readInt16();
+        $reader = new Packet($payload);
+        $playerId             = $reader->readByte();
+        $spawnX               = $reader->readInt16();
+        $spawnY               = $reader->readInt16();
         $respawnTimeRemaining = $reader->readInt32();
-        $spawnContext = $reader->readByte();
+        $spawnContext         = $reader->readByte();
 
         $player = $server->getPlayerBySocket($clientSocket);
         if ($player !== null) {
@@ -39,7 +41,6 @@ final class SpawnPlayerPacket implements PacketInterface
         if ($respawnTimeRemaining <= 0) {
             $server->markSpawnSent($clientSocket);
 
-            // Sync minimal stats to the spawning client so it exits the loading screen cleanly
             $slotByte = chr($playerId & 0xFF);
             Packet::writePacket($clientSocket, 14, $slotByte . Packet::writeBool(true), $server, false);
             Packet::writePacket(
@@ -59,11 +60,10 @@ final class SpawnPlayerPacket implements PacketInterface
             Packet::writePacket($clientSocket, 50, $slotByte . str_repeat("\x00", 44), $server, true);
         }
 
-        // Echo Spawn Player [12] to other connected clients
         foreach ($server->getPlayers() as $other) {
             $otherSock = method_exists($other, 'getSocket') ? $other->getSocket() : null;
             if ($otherSock !== null && $otherSock !== $clientSocket && is_resource($otherSock)) {
-                Packet::writePacket($otherSock, self::ID, $data, $server, false);
+                Packet::writePacket($otherSock, $packetId, $payload, $server, false);
             }
         }
     }
