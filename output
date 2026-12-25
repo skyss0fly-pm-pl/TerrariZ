@@ -1,2 +1,2 @@
- $packetId = (int) ($packet['id'] ?? self::ID);
-        $payload  = (string) ($packet['data'] ?? '');
+ $packetId = (int) ($packet['id'] ?? 0);
+$payload  = (string) ($packet['data'] ?? '');
