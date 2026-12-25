@@ -31,11 +31,16 @@ final class EssentialTilesPacket implements PacketInterface
             }
         }
 
-        self::send($clientSocket, $server, $spawnX, $spawnY);
+        self::send($clientSocket, $server, $spawnX, $spawnY, false);
     }
 
-    public static function send($clientSocket, Server $server, int $spawnX, int $spawnY): void
-    {
+    public static function send(
+        $clientSocket,
+        Server $server,
+        int $spawnX,
+        int $spawnY,
+        bool $compressed = false
+    ): void {
         $world = $server->getWorld();
         $width = $world->getWidth();
         $height = $world->getHeight();
@@ -56,11 +61,8 @@ final class EssentialTilesPacket implements PacketInterface
         $frames = [];
         $sentImmediateSections = 0;
 
-        // Priority section is flushed immediately; count it toward the total section batch.
-        $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, true);
+        $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, $compressed);
         if ($firstFrame !== null) {
-            $server->enqueueClientWrite($clientSocket, $firstFrame, true);
-            $sentImmediateSections = 1;
             $ranges[] = [
                 $prioX,
                 $prioY,
@@ -77,7 +79,7 @@ final class EssentialTilesPacket implements PacketInterface
                 $w = min(self::SECTION_W, $width - $x);
                 $h = min(self::SECTION_H, $height - $y);
 
-                $frame = SendSectionPacket::encodeFrame($world, $x, $y, $w, $h, true);
+                $frame = SendSectionPacket::encodeFrame($world, $x, $y, $w, $h, $compressed);
                 if ($frame !== null) {
                     $frames[] = $frame;
                     $ranges[] = [
@@ -94,6 +96,12 @@ final class EssentialTilesPacket implements PacketInterface
         if ($totalRanges > 0) {
             StatusPacket::send($clientSocket, $server, $totalRanges, 'Receiving tile data', 0, false);
         }
+
+        if ($firstFrame !== null) {
+            $server->enqueueClientWrite($clientSocket, $firstFrame, true);
+            $sentImmediateSections = 1;
+        }
+
         if ($frames !== [] || $sentImmediateSections > 0) {
             $server->queueSectionFrames($clientSocket, $frames, $sentImmediateSections);
         }
