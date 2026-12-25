@@ -83,56 +83,52 @@ class World
     public function getHeight(): int { return $this->height; }
 
     public function buildSectionPayload(int $startX, int $startY, int $w, int $h, bool $compressed = true): string
-    {
-        $startX = max(0, min($this->width - 1, $startX));
-        $startY = max(0, min($this->height - 1, $startY));
-        $w = max(0, min($this->width - $startX, $w));
-        $h = max(0, min($this->height - $startY, $h));
+{
+    $startX = max(0, min($this->width - 1, $startX));
+    $startY = max(0, min($this->height - 1, $startY));
+    $w = max(0, min($this->width - $startX, $w));
+    $h = max(0, min($this->height - $startY, $h));
 
-        $key = "{$startX}:{$startY}:{$w}:{$h}:" . ($compressed ? '1' : '0');
-        if (isset($this->sectionCache[$key])) {
-            return $this->sectionCache[$key];
+    $tileStream = $this->encodeTileSectionStream($startX, $startY, $w, $h);
+
+    $usedCompressed = false;
+    $tileData = $tileStream;
+    if ($compressed) {
+        $deflated = gzdeflate($tileStream, 6);
+        if ($deflated !== false) {
+            $tileData = $deflated;
+            $usedCompressed = true;
         }
+    }
 
-        $tileStream = $this->encodeTileSectionStream($startX, $startY, $w, $h);
+    $payload =
+        Packet::writeBool($usedCompressed) .
+        Packet::writeInt32($startX) .
+        Packet::writeInt32($startY) .
+        Packet::writeInt16($w) .
+        Packet::writeInt16($h) .
+        $tileData .
+        Packet::writeInt16(0) . // chests
+        Packet::writeInt16(0) . // signs
+        Packet::writeInt16(0);  // tile entities
 
-        $usedCompressed = $compressed;
-        if ($compressed) {
-            $tileData = gzdeflate($tileStream, 6);
-            if ($tileData === false) {
-                $usedCompressed = false;
-                $tileData = $tileStream;
-            }
-        } else {
-            $tileData = $tileStream;
-        }
-
+    // TShock/Terraria uint16 packet length cap (65535 including 2-byte length + 1-byte ID)
+    if ($usedCompressed && (strlen($payload) + 3) > 65535) {
         $payload =
-            Packet::writeBool($usedCompressed) .
+            Packet::writeBool(false) .
             Packet::writeInt32($startX) .
             Packet::writeInt32($startY) .
             Packet::writeInt16($w) .
             Packet::writeInt16($h) .
-            $tileData .
-            Packet::writeInt16(0) . // chests
-            Packet::writeInt16(0) . // signs
-            Packet::writeInt16(0);  // tile entities
-
-        if (strlen($payload) + 3 > 65535 && $usedCompressed) {
-            $payload =
-                Packet::writeBool(false) .
-                Packet::writeInt32($startX) .
-                Packet::writeInt32($startY) .
-                Packet::writeInt16($w) .
-                Packet::writeInt16($h) .
-                $tileStream .
-                Packet::writeInt16(0) .
-                Packet::writeInt16(0) .
-                Packet::writeInt16(0);
-        }
-
-        return $this->sectionCache[$key] = $payload;
+            $tileStream .
+            Packet::writeInt16(0) .
+            Packet::writeInt16(0) .
+            Packet::writeInt16(0);
     }
+
+    return $payload;
+}
+
 
     private function encodeTileSectionStream(int $startX, int $startY, int $w, int $h): string
     {
