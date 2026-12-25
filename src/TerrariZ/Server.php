@@ -250,14 +250,17 @@ class Server
     }
 
     /** @param array<int, string> $frames */
-    public function queueSectionFrames($clientSocket, array $frames): void
+    public function queueSectionFrames($clientSocket, array $frames, int $alreadySentCount = 0): void
     {
         $id = $this->socketId($clientSocket);
-        if (!isset($this->clients[$id]) || $frames === []) {
+        if (!isset($this->clients[$id])) {
+            return;
+        }
+        if ($frames === [] && $alreadySentCount === 0) {
             return;
         }
         $this->sectionsCompletedSent[$id] = false;
-        $this->sectionTotals[$id] = ($this->sectionTotals[$id] ?? 0) + count($frames);
+        $this->sectionTotals[$id] = ($this->sectionTotals[$id] ?? 0) + count($frames) + $alreadySentCount;
         foreach ($frames as $frame) {
             $this->sectionQueues[$id][] = $frame;
         }
