@@ -6,6 +6,7 @@ use TerrariZ\TerrariaProtocol\Packet;
 use TerrariZ\TerrariaProtocol\PacketHandler;
 use TerrariZ\Utils\CrashHandler;
 use TerrariZ\Utils\Logger;
+use TerrariZ\Utils\Packet10Inspector;
 use TerrariZ\World\Generator;
 use TerrariZ\World\World;
 use TerrariZ\World\WorldFile;
@@ -43,7 +44,7 @@ class Server
     /** @var array<int, bool> socketId => whether spawn/completion was sent */
     private array $spawnSent = [];
 
-    /** @var array<int, bool> socketId => whether first Packet 10 frame was dumped */
+    /** @var array<int, bool> socketId => whether first Packet 10 frame was inspected/dumped */
     private array $dumpedFirstSection = [];
 
     public function __construct(string $host = '0.0.0.0', int $port = 7777)
@@ -201,11 +202,12 @@ class Server
             return;
         }
 
-        if (empty($this->dumpedFirstSection[$id]) && strlen($bytes) >= 3 && ord($bytes[2]) === 10) {
-            $this->dumpedFirstSection[$id] = true;
-            @file_put_contents('/tmp/p10_first.bin', $bytes);
-            $hdrLen = unpack('v', substr($bytes, 0, 2))[1];
-            Logger::log('debug', "Dumped first P10 frame sock={$id} total=" . strlen($bytes) . " hdrLen={$hdrLen}");
+        if ($this->isDebugEnabled && strlen($bytes) >= 3 && ord($bytes[2]) === 10) {
+            $check = Packet10Inspector::inspectFrame($bytes);
+            if (!$check['ok'] || empty($this->dumpedFirstSection[$id])) {
+                $this->dumpedFirstSection[$id] = true;
+                Logger::log('debug', 'P10_CHECK ' . json_encode($check));
+            }
         }
 
         $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . $bytes;
