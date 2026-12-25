@@ -8,17 +8,12 @@ class WorldInfoPacket implements PacketInterface
 {
     public const PACKET_ID = 7;
 
-    /**
-     * Server -> Client send (MessageID.WorldData / Packet 7).
-     * Note: Exact 1.4.6.2 tail fields can vary slightly by build, so keep
-     * core header/dimension/spawn/layer fields strictly typed and safe.
-     */
     public static function send($client, World $world, Server $server, bool $flushNow = true): void
     {
         $payload = '';
 
         // World time (int32 LE)
-        $payload .= pack('V', (int) ($world->time ?? 0));
+        $payload .= pack('l', (int) ($world->time ?? 0));
 
         // Flags (day, blood moon, eclipse)
         $flags = 0;
@@ -30,24 +25,24 @@ class WorldInfoPacket implements PacketInterface
         // Moon phase
         $payload .= pack('C', (int) ($world->moonPhase ?? 0));
 
-        // Dimensions (uint16 LE)
-        $payload .= pack('v', (int) $world->width);
-        $payload .= pack('v', (int) $world->height);
+        // Dimensions (int16 LE)
+        $payload .= pack('s', (int) $world->width);
+        $payload .= pack('s', (int) $world->height);
 
-        // Spawn coordinates (int16/uint16 LE)
-        $payload .= pack('v', (int) $world->spawnX);
-        $payload .= pack('v', (int) $world->spawnY);
+        // Spawn coordinates (int32 LE)
+        $payload .= pack('l', (int) $world->spawnX);
+        $payload .= pack('l', (int) $world->spawnY);
 
-        // Surface & cavern layers
-        $payload .= pack('v', (int) $world->worldSurface);
-        $payload .= pack('v', (int) $world->rockLayer);
+        // Surface & cavern layers (IEEE-754 float LE)
+        $payload .= pack('g', (float) $world->worldSurface);
+        $payload .= pack('g', (float) $world->rockLayer);
 
         // World ID + name
         $name = (string) ($world->name ?? 'TerrariZ World');
         if (strlen($name) > 255) {
             $name = substr($name, 0, 255);
         }
-        $payload .= pack('V', (int) ($world->worldId ?? 0));
+        $payload .= pack('l', (int) ($world->worldId ?? 0));
         $payload .= chr(strlen($name)) . $name;
 
         // UUID (strictly 16 bytes)
@@ -60,8 +55,8 @@ class WorldInfoPacket implements PacketInterface
         $payload .= $uuid;
 
         // Generator version (uint64 LE)
-        $genVersion = (int) ($world->generatorVersion ?? 0);
-        $payload .= pack('P', max(0, $genVersion));
+        $genVersion = max(0, (int) ($world->generatorVersion ?? 0));
+        $payload .= pack('P', $genVersion);
 
         // Core background styles
         $payload .= pack('C', (int) ($world->moonType ?? 0));
@@ -70,15 +65,12 @@ class WorldInfoPacket implements PacketInterface
         $payload .= pack('C', (int) ($world->jungleBG ?? 0));
         $payload .= pack('C', (int) ($world->snowBG ?? 0));
 
-        // Extra 1.4.x-style biome/style slots (zeroed defaults if not yet on World)
+        // Extra biome/style slots
         $payload .= str_repeat("\x00", 16);
 
         Packet::writePacket($client, self::PACKET_ID, $payload, $server, $flushNow);
     }
 
-    /**
-     * Client -> Server handler for Packet 6 (RequestWorldData) mapped here.
-     */
     public function handle(array $data, $clientSocket, Server $server): void
     {
         $world = $server->getWorld();
