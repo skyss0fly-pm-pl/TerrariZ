@@ -49,6 +49,9 @@ class Server
     /** @var array<int, bool> socketId => whether status-clear was sent for current batch */
     private array $sectionsCompletedSent = [];
 
+    /** @var array<int, bool> socketId => whether Packet 129 was sent after completion */
+    private array $finishedConnectingSent = [];
+
     /** @var array<int, bool> socketId => whether spawn/completion was sent */
     private array $spawnSent = [];
 
@@ -173,6 +176,7 @@ class Server
                     $this->sectionFrameQueues[$id] = [];
                     $this->sectionTotals[$id] = 0;
                     $this->sectionsCompletedSent[$id] = false;
+                    $this->finishedConnectingSent[$id] = false;
                     $this->spawnSent[$id] = false;
                     $this->dumpedFirstSection[$id] = false;
                     Logger::log('info', "New Client Joining (socket {$id})");
@@ -237,9 +241,9 @@ class Server
 
         if ($this->isDebugEnabled && strlen($bytes) >= 3 && ord($bytes[2]) === 10) {
             $check = Packet10Inspector::inspectFrame($bytes);
-            if (!$check['ok'] || empty($this->dumpedFirstSection[$id])) {
+            if (!$check['ok'] || strlen($bytes) < 64 || empty($this->dumpedFirstSection[$id])) {
                 $this->dumpedFirstSection[$id] = true;
-                Logger::log('debug', 'P10_CHECK ' . json_encode($check));
+                Logger::log('debug', 'P10_CHECK len=' . strlen($bytes) . ' ' . json_encode($check));
             }
         }
 
@@ -260,6 +264,7 @@ class Server
             return;
         }
         $this->sectionsCompletedSent[$id] = false;
+        $this->finishedConnectingSent[$id] = false;
         $this->sectionTotals[$id] = ($this->sectionTotals[$id] ?? 0) + count($frames) + $alreadySentCount;
         foreach ($frames as $frame) {
             $this->sectionQueues[$id][] = $frame;
@@ -381,8 +386,14 @@ class Server
 
         $this->sectionsCompletedSent[$id] = true;
 
-        // Clear status overlay only after all Packet 10 + Packet 11 bytes have drained
-        StatusPacket::send($sock, $this, 0, '', 0, true);
+        // Clear status overlay with HideStatusTextPercent (1) after all Packet 10 + 11 bytes drain.
+        StatusPacket::send($sock, $this, 0, '', 1, true);
+
+        // One-shot post-clear test for 1.4.6.2 mobile builds that expect FinishedConnectingToServer (129).
+        if (empty($this->finishedConnectingSent[$id]) && ($this->writeBuffers[$id] ?? '') === '') {
+            $this->finishedConnectingSent[$id] = true;
+            Packet::writePacket($sock, 129, '', $this, true);
+        }
     }
 
     public function flushClientBuffer(int $id): void
@@ -434,6 +445,7 @@ class Server
             $this->sectionFrameQueues[$id],
             $this->sectionTotals[$id],
             $this->sectionsCompletedSent[$id],
+            $this->finishedConnectingSent[$id],
             $this->spawnSent[$id],
             $this->dumpedFirstSection[$id]
         );
