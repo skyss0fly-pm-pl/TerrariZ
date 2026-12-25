@@ -2,6 +2,7 @@
 namespace TerrariZ\TerrariaProtocol;
 
 use TerrariZ\Server;
+use TerrariZ\Utils\Logger;
 use TerrariZ\World\World;
 
 class SendSectionPacket
@@ -13,9 +14,14 @@ class SendSectionPacket
         int $width,
         int $height,
         bool $compressed = true
-    ): string {
+    ): ?string {
         $payload = $world->buildSectionPayload($startX, $startY, $width, $height, $compressed);
-        return Packet::encode(10, $payload);
+        try {
+            return Packet::encode(10, $payload);
+        } catch (\OverflowException $e) {
+            Logger::log('warning', $e->getMessage() . " at ({$startX},{$startY} {$width}x{$height})");
+            return null;
+        }
     }
 
     public static function send(
@@ -30,6 +36,9 @@ class SendSectionPacket
         bool $flushNow = false
     ): void {
         $frame = self::encodeFrame($world, $startX, $startY, $width, $height, $compressed);
+        if ($frame === null) {
+            return;
+        }
         $server->enqueueClientWrite($clientSocket, $frame, $flushNow);
     }
 }
