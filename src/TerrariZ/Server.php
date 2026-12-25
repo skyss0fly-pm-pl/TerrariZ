@@ -122,7 +122,14 @@ class Server
             if (in_array($this->serverSocket, $read, true)) {
                 while ($conn = @stream_socket_accept($this->serverSocket, 0)) {
                     stream_set_blocking($conn, false);
-                    @stream_set_nodelay($conn, true);
+
+                    if (function_exists('socket_import_stream') && defined('TCP_NODELAY')) {
+                        $rawSock = @socket_import_stream($conn);
+                        if ($rawSock !== false) {
+                            @socket_set_option($rawSock, SOL_TCP, TCP_NODELAY, 1);
+                        }
+                    }
+
                     $id = (int) $conn;
                     $this->clients[$id] = $conn;
                     $this->readBuffers[$id] = '';
@@ -309,6 +316,10 @@ class Server
             return 1;
         }
         $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
+        return max($ids) + 1;
+    }
+}
+  $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
         return max($ids) + 1;
     }
 }
