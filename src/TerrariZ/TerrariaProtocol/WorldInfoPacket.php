@@ -1,82 +1,87 @@
 <?php
 namespace TerrariZ\TerrariaProtocol;
 
-use TerrariZ\World\World;
 use TerrariZ\Server;
-//use TerrariZ\TerrariaProtocol\StatusPacket;
+use TerrariZ\World\World;
+
 class WorldInfoPacket implements PacketInterface
 {
     public const PACKET_ID = 7;
 
     /**
-     * Server → Client send
+     * Server -> Client send (MessageID.WorldData / Packet 7).
+     * Note: Exact 1.4.6.2 tail fields can vary slightly by build, so keep
+     * core header/dimension/spawn/layer fields strictly typed and safe.
      */
-    public static function send($client, World $world, Server $server): void
+    public static function send($client, World $world, Server $server, bool $flushNow = true): void
     {
         $payload = '';
 
-        // world time
-        $payload .= pack('V', $world->time);
+        // World time (int32 LE)
+        $payload .= pack('V', (int) ($world->time ?? 0));
 
-        // flags
+        // Flags (day, blood moon, eclipse)
         $flags = 0;
-        if ($world->isDay)    $flags |= 1;
-        if ($world->bloodMoon) $flags |= 2;
-        if ($world->eclipse)   $flags |= 4;
-
+        if (!empty($world->isDay))     $flags |= 1;
+        if (!empty($world->bloodMoon)) $flags |= 2;
+        if (!empty($world->eclipse))   $flags |= 4;
         $payload .= pack('C', $flags);
-        $payload .= pack('C', $world->moonPhase);
 
-        // dimensions
-        $payload .= pack('v', $world->width);
-        $payload .= pack('v', $world->height);
+        // Moon phase
+        $payload .= pack('C', (int) ($world->moonPhase ?? 0));
 
-        // spawn
-        $payload .= pack('v', $world->spawnX);
-        $payload .= pack('v', $world->spawnY);
+        // Dimensions (uint16 LE)
+        $payload .= pack('v', (int) $world->width);
+        $payload .= pack('v', (int) $world->height);
 
-        // layers
-        $payload .= pack('v', $world->worldSurface);
-        $payload .= pack('v', $world->rockLayer);
+        // Spawn coordinates (int16/uint16 LE)
+        $payload .= pack('v', (int) $world->spawnX);
+        $payload .= pack('v', (int) $world->spawnY);
 
-        // id + name
-        $payload .= pack('V', $world->worldId);
-        $payload .= chr(strlen($world->name)) . $world->name;
+        // Surface & cavern layers
+        $payload .= pack('v', (int) $world->worldSurface);
+        $payload .= pack('v', (int) $world->rockLayer);
 
-        // uuid (16 bytes expected)
-        $payload .= $world->uuid;
+        // World ID + name
+        $name = (string) ($world->name ?? 'TerrariZ World');
+        if (strlen($name) > 255) {
+            $name = substr($name, 0, 255);
+        }
+        $payload .= pack('V', (int) ($world->worldId ?? 0));
+        $payload .= chr(strlen($name)) . $name;
 
-        // generator version (Terraria uses UInt64 LE)
-        $payload .= pack('P', $world->generatorVersion);
+        // UUID (strictly 16 bytes)
+        $uuid = (string) ($world->uuid ?? '');
+        if (strlen($uuid) < 16) {
+            $uuid = str_pad($uuid, 16, "\0");
+        } elseif (strlen($uuid) > 16) {
+            $uuid = substr($uuid, 0, 16);
+        }
+        $payload .= $uuid;
 
-        // backgrounds
-        $payload .= pack('C', $world->moonType);
-        $payload .= pack('C', $world->treeBG);
-        $payload .= pack('C', $world->corruptBG);
-        $payload .= pack('C', $world->jungleBG);
-        $payload .= pack('C', $world->snowBG);
+        // Generator version (uint64 LE)
+        $genVersion = (int) ($world->generatorVersion ?? 0);
+        $payload .= pack('P', max(0, $genVersion));
 
-        Packet::writePacket($client, self::PACKET_ID, $payload, $server);
+        // Core background styles
+        $payload .= pack('C', (int) ($world->moonType ?? 0));
+        $payload .= pack('C', (int) ($world->treeBG ?? 0));
+        $payload .= pack('C', (int) ($world->corruptBG ?? 0));
+        $payload .= pack('C', (int) ($world->jungleBG ?? 0));
+        $payload .= pack('C', (int) ($world->snowBG ?? 0));
+
+        // Extra 1.4.x-style biome/style slots (zeroed defaults if not yet on World)
+        $payload .= str_repeat("\x00", 16);
+
+        Packet::writePacket($client, self::PACKET_ID, $payload, $server, $flushNow);
     }
 
     /**
-     * Client → Server handler
-     * (packet 7 is never sent by client)
+     * Client -> Server handler for Packet 6 (RequestWorldData) mapped here.
      */
     public function handle(array $data, $clientSocket, Server $server): void
     {
         $world = $server->getWorld();
-
-       $this->send($clientSocket, $world, $server);
-/*
-       $world = $server->getWorld();
-
-$width  = $world->getWidth();
-$height = $world->getHeight();
-
-$statusMax = intdiv($width, 200) * intdiv($height, 150);
-
-StatusPacket::send($clientSocket, $statusMax, "Receiving world data", $server);
-*/
+        self::send($clientSocket, $world, $server, true);
     }
 }
