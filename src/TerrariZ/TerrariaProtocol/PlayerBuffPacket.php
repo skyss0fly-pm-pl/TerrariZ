@@ -85,7 +85,7 @@ final class PlayerBuffPacket implements PacketInterface
 
         for ($i = 0; $i < self::MAX_BUFFS; $i++) {
             $buffId = max(0, min(65535, (int) ($buffs[$i] ?? 0)));
-            $payload .= Packet::writeUInt16($buffId);
+            $payload .= pack('v', $buffId);
         }
 
         Packet::writePacket($clientSocket, self::ID, $payload, $server, $flushNow);
