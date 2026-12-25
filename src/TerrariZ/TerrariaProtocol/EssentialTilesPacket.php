@@ -48,7 +48,12 @@ final class EssentialTilesPacket implements PacketInterface
         $frames = [];
 
         $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, true);
-        $ranges[] = [$prioX, $prioY, $prioX + $prioW, $prioY + $prioH];
+        $ranges[] = [
+            intdiv($prioX, 200),
+            intdiv($prioY, 150),
+            intdiv($prioX + $prioW - 1, 200),
+            intdiv($prioY + $prioH - 1, 150),
+        ];
         $server->enqueueClientWrite($clientSocket, $firstFrame, true);
 
         for ($x = 0; $x < $width; $x += 200) {
@@ -59,7 +64,12 @@ final class EssentialTilesPacket implements PacketInterface
                 $w = min(200, $width - $x);
                 $h = min(150, $height - $y);
                 $frames[] = SendSectionPacket::encodeFrame($world, $x, $y, $w, $h, true);
-                $ranges[] = [$x, $y, $x + $w, $y + $h];
+                $ranges[] = [
+                    intdiv($x, 200),
+                    intdiv($y, 150),
+                    intdiv($x + $w - 1, 200),
+                    intdiv($y + $h - 1, 150),
+                ];
             }
         }
 
