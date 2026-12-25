@@ -2,69 +2,93 @@
 
 namespace TerrariZ\TerrariaProtocol;
 
+use TerrariZ\Player\Player;
 use TerrariZ\Server;
 use TerrariZ\Utils\Logger;
-use TerrariZ\Player\Player;
 
-class PlayerBuffPacket implements PacketInterface
+final class PlayerBuffPacket implements PacketInterface
 {
-    public function handle(array $data, $clientSocket, Server $server): void
+    public const ID = 50;
+    public const MAX_BUFFS = 22;
+
+    public static function getId(): int
     {
-        $pkt = new Packet($data['data']);
+        return self::ID;
+    }
+
+    public function handle(array $packet, $clientSocket, Server $server): void
+    {
+        $raw = (string) ($packet['data'] ?? '');
+        $expectedLen = 1 + (self::MAX_BUFFS * 2);
+
+        if (strlen($raw) < $expectedLen) {
+            Logger::log('debug', 'PlayerBuff short payload len=' . strlen($raw));
+            return;
+        }
+
+        $pkt = new Packet($raw);
 
         try {
             $playerId = $pkt->readByte();
+            $buffs = [];
 
-            $buffCount = $pkt->readByte();
-$buffs = [];
+            for ($i = 0; $i < self::MAX_BUFFS; $i++) {
+                $buffs[$i] = $pkt->readUInt16();
+            }
 
-for ($i = 0; $i < $buffCount; $i++) {
-    $buffs[$i] = $pkt->readUInt16();
-}
-            // Authoritative player = socket owner
             $player = $server->getPlayerBySocket($clientSocket);
-
             if (!$player) {
-                Logger::log("debug", "PlayerBuff from unknown socket (pid=$playerId)");
+                Logger::log('debug', "PlayerBuff from unknown socket (pid={$playerId})");
                 return;
             }
 
-            // Update full buff state
-            $player->setBuffs($buffs);
-
-            Logger::log(
-                "debug",
-                "Player {$player->getId()} ({$player->getUsername()}) buffs updated"
-            );
-
-            // Broadcast to others
-            foreach ($server->getPlayers() as $other) {
-                if ($other !== $player) {
-                    self::send($other, $player, $server);
-                }
+            if (method_exists($player, 'setBuffs')) {
+                $player->setBuffs($buffs);
             }
 
-        } catch (\Exception $e) {
-            Logger::log("error", "Failed to parse PlayerBuffPacket: " . $e->getMessage());
+            if ($server->isDebugEnabled) {
+                $name = method_exists($player, 'getUsername') ? $player->getUsername() : 'unknown';
+                Logger::log('debug', "Player {$player->getId()} ({$name}) buffs updated");
+            }
+
+            foreach ($server->getPlayers() as $other) {
+                if ($other === $player) {
+                    continue;
+                }
+                $otherSock = method_exists($other, 'getSocket') ? $other->getSocket() : $server->getClientStream($other);
+                if (is_resource($otherSock)) {
+                    self::sendToSocket($otherSock, $server, (int) ($player->getId() ?? $playerId), $buffs, false);
+                }
+            }
+        } catch (\Throwable $e) {
+            Logger::log('error', 'Failed to parse PlayerBuffPacket: ' . $e->getMessage());
         }
+    }
+
+    public static function sendToSocket(
+        $clientSocket,
+        Server $server,
+        int $playerId,
+        array $buffs = [],
+        bool $flushNow = true
+    ): void {
+        $payload = chr($playerId & 0xFF);
+
+        for ($i = 0; $i < self::MAX_BUFFS; $i++) {
+            $buffId = max(0, min(65535, (int) ($buffs[$i] ?? 0)));
+            $payload .= Packet::writeUInt16($buffId);
+        }
+
+        Packet::writePacket($clientSocket, self::ID, $payload, $server, $flushNow);
     }
 
     public static function send(Player $target, Player $source, Server $server): void
     {
-        $payload = chr($source->getId());
+        $buffs = method_exists($source, 'getBuffs') ? $source->getBuffs() : [];
+        $targetSock = $server->getClientStream($target);
 
-        $buffs = $source->getBuffs(); // expect array[22]
-
-        for ($i = 0; $i < 22; $i++) {
-            $buffId = $buffs[$i] ?? 0;
-            $payload .= Packet::writeUInt16($buffId);
+        if (is_resource($targetSock)) {
+            self::sendToSocket($targetSock, $server, (int) ($source->getId() ?? 0), $buffs, true);
         }
-
-        Packet::writePacket(
-            $server->getClientStream($target),
-            50,
-            $payload,
-            $server
-        );
     }
 }
