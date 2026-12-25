@@ -1,0 +1,14 @@
+skyss0fly@skyss0fly-HP-Laptop-14s-dq3xxx:~/Desktop/devterrariz/TerrariZ$ grep -rn "buildSectionPayload\|SendSectionPacket" .
+./TerrariaProtocol/SendSectionPacket.php:8:class SendSectionPacket
+./TerrariaProtocol/SendSectionPacket.php:18:        $payload = $world->buildSectionPayload($startX, $startY, $width, $height, $compressed);
+./TerrariaProtocol/EssentialTilesPacket.php:39:            SendSectionPacket::send(
+./TerrariaProtocol/EssentialTilesPacket.php:58:                    $frame = SendSectionPacket::encodeFrame(
+./World/World.php:83:    public function buildSectionPayload(int $startX, int $startY, int $w, int $h, bool $compressed = true): string
+grep: ./.git/index: binary file matches
+./src/TerrariZ/TerrariaProtocol/SendSectionPacket.php:7:class SendSectionPacket
+./src/TerrariZ/TerrariaProtocol/SendSectionPacket.php:17:        $payload = $world->buildSectionPayload($startX, $startY, $width, $height, $compressed);
+./src/TerrariZ/TerrariaProtocol/EssentialTilesPacket.php:33:            SendSectionPacket::send(
+./src/TerrariZ/TerrariaProtocol/EssentialTilesPacket.php:49:                    $frames[] = SendSectionPacket::encodeFrame($world, $sx, $sy, 200, 150, true);
+./src/TerrariZ/World/World.php:83:    public function buildSectionPayload(int $startX, int $startY, int $w, int $h, bool $compressed = true): string
+./start.php:24:require_once 'src/TerrariZ/TerrariaProtocol/SendSectionPacket.php';
+skyss0fly@skyss0fly-HP-Laptop-14s-dq3xxx:~/Desktop/devterrariz/TerrariZ$ 
