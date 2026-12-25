@@ -1,171 +1,132 @@
 <?php
 namespace TerrariZ\TerrariaProtocol;
+
 use TerrariZ\Server;
 use TerrariZ\Utils\Logger;
+
 class Packet
 {
-    /** Raw packet bytes */
     private string $data;
-
-    /** Read cursor */
     private int $pos = 0;
 
     public function __construct(string $data)
     {
         $this->data = $data;
-        $this->pos  = 0;
-    }
-public function getPos(): int
-{
-    return $this->pos;
-}
-public static function writeString(string $str): string
-{
-    return chr(strlen($str)) . $str;
-}
-
-public static function writeInt16(int $v): string
-{
-    return pack('v', $v);
-}
-
-public static function writeInt32(int $v): string
-{
-    return pack('V', $v);
-}
-
-public static function readPacket($client): ?array
-{
-    $lengthBytes = fread($client, 2);
-    if ($lengthBytes === false || strlen($lengthBytes) < 2) {
-        return null;
     }
 
-    $length = unpack('v', $lengthBytes)[1];
+    public function getPos(): int { return $this->pos; }
 
-    // length includes the 2 bytes we already read
-    $remaining = $length - 2;
+    public static function encode(int $packetId, string $payload): string
+    {
+        $length = strlen($payload) + 3;
+        return pack('v', $length) . chr($packetId) . $payload;
+    }
 
-    $packet = '';
-    while (strlen($packet) < $remaining) {
-        $chunk = fread($client, $remaining - strlen($packet));
-        if ($chunk === false || $chunk === '') {
-            return null;
+    /**
+     * Extracts all complete framed packets from a mutable TCP read buffer.
+     * @return array<int, array{id:int, data:string}>
+     */
+    public static function extractFrames(string &$buffer): array
+    {
+        $frames = [];
+        $offset = 0;
+        $bufLen = strlen($buffer);
+
+        while ($bufLen - $offset >= 3) {
+            $length = unpack('v', substr($buffer, $offset, 2))[1];
+            if ($length < 3) {
+                // Desynced stream; clear buffer
+                $offset = $bufLen;
+                break;
+            }
+            if ($bufLen - $offset < $length) {
+                break; // wait for full packet
+            }
+
+            $id = ord($buffer[$offset + 2]);
+            $data = $length > 3 ? substr($buffer, $offset + 3, $length - 3) : '';
+            $frames[] = ['id' => $id, 'data' => $data];
+            $offset += $length;
         }
-        $packet .= $chunk;
+
+        if ($offset > 0) {
+            $buffer = $offset >= $bufLen ? '' : substr($buffer, $offset);
+        }
+
+        return $frames;
     }
 
-    $id = ord($packet[0]);
-    $data = substr($packet, 1);
+    public static function writePacket(
+        $client,
+        int $packetId,
+        string $payload,
+        Server $server,
+        bool $flushNow = false
+    ): void {
+        $frame = self::encode($packetId, $payload);
+        $server->enqueueClientWrite($client, $frame, $flushNow);
 
-    return [
-        'id'   => $id,
-        'data' => $data,
-    ];
-}
-
-public static function writePacket(
-    $client,
-    int $packetId,
-    string $payload,
-    Server $server
-): void {
-    stream_set_blocking($client, true);
-
-    $length = strlen($payload) + 3;
-    $packet = pack('v', $length) . chr($packetId) . $payload;
-
-    fwrite($client, $packet);
-    fflush($client);
-
-    if ($server->isDebugEnabled) {
-        Logger::log(
-            "debug",
-            "Outbound packet ID: {$packetId}\n" .
-            "Outbound length: {$length}\n" .
-            "Outbound payload: " . bin2hex($payload)
-        );
+        if ($server->isDebugEnabled && $packetId !== 10) {
+            Logger::log('debug', "Queued packet ID: {$packetId} len=" . strlen($frame));
+        }
     }
-}
+
+    public static function writeBool(bool $v): string { return $v ? "\x01" : "\x00"; }
+    public static function writeString(string $str): string { return chr(strlen($str)) . $str; }
+    public static function writeInt16(int $v): string { return pack('v', $v); }
+    public static function writeInt32(int $v): string { return pack('V', $v); }
+
+    public static function writeNetworkText(string $text, int $mode = 0, array $substitutions = []): string
+    {
+        $out = chr($mode) . self::writeString($text);
+        if ($mode !== 0) {
+            $out .= chr(count($substitutions));
+            foreach ($substitutions as $nt) {
+                $out .= $nt;
+            }
+        }
+        return $out;
+    }
 
     public function readByte(): int
     {
-        $length = strlen($this->data);
-        if ($this->pos >= $length) {
-            throw new \Exception(
-                "Packet too short: tried to read offset {$this->pos} of {$length}"
-            );
+        if ($this->pos >= strlen($this->data)) {
+            throw new \RuntimeException("Packet too short at {$this->pos}");
         }
         return ord($this->data[$this->pos++]);
     }
 
     public function readInt16(): int
     {
-        if (strlen($this->data) < $this->pos + 2) {
-            throw new \Exception("Packet too short for 16-bit at {$this->pos}");
+        if ($this->pos + 2 > strlen($this->data)) {
+            throw new \RuntimeException("Packet too short for 16-bit at {$this->pos}");
         }
-        $chunk = substr($this->data, $this->pos, 2);
+        $val = unpack('v', substr($this->data, $this->pos, 2))[1];
         $this->pos += 2;
-        return unpack('v', $chunk)[1];
+        return $val;
     }
+
+    public function readUInt16(): int { return $this->readInt16(); }
+    public function newreadInt16(): int { return $this->readInt16(); }
 
     public function readInt32(): int
     {
-        if (strlen($this->data) < $this->pos + 4) {
-            throw new \Exception("Packet too short for 32-bit at {$this->pos}");
+        if ($this->pos + 4 > strlen($this->data)) {
+            throw new \RuntimeException("Packet too short for 32-bit at {$this->pos}");
         }
-        $chunk = substr($this->data, $this->pos, 4);
+        $val = unpack('V', substr($this->data, $this->pos, 4))[1];
         $this->pos += 4;
-        return unpack('V', $chunk)[1];
+        return $val;
     }
 
     public function readString(): string
     {
-        $length    = $this->readByte();
-        $remaining = strlen($this->data) - $this->pos;
-        if ($remaining < $length) {
-            throw new \Exception(
-                "Incomplete string: need {$length}, have {$remaining}"
-            );
+        $length = $this->readByte();
+        if ($this->pos + $length > strlen($this->data)) {
+            throw new \RuntimeException("Incomplete string at {$this->pos}");
         }
         $str = substr($this->data, $this->pos, $length);
         $this->pos += $length;
         return $str;
     }
-    public function newreadInt16(): int
-{
-    if (strlen($this->data) < $this->pos + 2) {
-        throw new \Exception("Packet too short for 16-bit at {$this->pos}");
-    }
-    $chunk = substr($this->data, $this->pos, 2);
-    $this->pos += 2;
-    // 'v' is little-endian unsigned short
-    return unpack('v', $chunk)[1];
 }
-public static function writeNetworkText(
-    string $text,
-    int $mode = 0,
-    array $substitutions = []
-): string {
-    $out = chr($mode) . self::writeString($text);
-
-    if ($mode !== 0) {
-        $out .= chr(count($substitutions));
-        foreach ($substitutions as $nt) {
-            $out .= $nt; // already encoded NetworkText
-        }
-    }
-
-    return $out;
-}
-
-public static function writeBool(bool $v): string
-{
-    return $v ? "\x01" : "\x00";
-}
-public function readUInt16(): int
-{
-    return $this->readInt16();
-}
-}
-
