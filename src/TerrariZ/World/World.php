@@ -81,40 +81,91 @@ class World
     public function getHeight(): int { return $this->height; }
 
     public function buildSectionPayload(int $startX, int $startY, int $w, int $h, bool $compressed = true): string
-    {
-        $key = "{$startX}:{$startY}:{$w}:{$h}:" . ($compressed ? '1' : '0');
-        if (isset($this->sectionCache[$key])) {
-            return $this->sectionCache[$key];
-        }
+{
+    $startX = max(0, min($this->width - 1, $startX));
+    $startY = max(0, min($this->height - 1, $startY));
+    $w = max(0, min($this->width - $startX, $w));
+    $h = max(0, min($this->height - $startY, $h));
 
-        $endX = min($this->width, $startX + $w);
-        $endY = min($this->height, $startY + $h);
-        $raw = '';
-
-        for ($y = $startY; $y < $endY; $y++) {
-            $row = $y * $this->width;
-            for ($x = $startX; $x < $endX; $x++) {
-                $idx = $row + $x;
-                if (($this->active[$idx] ?? 0) === 1) {
-                    $raw .= "\x02" . pack('v', $this->type[$idx] ?? 0);
-                } else {
-                    $raw .= "\x00";
-                }
-            }
-        }
-
-        $tileData = $compressed ? gzdeflate($raw, 1) : $raw;
-        $payload =
-            Packet::writeBool($compressed) .
-            Packet::writeInt32($startX) .
-            Packet::writeInt32($startY) .
-            Packet::writeInt16($w) .
-            Packet::writeInt16($h) .
-            $tileData .
-            Packet::writeInt16(0) . // chests
-            Packet::writeInt16(0) . // signs
-            Packet::writeInt16(0);  // tile entities
-
-        return $this->sectionCache[$key] = $payload;
+    $key = "{$startX}:{$startY}:{$w}:{$h}:" . ($compressed ? '1' : '0');
+    if (isset($this->sectionCache[$key])) {
+        return $this->sectionCache[$key];
     }
+
+    $raw = '';
+    $rle = 0;
+    $prevTileId = -1;
+    $prevActive = -1;
+
+    for ($y = $startY; $y < $startY + $h; $y++) {
+        $row = $y * $this->width;
+        for ($x = $startX; $x < $startX + $w; $x++) {
+            $idx = $row + $x;
+            $active = (($this->active[$idx] ?? 0) === 1) ? 1 : 0;
+            $tileId = $active ? (int) ($this->type[$idx] ?? 0) : 0;
+
+            // Simple RLE flush if tile state/ID changed or hit max int16
+            if ($prevActive !== -1 && ($active !== $prevActive || $tileId !== $prevTileId || $rle === 32767)) {
+                $raw .= $this->encodeTerrariaTileRun($prevActive, $prevTileId, $rle);
+                $rle = 0;
+            }
+
+            $prevActive = $active;
+            $prevTileId = $tileId;
+            $rle++;
+        }
+    }
+
+    if ($prevActive !== -1 && $rle > 0) {
+        $raw .= $this->encodeTerrariaTileRun($prevActive, $prevTileId, $rle);
+    }
+
+    $tileData = $compressed ? gzdeflate($raw, 1) : $raw;
+
+    return $this->sectionCache[$key] =
+        Packet::writeBool($compressed) .
+        Packet::writeInt32($startX) .
+        Packet::writeInt32($startY) .
+        Packet::writeInt16($w) .
+        Packet::writeInt16($h) .
+        $tileData .
+        Packet::writeInt16(0) . // chests
+        Packet::writeInt16(0) . // signs
+        Packet::writeInt16(0);  // tile entities
+}
+
+private function encodeTerrariaTileRun(int $active, int $tileId, int $rle): string
+{
+    $flags1 = 0;
+    $flags2 = 0;
+    $tileBytes = '';
+
+    if ($active === 1) {
+        $flags1 |= 0x01; // active
+        if ($tileId > 255) {
+            $flags2 |= 0x01; // uint16 tile type
+            $tileBytes = pack('v', $tileId);
+        } else {
+            $tileBytes = chr($tileId);
+        }
+    }
+
+    $rleBytes = '';
+    if ($rle > 1) {
+        if ($rle <= 255) {
+            $flags1 |= 0x40; // byte RLE
+            $rleBytes = chr($rle);
+        } else {
+            $flags1 |= 0x80; // short RLE
+            $rleBytes = pack('v', $rle);
+        }
+    }
+
+    $out = chr($flags1);
+    if ($flags2 !== 0) {
+        $out .= chr($flags2);
+    }
+    return $out . $tileBytes . $rleBytes;
+}
+
 }
