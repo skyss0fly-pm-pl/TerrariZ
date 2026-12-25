@@ -3,8 +3,32 @@ namespace TerrariZ\TerrariaProtocol;
 
 use TerrariZ\Server;
 
-final class EssentialTilesPacket
+final class EssentialTilesPacket implements PacketInterface
 {
+    public const ID = 8;
+
+    public static function getId(): int
+    {
+        return self::ID;
+    }
+
+    public function handle(array $frame, $clientSocket, Server $server): void
+    {
+        $data = $frame['data'] ?? '';
+        $spawnX = (int) $server->getWorld()->spawnX;
+        $spawnY = (int) $server->getWorld()->spawnY;
+
+        if (strlen($data) >= 8) {
+            [$reqX, $reqY] = array_values(unpack('l2', substr($data, 0, 8)));
+            if ($reqX !== 0 || $reqY !== 0) {
+                $spawnX = $reqX;
+                $spawnY = $reqY;
+            }
+        }
+
+        self::send($clientSocket, $server, $spawnX, $spawnY);
+    }
+
     public static function send($clientSocket, Server $server, int $spawnX, int $spawnY): void
     {
         $world = $server->getWorld();
