@@ -38,6 +38,9 @@ class Server
     /** @var array<int, Player> socketId => Player */
     private array $players = [];
 
+    /** @var array<int, bool> socketId => whether client passed auth (or no password required) */
+    private array $authenticated = [];
+
     /** @var array<int, string> socketId => incoming TCP bytes */
     private array $readBuffers = [];
 
@@ -111,6 +114,26 @@ class Server
             return get_resource_id($clientSocket);
         }
         return (int) $clientSocket;
+    }
+
+    public function markAuthenticated($clientSocket): void
+    {
+        $id = $this->socketId($clientSocket);
+        $this->authenticated[$id] = true;
+
+        $sock = $this->clients[$id] ?? null;
+        if (is_resource($sock)) {
+            $this->maybeSendSectionCompletion($id, $sock);
+        }
+    }
+
+    public function isAuthenticated($clientSocket): bool
+    {
+        $id = is_int($clientSocket) ? $clientSocket : $this->socketId($clientSocket);
+        if (!$this->isPasswordEnabled) {
+            return true;
+        }
+        return $this->authenticated[$id] ?? false;
     }
 
     public function start(): void
@@ -190,6 +213,7 @@ class Server
                     $now = microtime(true);
                     $id = $this->socketId($conn);
                     $this->clients[$id] = $conn;
+                    $this->authenticated[$id] = !$this->isPasswordEnabled;
                     $this->readBuffers[$id] = '';
                     $this->writeBuffers[$id] = '';
                     $this->sectionQueues[$id] = [];
@@ -342,8 +366,6 @@ class Server
                 continue;
             }
 
-            $sock = $this->clients[$id];
-
             if (empty($queue)) {
                 if (($this->sectionTotals[$id] ?? 0) > 0) {
                     $total = $this->sectionTotals[$id];
@@ -400,6 +422,9 @@ class Server
         if (!is_resource($sock)) {
             return;
         }
+        if (!$this->isAuthenticated($id)) {
+            return;
+        }
         if (!empty($this->sectionQueues[$id]) || !empty($this->sectionFrameQueues[$id])) {
             return;
         }
@@ -415,7 +440,7 @@ class Server
 
         $this->sectionsCompletedSent[$id] = true;
 
-        // Clear status overlay with HideStatusTextPercent (1) after all Packet 10 + 11 bytes drain.
+        // Clear status overlay with HideStatusTextPercent (1) after auth + section drain.
         StatusPacket::send($sock, $this, 0, '', 1, true);
 
         // 1. Mobile 1.4.6.2 needs 129 to leave the loading screen.
@@ -456,7 +481,6 @@ class Server
             $this->lastKeepaliveAt[$id] = microtime(true);
         }
     }
-
     private function tickKeepalive(float $now): void
     {
         if ($this->keepaliveInterval <= 0) {
@@ -467,7 +491,7 @@ class Server
             if (!is_resource($sock)) {
                 continue;
             }
-            if (empty($this->spawnSent[$id])) {
+            if (!$this->isAuthenticated($id) || empty($this->spawnSent[$id])) {
                 continue;
             }
             if (!empty($this->sectionQueues[$id]) || !empty($this->sectionFrameQueues[$id])) {
@@ -510,8 +534,6 @@ class Server
         if ($written === false) {
             if (@feof($sock)) {
                 $this->disconnectWithReason($id, 'write_eof');
-            } else {
-                $this->disconnectWithReason($id, 'write_error');
             }
             return;
         }
@@ -524,7 +546,7 @@ class Server
         }
     }
 
-     private function disconnectWithReason(int $id, string $reason): void
+    private function disconnectWithReason(int $id, string $reason): void
     {
         if ($this->isDebugEnabled) {
             $rxAge = isset($this->lastRxAt[$id]) ? round(microtime(true) - $this->lastRxAt[$id], 2) : -1;
@@ -542,6 +564,7 @@ class Server
         unset(
             $this->clients[$id],
             $this->players[$id],
+            $this->authenticated[$id],
             $this->readBuffers[$id],
             $this->writeBuffers[$id],
             $this->sectionQueues[$id],
