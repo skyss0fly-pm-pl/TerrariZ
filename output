@@ -1,3 +1,70 @@
+[2026-12-25 18:52:22] [debug] Parsed packet ID: 5
+[2026-12-25 18:52:22] [debug] Payload bytes: 01dd03000000000000
+[2026-12-25 18:52:22] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:52:22] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:52:22] [debug] Player test slot 221 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:52:22] [debug] RX sock=4483 id=6 len=0
+[2026-12-25 18:52:22] [debug] Parsed packet ID: 6
+[2026-12-25 18:52:22] [debug] Payload bytes: 
+[2026-12-25 18:52:22] [debug] Dispatching packet ID 6 (0 bytes)
+[2026-12-25 18:52:22] [debug] FLUSH sock=4483 bytes=170 firstId=7 firstLen=170
+[2026-12-25 18:52:22] [debug] Queued packet ID: 7 len=170
+[2026-12-25 18:52:23] [debug] RX sock=4483 id=8 len=9
+[2026-12-25 18:52:23] [debug] Parsed packet ID: 8
+[2026-12-25 18:52:23] [debug] Payload bytes: ffffffffffffffff00
+[2026-12-25 18:52:23] [debug] Dispatching packet ID 8 (9 bytes)
+[2026-12-25 18:52:23] [debug] P10_CHECK {"ok":true,"pktLen":553,"actualLen":553,"compressed":1,"mode":"raw_deflate","origin":"2000,300","size":"200x150","encodedBytes":531,"inflatedBytes":904,"runs":340,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=553 firstId=10 firstLen=553
+[2026-12-25 18:52:23] [debug] Queued packet ID: 9 len=29
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=4040 firstId=9 firstLen=29
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1917 firstId=10 firstLen=715
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3863 firstId=10 firstLen=919
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2522 firstId=10 firstLen=27
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1859 firstId=10 firstLen=527
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2016 firstId=10 firstLen=596
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2856 firstId=10 firstLen=634
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3197 firstId=10 firstLen=27
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2101 firstId=10 firstLen=772
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1595 firstId=10 firstLen=489
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2988 firstId=10 firstLen=665
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2492 firstId=10 firstLen=27
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2023 firstId=10 firstLen=491
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2080 firstId=10 firstLen=630
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2593 firstId=10 firstLen=754
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3214 firstId=10 firstLen=27
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1925 firstId=10 firstLen=106
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1612 firstId=10 firstLen=390
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2433 firstId=10 firstLen=555
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2860 firstId=10 firstLen=27
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1890 firstId=10 firstLen=112
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1874 firstId=10 firstLen=555
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2834 firstId=10 firstLen=788
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3192 firstId=10 firstLen=27
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1886 firstId=10 firstLen=89
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1866 firstId=10 firstLen=573
+[2026-12-25 18:52:23] [debug] Finished queuing 167 section frames for socket 4483
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2167 firstId=10 firstLen=428
+[2026-12-25 18:52:23] [debug] Queued 168 Packet 11 section frames into write buffer for socket 4483
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1848 firstId=11 firstLen=11
+[2026-12-25 18:52:23] [debug] Queued packet ID: 9 len=10
+[2026-12-25 18:52:23] [debug] Queued packet ID: 49 len=4
+[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=14 firstId=9 firstLen=10
+[2026-12-25 18:52:25] [debug] RX sock=4483 id=12 len=15
+[2026-12-25 18:52:25] [debug] Parsed packet ID: 12
+[2026-12-25 18:52:25] [debug] Payload bytes: 01ffffffff00000000000000000001
+[2026-12-25 18:52:25] [debug] Dispatching packet ID 12 (15 bytes)
+[2026-12-25 18:52:25] [debug] Queued packet ID: 14 len=5
+[2026-12-25 18:52:25] [debug] Queued packet ID: 16 len=8
+[2026-12-25 18:52:25] [debug] Queued packet ID: 42 len=8
+[2026-12-25 18:52:25] [debug] FLUSH sock=4483 bytes=113 firstId=14 firstLen=5
+[2026-12-25 18:52:25] [debug] Queued packet ID: 50 len=92
+[2026-12-25 18:52:25] [debug] FLUSH sock=4483 bytes=16 firstId=13 firstLen=16
+[2026-12-25 18:52:25] [debug] Queued packet ID: 13 len=16
+[2026-12-25 18:52:25] [debug] RX sock=4483 id=82 len=9
+[2026-12-25 18:52:25] [debug] Parsed packet ID: 82
+[2026-12-25 18:52:25] [debug] Payload bytes: 06000e00010000003f
+[2026-12-25 18:52:25] [debug] Dispatching packet ID 82 (9 bytes)
+[2026-12-25 18:52:25] [debug] NetModule 6 len=7 powerId=14
 026-12-25 18:33:11] [debug] Dispatching packet ID 6 (0 bytes)
 [2026-12-25 18:33:11] [debug] FLUSH sock=48 bytes=170 firstId=7 firstLen=170
 [2026-12-25 18:33:11] [debug] Queued packet ID: 7 len=170
