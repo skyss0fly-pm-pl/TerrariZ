@@ -6,27 +6,20 @@ class Generator
     public static function generate(World $world): void
     {
         $surface = $world->worldSurface;
+        $height = 0;
 
         for ($x = 0; $x < $world->width; $x++) {
-
-            $noise = rand(-3, 3);
-            $ground = $surface + $noise;
+            $height = (int) round($height * 0.85 + random_int(-3, 3) * 0.15);
+            $ground = max(10, min($world->height - 60, $surface + $height));
 
             for ($y = $ground; $y < $world->height; $y++) {
-
-                $tile = $world->getTile($x, $y);
-                $tile->active = true;
-
-                if ($y == $ground) {
-                    $tile->type = 2; // grass
-                } elseif ($y < $ground + 40) {
-                    $tile->type = 0; // dirt
-                } else {
-                    $tile->type = 1; // stone
-                }
+                $type = $y === $ground ? 2 : ($y < $ground + 40 ? 0 : 1);
+                $idx = $y * $world->width + $x;
+                $world->active[$idx] = 1;
+                $world->type[$idx] = $type;
             }
         }
 
-        $world->spawnY = $surface - 5;
+        $world->spawnY = max(1, $surface - 5);
     }
 }
