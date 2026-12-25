@@ -130,7 +130,7 @@ class Server
                     && (
                         ($this->writeBuffers[$id] ?? '') !== ''
                         || !empty($this->sectionQueues[$id])
-                        || (empty($this->sectionQueues[$id]) && !empty($this->sectionFrameQueues[$id]))
+                        || (empty($this->sectionQueues[$id]) && ($this->writeBuffers[$id] ?? '') === '' && !empty($this->sectionFrameQueues[$id]))
                     )
                 ) {
                     $write[] = $sock;
@@ -186,7 +186,7 @@ class Server
 
                 foreach ($frames as $frame) {
                     if ($this->isDebugEnabled) {
-                        Logger::log('debug', "Parsed packet ID: {$frame['id']} len=" . strlen($frame['data']));
+                        Logger::log('debug', "RX sock={$id} id={$frame['id']} len=" . strlen($frame['data']));
                     }
                     PacketHandler::dispatch($frame['id'], $frame, $sock, $this);
                     if (!isset($this->clients[$id])) {
@@ -241,7 +241,7 @@ class Server
         }
     }
 
-    /** @param array<int, array{0:int,1:int,2:int,3:int}> $ranges [startX, startY, endX, endY] */
+    /** @param array<int, array{0:int,1:int,2:int,3:int}> $ranges [secStartX, secStartY, secEndX, secEndY] */
     public function queueSectionFrames11($clientSocket, array $ranges): void
     {
         $id = $this->socketId($clientSocket);
@@ -284,9 +284,9 @@ class Server
                     Logger::log('debug', "Finished queuing {$total} section frames for socket {$id}");
                 }
 
-                if (!empty($this->sectionFrameQueues[$id])) {
+                if (($this->writeBuffers[$id] ?? '') === '' && !empty($this->sectionFrameQueues[$id])) {
                     $count11 = count($this->sectionFrameQueues[$id]);
-                    $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . implode('', $this->sectionFrameQueues[$id]);
+                    $this->writeBuffers[$id] = implode('', $this->sectionFrameQueues[$id]);
                     $this->sectionFrameQueues[$id] = [];
                     if ($this->isDebugEnabled) {
                         Logger::log('debug', "Flushed {$count11} Packet 11 section frames for socket {$id}");
@@ -315,9 +315,9 @@ class Server
                 Logger::log('debug', "Finished queuing {$total} section frames for socket {$id}");
             }
 
-            if (empty($queue) && !empty($this->sectionFrameQueues[$id])) {
+            if (empty($queue) && ($this->writeBuffers[$id] ?? '') === '' && !empty($this->sectionFrameQueues[$id])) {
                 $count11 = count($this->sectionFrameQueues[$id]);
-                $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . implode('', $this->sectionFrameQueues[$id]);
+                $this->writeBuffers[$id] = implode('', $this->sectionFrameQueues[$id]);
                 $this->sectionFrameQueues[$id] = [];
                 if ($this->isDebugEnabled) {
                     Logger::log('debug', "Flushed {$count11} Packet 11 section frames for socket {$id}");
