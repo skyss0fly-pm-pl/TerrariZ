@@ -1,3 +1,30 @@
-[2026-12-25 15:11:24] [debug] P10_CHECK {"ok":false,"pktLen":539,"actualLen":539,"compressed":1,"mode":"raw_deflate","origin":"4000,1050","size":"200x150","encodedBytes":517,"inflatedBytes":87342,"runs":58671,"decodedTiles":58671,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
-[2026-12-25 15:11:24] [debug] FLUSH sock=45 bytes=569 firstId=9 firstLen=30
-[2026-12-25 15:11:25] [debug] Queued packet ID: 49 len=4
+[2026-12-25 15:24:35] [debug] Dispatching packet ID 8 (9 bytes)
+[2026-12-25 15:24:35] [debug] P10_CHECK {"ok":true,"pktLen":171,"actualLen":171,"compressed":1,"mode":"raw_deflate","origin":"0,0","size":"200x150","encodedBytes":149,"inflatedBytes":30000,"runs":30000,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
+[2026-12-25 15:24:35] [debug] FLUSH sock=46 bytes=171 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=11880 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5188 firstId=10 firstLen=1496
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=8033 firstId=10 firstLen=1796
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=7370 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5075 firstId=10 firstLen=531
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5040 firstId=10 firstLen=1477
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=6541 firstId=10 firstLen=1668
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=9539 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5376 firstId=10 firstLen=503
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=4826 firstId=10 firstLen=1412
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=6577 firstId=10 firstLen=1498
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=7104 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5389 firstId=10 firstLen=535
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=4622 firstId=10 firstLen=1313
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=6403 firstId=10 firstLen=1577
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=7559 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5391 firstId=10 firstLen=539
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=5359 firstId=10 firstLen=1469
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=6703 firstId=10 firstLen=1657
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=7298 firstId=10 firstLen=171
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=4845 firstId=10 firstLen=500
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=4728 firstId=10 firstLen=1548
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=6432 firstId=10 firstLen=1472
+[2026-12-25 15:24:36] [debug] Finished queuing 167 section frames for socket 46
+[2026-12-25 15:24:36] [debug] Flushed 168 Packet 11 section frames for socket 46
+[2026-12-25 15:24:36] [debug] FLUSH sock=46 bytes=26206 firstId=10 firstLen=171
+
