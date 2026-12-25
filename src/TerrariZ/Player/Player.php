@@ -29,13 +29,20 @@ class Player
 	private string $uuid = '';
     private int $socket;
     private int $currentMana = 0;
+private int $maxMana = 20;
+
+private int $currentHP = 100;
+private int $maxHP = 100;
     
+
+private bool $worldReceived = false;
      /** @var array<int, array{netId:int,stack:int,prefix:int}> */
     private array $inventory = [];
 
-    
+   private int $tileX = 0;
+private int $tileY = 0;
+private bool $dead = false;
 
-private int $maxMana = 20;
 public function __construct(
 
     int $uid,
@@ -151,4 +158,68 @@ public function getUsername(): string
     {
         return $this->inventory;
     }
+
+public function setCurrentHP(int $hp): void {
+    $this->currentHP = $hp;
 }
+
+public function setMaxHP(int $hp): void {
+    $this->maxHP = $hp;
+}
+
+public function getCurrentHP(): int {
+    return $this->currentHP;
+}
+
+public function getMaxHP(): int {
+    return $this->maxHP;
+}
+
+// Mana
+
+public function getCurrentMana(): int {
+    return $this->currentMana;
+}
+
+public function getMaxMana(): int {
+    return $this->maxMana;
+}
+
+public function setPosition(int $tileX, int $tileY): void
+{
+    $this->tileX = $tileX;
+    $this->tileY = $tileY;
+}
+
+public function getTileX(): int
+{
+    return $this->tileX;
+}
+
+public function getTileY(): int
+{
+    return $this->tileY;
+}
+
+public function setDead(bool $dead): void
+{
+    $this->dead = $dead;
+}
+
+public function isDead(): bool
+{
+    return $this->dead;
+}
+
+
+public function hasReceivedWorld(): bool
+{
+    return $this->worldReceived;
+}
+
+public function setReceivedWorld(bool $v): void
+{
+    $this->worldReceived = $v;
+}
+}
+

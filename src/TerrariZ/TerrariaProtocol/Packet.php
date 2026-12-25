@@ -1,6 +1,7 @@
 <?php
 namespace TerrariZ\TerrariaProtocol;
-
+use TerrariZ\Server;
+use TerrariZ\Utils\Logger;
 class Packet
 {
     /** Raw packet bytes */
@@ -18,30 +19,74 @@ public function getPos(): int
 {
     return $this->pos;
 }
+public static function writeString(string $str): string
+{
+    return chr(strlen($str)) . $str;
+}
 
-    public static function readPacket($client): ?array
-    {
-        $lengthBytes = fread($client, 2);
-        if (!$lengthBytes) return null;
+public static function writeInt16(int $v): string
+{
+    return pack('v', $v);
+}
 
-        $length = unpack('v', $lengthBytes)[1];
-        $packet = fread($client, $length);
-        if (!$packet) return null;
+public static function writeInt32(int $v): string
+{
+    return pack('V', $v);
+}
 
-        return [
-            'id'   => ord($packet[0]),
-            'data' => substr($packet, 1),
-        ];
+public static function readPacket($client): ?array
+{
+    $lengthBytes = fread($client, 2);
+    if ($lengthBytes === false || strlen($lengthBytes) < 2) {
+        return null;
     }
 
-    public static function writePacket($client, int $packetId, string $payload = ''): void
-    {
-        stream_set_blocking($client, true);
-        $length = strlen($payload) + 3;
-        $packet = pack('v', $length) . chr($packetId) . $payload;
-        fwrite($client, $packet);
-        fflush($client);
+    $length = unpack('v', $lengthBytes)[1];
+
+    // length includes the 2 bytes we already read
+    $remaining = $length - 2;
+
+    $packet = '';
+    while (strlen($packet) < $remaining) {
+        $chunk = fread($client, $remaining - strlen($packet));
+        if ($chunk === false || $chunk === '') {
+            return null;
+        }
+        $packet .= $chunk;
     }
+
+    $id = ord($packet[0]);
+    $data = substr($packet, 1);
+
+    return [
+        'id'   => $id,
+        'data' => $data,
+    ];
+}
+
+public static function writePacket(
+    $client,
+    int $packetId,
+    string $payload,
+    Server $server
+): void {
+    stream_set_blocking($client, true);
+
+    $length = strlen($payload) + 3;
+    $packet = pack('v', $length) . chr($packetId) . $payload;
+
+    fwrite($client, $packet);
+    fflush($client);
+
+    if ($server->isDebugEnabled) {
+        Logger::log(
+            "debug",
+            "Outbound packet ID: {$packetId}\n" .
+            "Outbound length: {$length}\n" .
+            "Outbound payload: " . bin2hex($payload)
+        );
+    }
+}
 
     public function readByte(): int
     {
@@ -97,6 +142,30 @@ public function getPos(): int
     // 'v' is little-endian unsigned short
     return unpack('v', $chunk)[1];
 }
+public static function writeNetworkText(
+    string $text,
+    int $mode = 0,
+    array $substitutions = []
+): string {
+    $out = chr($mode) . self::writeString($text);
 
+    if ($mode !== 0) {
+        $out .= chr(count($substitutions));
+        foreach ($substitutions as $nt) {
+            $out .= $nt; // already encoded NetworkText
+        }
+    }
+
+    return $out;
+}
+
+public static function writeBool(bool $v): string
+{
+    return $v ? "\x01" : "\x00";
+}
+public function readUInt16(): int
+{
+    return $this->readInt16();
+}
 }
 

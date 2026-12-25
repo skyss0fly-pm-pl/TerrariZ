@@ -4,18 +4,24 @@ namespace TerrariZ;
 use TerrariZ\TerrariaProtocol\PacketHandler;
 use TerrariZ\Utils\Logger;
 use TerrariZ\Player\Player;
+use TerrariZ\World\World;
+use TerrariZ\World\Generator;
+use TerrariZ\World\WorldFile;
 
 class Server
 {
     private string $host;
     private int $port;
     private $serverSocket;
+    private World $world;
 	public bool $isPasswordEnabled = false;
 	public bool $isDebugEnabled = false;
     public string $serverPassword = '';
+
+    
 	
- /** @var Player[] */
-    private array $players = [];
+/** @var Player[] keyed by socketId */
+private array $players = [];
 
 
 
@@ -33,6 +39,7 @@ class Server
         } else {
             Logger::log("warning","Config.yml not found at $configPath\n");
         }
+
     }
 
     private function parseSimpleYaml(string $path): array
@@ -51,114 +58,139 @@ class Server
     }
 
     public function start(): void
-    {
-        $this->serverSocket = stream_socket_server("tcp://{$this->host}:{$this->port}", $errno, $errstr);
+{
+\TerrariZ\Utils\CrashHandler::register();
+    $this->serverSocket = stream_socket_server("tcp://{$this->host}:{$this->port}", $errno, $errstr);
 
-        if (!$this->serverSocket) {
-            die("Failed to start server: $errstr ($errno)\n");
+    if (!$this->serverSocket) {
+        die("Failed to start server: $errstr ($errno)\n");
+    }
+
+    Logger::log("info"," Terraria Server Online at {$this->host}:{$this->port}");
+
+    if ($this->isDebugEnabled) {
+        Logger::log(
+            "debug",
+            "This Server is Running in Debug Mode. To Disable Debug Mode,\n Go to Config.yml and set 'DebugEnabled' to false."
+        );
+    }
+
+    // Load or generate world
+    if (file_exists("world.wld")) {
+        $this->world = WorldFile::load("world.wld");
+    } else {
+        $this->world = new World(4200,1200,"TerrariZ World");
+        Generator::generate($this->world);
+        WorldFile::save($this->world,"world.wld");
+    }
+
+    while (true) {
+        $clientSocket = @stream_socket_accept($this->serverSocket, 5);
+
+        if ($clientSocket === false) {
+            continue;
         }
 
-        Logger::log("info"," Terraria Server Online at {$this->host}:{$this->port}\n");
-		 if ($this->isDebugEnabled == true) {
-			 Logger::log("debug","This Server is Running in Debug Mode. To Disable Debug Mode,\n Go to Config.yml and set 'DebugEnabled' to false.");
-		 }
+        Logger::log("info", "New Client Joining");
 
-        while (true) {
-            $clientSocket = @stream_socket_accept($this->serverSocket, 5);
+        while (!feof($clientSocket)) {
 
-            if ($clientSocket === false) {
-                continue; // No connection, loop again
+            // 🔥 Correct Terraria packet read (handles TCP fragmentation)
+            $packet = \TerrariZ\TerrariaProtocol\Packet::readPacket($clientSocket);
+
+            if ($packet === null) {
+                Logger::log("info","Client disconnected or sent nothing");
+                break;
             }
 
-            echo  "Client connected\n";
-			while (!feof($clientSocket)) {
-    $chunk = fread($clientSocket, 1024);
+            $packetId = $packet['id'];
+            $payload  = $packet['data'];
 
-    if ($chunk === false || $chunk === '') {
-        Logger::log("info","Client disconnected or sent nothing\n");
-        break;
+            if ($this->isDebugEnabled) {
+                Logger::log("debug","Parsed packet ID: $packetId");
+                Logger::log("debug","Payload bytes: " . bin2hex($payload));
+            }
+
+            PacketHandler::dispatch(
+                $packetId,
+                [
+                    'id'   => $packetId,
+                    'data' => $payload
+                ],
+                $clientSocket,
+                $this
+            );
+        }
+
+        fclose($clientSocket);
     }
-	if ($this->isDebugEnabled == true) {
-    Logger::log("debug","Raw bytes: " . bin2hex($chunk) . "\n");
 }
-    // Try to read packet length and ID
-    if (strlen($chunk) < 3) {
-        Logger::log("info","Chunk too small to be a packet\n");
-        continue;
-    }
-
-    $length = unpack('v', substr($chunk, 0, 2))[1];
-    $packetId = ord($chunk[2]);
-
-    if ($this->isDebugEnabled == true) {
-	Logger::log("debug","Parsed length: $length\n");
-    Logger::log("debug","Parsed packet ID: $packetId\n");
-	}
-    $payload = substr($chunk, 3, $length - 1);
-
-    $packetData = [
-        'id' => $packetId,
-        'data' => $payload,
-    ];
-
-    PacketHandler::dispatch($packetId, $packetData, $clientSocket, $this);
-}
-
-				fclose($clientSocket); // Only close after client is done
-				}
-				}
-				
     
 public function addPlayer($clientSocket, Player $player): void
 {
-    // 1) Cast the socket resource to a unique int key
     $sockId = (int)$clientSocket;
 
-    // 2) If they’re already here, just update the entry and bail
+    // If player already exists for this socket, keep their ID
     if (isset($this->players[$sockId])) {
+        $existing = $this->players[$sockId];
+
+        $player->setId($existing->getId());
+        $player->setSocketId($sockId);
+
         $this->players[$sockId] = $player;
         return;
     }
 
-    // 3) Generate your server‐side UID
+    // New player
     $newUid = $this->getNextServerUid();
 
-    // 4) Inject both IDs into the Player
     $player->setId($newUid);
     $player->setSocketId($sockId);
 
-    // 5) Store and log via the static Logger
     $this->players[$sockId] = $player;
-	if ($this->isDebugEnabled) {
-		
-    Logger::log(
-        "info",
-        "Player #{$newUid} ({$player->getUsername()}) joined on socket {$sockId}\n"
-    );
-	}
-	Logger::log(
-	"info",
-"{$player->getUsername()} joined the Server!");
+
+    if ($this->isDebugEnabled) {
+        Logger::log(
+            "debug",
+            "Player #{$newUid} ({$player->getUsername()}) joined on socket {$sockId}"
+        );
+    }
 }
 
-// Helper to pick the next available integer ID
+public function getPlayers(): array
+{
+    return array_values($this->players);
+}
+
+public function getPlayerBySocket($clientSocket): ?Player
+{
+    return $this->players[(int)$clientSocket] ?? null;
+}
+
+public function removePlayerBySocket($clientSocket): void
+{
+    unset($this->players[(int)$clientSocket]);
+}
+public function getWorld(): World
+{
+    return $this->world;
+}
+
+public function getClientStream($player)
+{
+    return $player->getSocket();
+}
 private function getNextServerUid(): int
 {
     if (empty($this->players)) {
         return 1;
     }
-    // Max existing plus one
-    return max(array_map(fn(Player $p) => $p->getId(), $this->players)) + 1;
-}
 
-public function getPlayers(): array
-{
-    return $this->players;
-}   
+    $ids = array_map(
+        fn(Player $p) => $p->getId() ?? 0,
+        $this->players
+    );
 
-public function getPlayerBySocket($clientSocket): ?Player
-{
-    $sockId = (int)$clientSocket;
-    return $this->players[$sockId] ?? null; 
+    return max($ids) + 1;
 }
 }

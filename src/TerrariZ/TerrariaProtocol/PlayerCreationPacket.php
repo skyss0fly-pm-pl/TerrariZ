@@ -4,6 +4,8 @@ namespace TerrariZ\TerrariaProtocol;
 use TerrariZ\TerrariaProtocol\PacketInterface;
 use TerrariZ\Server;
 use TerrariZ\TerrariaProtocol\Packet;
+use TerrariZ\TerrariaProtocol\WorldInfoPacket;
+use TerrariZ\TerrariaProtocol\SpawnPlayerPacket;
 use TerrariZ\Player\Player;
 use TerrariZ\Utils\Logger;
 
@@ -13,25 +15,21 @@ class PlayerCreationPacket implements PacketInterface
 
     public function handle(array $data, $clientSocket, Server $server): void
     {
-        $pkt = new Packet($data['data']);
+$pkt = new Packet($data['data']);
 
-        // 1) Correct: whoAmI byte
-        $uid = $pkt->readByte();
+$uid = $pkt->readByte();
 
-        // 2) Correct order: skinVariant + hair BEFORE the username
-        $skinVariant = $pkt->readByte();
-        $hair        = $pkt->readByte();
+$hairVariant = $pkt->readByte(); // unused but present
+$hair        = $pkt->readByte();
+$hairDye     = $pkt->readByte();
+$hideVisuals = $pkt->readByte();
+$hideVisuals2= $pkt->readByte();
+$hideMisc    = $pkt->readByte();
+$skinVariant = $pkt->readByte();
 
-        // 3) Now we read the username (string)
-        $username = $pkt->readString();
+$username = $pkt->readString();
 
-        Logger::log("debug", "Parsed username: {$username}");
-
-        // 4) Rest of appearance bytes
-        $hairDye      = $pkt->readByte();
-        $hideVisuals  = $pkt->readByte();
-        $hideVisuals2 = $pkt->readByte();
-        $hideMisc     = $pkt->readByte();
+Logger::log("debug", "Parsed username: {$username}");
 
         // Colors
         $hairColor        = [$pkt->readByte(), $pkt->readByte(), $pkt->readByte()];
@@ -73,5 +71,7 @@ class PlayerCreationPacket implements PacketInterface
         $server->addPlayer($clientSocket, $player);
 
         Logger::log("info", "{$username} joined the Server!");
+//WorldInfoPacket::send($clientSocket, $server->getWorld(), $server);
+
     }
 }
