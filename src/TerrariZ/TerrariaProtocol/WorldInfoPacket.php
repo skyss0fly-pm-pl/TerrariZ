@@ -4,9 +4,20 @@ namespace TerrariZ\TerrariaProtocol;
 use TerrariZ\Server;
 use TerrariZ\World\World;
 
-final class WorldInfoPacket
+final class WorldInfoPacket implements PacketInterface
 {
     public const ID = 7;
+
+    public static function getId(): int
+    {
+        return self::ID;
+    }
+
+    public function handle(array $frame, $clientSocket, Server $server): void
+    {
+        // Packet 7 is normally server -> client; respond with current world info if ever received.
+        self::send($clientSocket, $server->getWorld(), $server, true);
+    }
 
     public static function send($clientSocket, World $world, Server $server, bool $flushNow = false): void
     {
