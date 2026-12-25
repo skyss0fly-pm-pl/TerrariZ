@@ -87,11 +87,15 @@ final class EssentialTilesPacket implements PacketInterface
             }
         }
 
+        $totalRanges = count($ranges);
+        if ($totalRanges > 0) {
+            StatusPacket::send($clientSocket, $server, $totalRanges, 'Receiving tile data', 0, false);
+        }
         if ($frames !== []) {
             $server->queueSectionFrames($clientSocket, $frames);
         }
-        $server->queueSectionFrames11($clientSocket, $ranges);
-        StatusPacket::send($clientSocket, $server, count($ranges), 'Receiving tile data', 0, true);
-        
+        if ($ranges !== []) {
+            $server->queueSectionFrames11($clientSocket, $ranges);
+        }
     }
 }
