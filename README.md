@@ -1,6 +1,11 @@
 # TerrariZ
 TerrariZ is a server software written in php (IN Development)
-
+Development Schedule 2027:
+January: Development Will commence again.
+February: Early Stage Testing features.
+March: Estimated Beta Version Release Candidate
+April: Estimated Release Candidate Stable Major Version
+May: Estimated Stable Release
 
 # Current Features:
 - Logger Class,
