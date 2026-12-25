@@ -17,14 +17,13 @@ class Packet
     public function getPos(): int { return $this->pos; }
 
     public static function encode(int $packetId, string $payload): string
-{
-    $length = strlen($payload) + 3;
-    if ($length > 65535) {
-        throw new \OverflowException("Packet {$packetId} exceeds uint16 length limit: {$length} bytes");
+    {
+        $length = strlen($payload) + 3;
+        if ($length > 65535) {
+            throw new \OverflowException("Packet {$packetId} exceeds uint16 length limit: {$length} bytes");
+        }
+        return pack('v', $length) . chr($packetId) . $payload;
     }
-    return pack('v', $length) . chr($packetId) . $payload;
-}
-
 
     /**
      * Extracts all complete framed packets from a mutable TCP read buffer.
@@ -39,12 +38,11 @@ class Packet
         while ($bufLen - $offset >= 3) {
             $length = unpack('v', substr($buffer, $offset, 2))[1];
             if ($length < 3) {
-                // Desynced stream; clear buffer
                 $offset = $bufLen;
                 break;
             }
             if ($bufLen - $offset < $length) {
-                break; // wait for full packet
+                break;
             }
 
             $id = ord($buffer[$offset + 2]);
@@ -77,8 +75,18 @@ class Packet
 
     public static function writeBool(bool $v): string { return $v ? "\x01" : "\x00"; }
     public static function writeString(string $str): string { return chr(strlen($str)) . $str; }
-    public static function writeInt16(int $v): string { return pack('v', $v); }
-    public static function writeInt32(int $v): string { return pack('V', $v); }
+
+    public static function writeInt16(int $v): string
+    {
+        $v = max(-32768, min(32767, $v));
+        return pack('s', $v);
+    }
+
+    public static function writeInt32(int $v): string
+    {
+        $v = max(-2147483648, min(2147483647, $v));
+        return pack('l', $v);
+    }
 
     public static function writeNetworkText(string $text, int $mode = 0, array $substitutions = []): string
     {
@@ -105,12 +113,21 @@ class Packet
         if ($this->pos + 2 > strlen($this->data)) {
             throw new \RuntimeException("Packet too short for 16-bit at {$this->pos}");
         }
+        $val = unpack('s', substr($this->data, $this->pos, 2))[1];
+        $this->pos += 2;
+        return $val;
+    }
+
+    public function readUInt16(): int
+    {
+        if ($this->pos + 2 > strlen($this->data)) {
+            throw new \RuntimeException("Packet too short for uint16 at {$this->pos}");
+        }
         $val = unpack('v', substr($this->data, $this->pos, 2))[1];
         $this->pos += 2;
         return $val;
     }
 
-    public function readUInt16(): int { return $this->readInt16(); }
     public function newreadInt16(): int { return $this->readInt16(); }
 
     public function readInt32(): int
@@ -118,7 +135,7 @@ class Packet
         if ($this->pos + 4 > strlen($this->data)) {
             throw new \RuntimeException("Packet too short for 32-bit at {$this->pos}");
         }
-        $val = unpack('V', substr($this->data, $this->pos, 4))[1];
+        $val = unpack('l', substr($this->data, $this->pos, 4))[1];
         $this->pos += 4;
         return $val;
     }
