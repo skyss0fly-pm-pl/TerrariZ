@@ -43,6 +43,9 @@ class Server
     /** @var array<int, bool> socketId => whether spawn/completion was sent */
     private array $spawnSent = [];
 
+    /** @var array<int, bool> socketId => whether first Packet 10 frame was dumped */
+    private array $dumpedFirstSection = [];
+
     public function __construct(string $host = '0.0.0.0', int $port = 7777)
     {
         $this->host = $host;
@@ -146,6 +149,7 @@ class Server
                     $this->writeBuffers[$id] = '';
                     $this->sectionQueues[$id] = [];
                     $this->sectionTotals[$id] = 0;
+                    $this->dumpedFirstSection[$id] = false;
                     Logger::log('info', "New Client Joining (socket {$id})");
                 }
             }
@@ -169,7 +173,7 @@ class Server
 
                 foreach ($frames as $frame) {
                     if ($this->isDebugEnabled) {
-                        Logger::log('debug', "Parsed packet ID: {$frame['id']}");
+                        Logger::log('debug', "Parsed packet ID: {$frame['id']} len=" . strlen($frame['data']));
                     }
                     PacketHandler::dispatch($frame['id'], $frame, $sock, $this);
                     if (!isset($this->clients[$id])) {
@@ -196,6 +200,14 @@ class Server
         if (!isset($this->clients[$id])) {
             return;
         }
+
+        if (empty($this->dumpedFirstSection[$id]) && strlen($bytes) >= 3 && ord($bytes[2]) === 10) {
+            $this->dumpedFirstSection[$id] = true;
+            @file_put_contents('/tmp/p10_first.bin', $bytes);
+            $hdrLen = unpack('v', substr($bytes, 0, 2))[1];
+            Logger::log('debug', "Dumped first P10 frame sock={$id} total=" . strlen($bytes) . " hdrLen={$hdrLen}");
+        }
+
         $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . $bytes;
         if ($flushNow) {
             $this->flushClientBuffer($id);
@@ -282,6 +294,12 @@ class Server
             return;
         }
 
+        if ($this->isDebugEnabled) {
+            $pktId = strlen($buf) >= 3 ? ord($buf[2]) : -1;
+            $hdrLen = strlen($buf) >= 2 ? unpack('v', substr($buf, 0, 2))[1] : 0;
+            Logger::log('debug', "FLUSH sock={$id} bytes=" . strlen($buf) . " firstId={$pktId} firstLen={$hdrLen}");
+        }
+
         $written = @fwrite($sock, $buf);
         if ($written === false) {
             if (@feof($sock)) {
@@ -292,6 +310,9 @@ class Server
 
         if ($written > 0) {
             $this->writeBuffers[$id] = substr($buf, $written);
+            if ($this->isDebugEnabled && $written < strlen($buf)) {
+                Logger::log('debug', "SHORT_WRITE sock={$id} wrote={$written}/" . strlen($buf));
+            }
         }
     }
 
@@ -308,7 +329,8 @@ class Server
             $this->writeBuffers[$id],
             $this->sectionQueues[$id],
             $this->sectionTotals[$id],
-            $this->spawnSent[$id]
+            $this->spawnSent[$id],
+            $this->dumpedFirstSection[$id]
         );
     }
 
