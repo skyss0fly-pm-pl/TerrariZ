@@ -1,10 +1,13 @@
 <?php
+
 namespace TerrariZ\TerrariaProtocol;
 
 use TerrariZ\Server;
 
 class WorldTilePacket
 {
+    public const ID = 10;
+
     public static function sendInitial($client, Server $server): void
     {
         $world = $server->getWorld();
@@ -14,28 +17,38 @@ class WorldTilePacket
 
         for ($sx = 0; $sx < $world->width; $sx += $sectionW) {
             for ($sy = 0; $sy < $world->height; $sy += $sectionH) {
+                $w = min($sectionW, $world->width - $sx);
+                $h = min($sectionH, $world->height - $sy);
 
-                $payload  = pack('v', $sx);
-                $payload .= pack('v', $sy);
-                $payload .= pack('v', $sectionW);
-                $payload .= pack('v', $sectionH);
+                $payload  = chr(0); // compressed = 0 (raw RLE)
+                $payload .= pack('l', $sx);
+                $payload .= pack('l', $sy);
+                $payload .= pack('v', $w);
+                $payload .= pack('v', $h);
 
-                $tileCount = $sectionW * $sectionH;
+                // Tile counts / chest / sign / TE counts (zeroed for empty air sections)
+                $payload .= pack('v', 0); // tileTypeCount
 
-                // RLE: all air tiles
+                $tileCount = $w * $h;
                 while ($tileCount > 0) {
                     $run = min(255, $tileCount);
-
                     $payload .= chr(0);   // flags = air
                     $payload .= chr($run); // RLE count
-
                     $tileCount -= $run;
                 }
 
-                Packet::writePacket($client, 49, $payload, $server);
+                Packet::writePacket($client, self::ID, $payload, $server, false);
             }
         }
 
-        Packet::writePacket($client, 52, '', $server);
+        // Frame sections (Packet 11): startX, startY, endX, endY (int16 LE)
+        $endX = (int) floor(($world->width - 1) / $sectionW);
+        $endY = (int) floor(($world->height - 1) / $sectionH);
+        $framePayload = pack('v', 0)
+            . pack('v', 0)
+            . pack('v', $endX)
+            . pack('v', $endY);
+
+        Packet::writePacket($client, 11, $framePayload, $server, true);
     }
 }
