@@ -55,15 +55,15 @@ final class EssentialTilesPacket implements PacketInterface
         $ranges = [];
         $frames = [];
 
-        // Priority section is flushed immediately; its frame-11 range still belongs in $ranges.
+        // Priority section is flushed immediately; its Packet 11 range still belongs in $ranges.
         $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, true);
         if ($firstFrame !== null) {
             $server->enqueueClientWrite($clientSocket, $firstFrame, true);
             $ranges[] = [
-                intdiv($prioX, self::SECTION_W),
-                intdiv($prioY, self::SECTION_H),
-                intdiv($prioX + $prioW - 1, self::SECTION_W),
-                intdiv($prioY + $prioH - 1, self::SECTION_H),
+                $prioX,
+                $prioY,
+                $prioX + $prioW - 1,
+                $prioY + $prioH - 1,
             ];
         }
 
@@ -79,10 +79,10 @@ final class EssentialTilesPacket implements PacketInterface
                 if ($frame !== null) {
                     $frames[] = $frame;
                     $ranges[] = [
-                        intdiv($x, self::SECTION_W),
-                        intdiv($y, self::SECTION_H),
-                        intdiv($x + $w - 1, self::SECTION_W),
-                        intdiv($y + $h - 1, self::SECTION_H),
+                        $x,
+                        $y,
+                        $x + $w - 1,
+                        $y + $h - 1,
                     ];
                 }
             }
