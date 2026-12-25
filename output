@@ -1,38 +1,35 @@
-[2026-12-25 16:06:19] [debug] Queued packet ID: 7 len=69
-[2026-12-25 16:06:19] [debug] FLUSH sock=45 bytes=69 firstId=7 firstLen=69
-[2026-12-25 16:06:19] [debug] RX sock=45 id=8 len=9
-[2026-12-25 16:06:19] [debug] Dispatching packet ID 8 (9 bytes)
-[2026-12-25 16:06:19] [debug] P10_CHECK {"ok":true,"pktLen":640,"actualLen":640,"compressed":1,"mode":"raw_deflate","origin":"2000,300","size":"200x150","encodedBytes":618,"inflatedBytes":1125,"runs":426,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
-[2026-12-25 16:06:19] [debug] FLUSH sock=45 bytes=640 firstId=10 firstLen=640
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=28 firstId=9 firstLen=28
-[2026-12-25 16:06:20] [debug] Queued packet ID: 9 len=28
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=4065 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1768 firstId=10 firstLen=577
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=3996 firstId=10 firstLen=836
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2544 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1799 firstId=10 firstLen=461
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1898 firstId=10 firstLen=621
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=3029 firstId=10 firstLen=619
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=3162 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2104 firstId=10 firstLen=720
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2046 firstId=10 firstLen=735
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2946 firstId=10 firstLen=522
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2390 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2000 firstId=10 firstLen=555
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1653 firstId=10 firstLen=478
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2369 firstId=10 firstLen=635
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=3087 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2084 firstId=10 firstLen=107
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2067 firstId=10 firstLen=608
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2513 firstId=10 firstLen=706
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2924 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1745 firstId=10 firstLen=83
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1701 firstId=10 firstLen=626
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2357 firstId=10 firstLen=580
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=3147 firstId=10 firstLen=27
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2183 firstId=10 firstLen=109
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1847 firstId=10 firstLen=603
-[2026-12-25 16:06:20] [debug] Finished queuing 167 section frames for socket 45
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=2430 firstId=10 firstLen=685
-[2026-12-25 16:06:20] [debug] Flushed 168 Packet 11 section frames for socket 45
-[2026-12-25 16:06:20] [debug] FLUSH sock=45 bytes=1848 firstId=11 firstLen=11
+[2026-12-25 16:09:43] [debug] Dispatching packet ID 8 (9 bytes)
+[2026-12-25 16:09:43] [debug] P10_CHECK {"ok":true,"pktLen":640,"actualLen":640,"compressed":1,"mode":"raw_deflate","origin":"2000,300","size":"200x150","encodedBytes":618,"inflatedBytes":1125,"runs":426,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
+[2026-12-25 16:09:43] [debug] FLUSH sock=45 bytes=640 firstId=10 firstLen=640
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=29 firstId=9 firstLen=29
+[2026-12-25 16:09:44] [debug] Queued packet ID: 9 len=29
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=4065 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1768 firstId=10 firstLen=577
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=3996 firstId=10 firstLen=836
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2544 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1799 firstId=10 firstLen=461
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1898 firstId=10 firstLen=621
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=3029 firstId=10 firstLen=619
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=3162 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2104 firstId=10 firstLen=720
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2046 firstId=10 firstLen=735
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2946 firstId=10 firstLen=522
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2390 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2000 firstId=10 firstLen=555
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1653 firstId=10 firstLen=478
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2369 firstId=10 firstLen=635
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=3087 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2084 firstId=10 firstLen=107
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2067 firstId=10 firstLen=608
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2513 firstId=10 firstLen=706
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2924 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1745 firstId=10 firstLen=83
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1701 firstId=10 firstLen=626
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2357 firstId=10 firstLen=580
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=3147 firstId=10 firstLen=27
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2183 firstId=10 firstLen=109
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1847 firstId=10 firstLen=603
+[2026-12-25 16:09:44] [debug] Finished queuing 167 section frames for socket 45
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=2430 firstId=10 firstLen=685
+[2026-12-25 16:09:44] [debug] Flushed 168 Packet 11 section frames for socket 45
+[2026-12-25 16:09:44] [debug] FLUSH sock=45 bytes=1848 firstId=11 firstLen=11
