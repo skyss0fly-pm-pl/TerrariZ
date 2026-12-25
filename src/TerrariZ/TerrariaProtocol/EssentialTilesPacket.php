@@ -25,28 +25,38 @@ class EssentialTilesPacket implements PacketInterface
             $width = $world->getWidth();
             $height = $world->getHeight();
 
-            $sectionsX = intdiv($width, 200);
-            $sectionsY = intdiv($height, 150);
-            StatusPacket::send($clientSocket, $sectionsX * $sectionsY, 'Receiving world data', $server);
+            $secW = 200;
+            $secH = 150;
+            $sectionsX = intdiv($width, $secW);
+            $sectionsY = intdiv($height, $secH);
 
-            // Priority 1: spawn area flushed right away
+            StatusPacket::send($clientSocket, $sectionsX * $sectionsY, 'Receiving world data', $server, true);
+
+            // Clamp priority section to a standard 200x150 grid cell around spawn
+            $prioX = max(0, min($width - $secW, (int) (intdiv(max(0, $spawnX), $secW) * $secW)));
+            $prioY = max(0, min($height - $secH, (int) (intdiv(max(0, $spawnY), $secH) * $secH)));
+
+            // Priority 1: spawn section flushed immediately
             SendSectionPacket::send(
                 $clientSocket,
                 $world,
-                max(0, $spawnX - 200),
-                max(0, $spawnY - 150),
-                400,
-                300,
+                $prioX,
+                $prioY,
+                $secW,
+                $secH,
                 $server,
                 true,
                 true
             );
 
-            // Priority 2: queue remaining sections to stream across ticks
+            // Priority 2: queue remaining sections, skipping the already-sent spawn cell
             $frames = [];
-            for ($sx = 0; $sx < $width; $sx += 200) {
-                for ($sy = 0; $sy < $height; $sy += 150) {
-                    $frames[] = SendSectionPacket::encodeFrame($world, $sx, $sy, 200, 150, true);
+            for ($sx = 0; $sx < $width; $sx += $secW) {
+                for ($sy = 0; $sy < $height; $sy += $secH) {
+                    if ($sx === $prioX && $sy === $prioY) {
+                        continue;
+                    }
+                    $frames[] = SendSectionPacket::encodeFrame($world, $sx, $sy, $secW, $secH, true);
                 }
             }
             $server->queueSectionFrames($clientSocket, $frames);
