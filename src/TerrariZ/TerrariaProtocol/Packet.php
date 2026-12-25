@@ -17,10 +17,14 @@ class Packet
     public function getPos(): int { return $this->pos; }
 
     public static function encode(int $packetId, string $payload): string
-    {
-        $length = strlen($payload) + 3;
-        return pack('v', $length) . chr($packetId) . $payload;
+{
+    $length = strlen($payload) + 3;
+    if ($length > 65535) {
+        throw new \OverflowException("Packet {$packetId} exceeds uint16 length limit: {$length} bytes");
     }
+    return pack('v', $length) . chr($packetId) . $payload;
+}
+
 
     /**
      * Extracts all complete framed packets from a mutable TCP read buffer.
