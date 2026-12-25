@@ -3,8 +3,10 @@ namespace TerrariZ;
 
 use TerrariZ\Player\Player;
 use TerrariZ\TerrariaProtocol\CompleteConnectionAndSpawnPacket;
+use TerrariZ\TerrariaProtocol\FinishedConnectingToServerPacket;
 use TerrariZ\TerrariaProtocol\Packet;
 use TerrariZ\TerrariaProtocol\PacketHandler;
+use TerrariZ\TerrariaProtocol\PlayerBuffPacket;
 use TerrariZ\TerrariaProtocol\SectionCompletePacket;
 use TerrariZ\TerrariaProtocol\StatusPacket;
 use TerrariZ\Utils\CrashHandler;
@@ -50,7 +52,10 @@ class Server
     /** @var array<int, bool> socketId => whether status-clear was sent for current batch */
     private array $sectionsCompletedSent = [];
 
-    /** @var array<int, bool> socketId => whether Packet 49 was sent after completion */
+    /** @var array<int, bool> socketId => whether Packet 129 was sent after completion */
+    private array $finishedConnectingSent = [];
+
+    /** @var array<int, bool> socketId => whether Packet 49 was sent after Packet 129 */
     private array $completeConnectionSent = [];
 
     /** @var array<int, bool> socketId => whether spawn/completion was sent */
@@ -177,6 +182,7 @@ class Server
                     $this->sectionFrameQueues[$id] = [];
                     $this->sectionTotals[$id] = 0;
                     $this->sectionsCompletedSent[$id] = false;
+                    $this->finishedConnectingSent[$id] = false;
                     $this->completeConnectionSent[$id] = false;
                     $this->spawnSent[$id] = false;
                     $this->dumpedFirstSection[$id] = false;
@@ -265,6 +271,7 @@ class Server
             return;
         }
         $this->sectionsCompletedSent[$id] = false;
+        $this->finishedConnectingSent[$id] = false;
         $this->completeConnectionSent[$id] = false;
         $this->sectionTotals[$id] = ($this->sectionTotals[$id] ?? 0) + count($frames) + $alreadySentCount;
         foreach ($frames as $frame) {
@@ -310,6 +317,7 @@ class Server
                     $this->sectionFrameQueues[$id],
                     $this->sectionTotals[$id],
                     $this->sectionsCompletedSent[$id],
+                    $this->finishedConnectingSent[$id],
                     $this->completeConnectionSent[$id]
                 );
                 continue;
@@ -391,10 +399,41 @@ class Server
         // Clear status overlay with HideStatusTextPercent (1) after all Packet 10 + 11 bytes drain.
         StatusPacket::send($sock, $this, 0, '', 1, true);
 
-        // One-shot post-clear test using Packet 49 instead of 129.
+        // 1. Mobile 1.4.6.2 needs 129 to leave the loading screen.
+        if (empty($this->finishedConnectingSent[$id]) && ($this->writeBuffers[$id] ?? '') === '') {
+            $this->finishedConnectingSent[$id] = true;
+            FinishedConnectingToServerPacket::send($sock, $this, true);
+        }
+
+        // 2. Follow up once with 49 as a spawn/playing nudge.
         if (empty($this->completeConnectionSent[$id]) && ($this->writeBuffers[$id] ?? '') === '') {
             $this->completeConnectionSent[$id] = true;
             CompleteConnectionAndSpawnPacket::send($sock, $this, true);
+        }
+
+        // 3. One-shot initial active/HP/mana/buff sync using 0-based slot fallback.
+        if (empty($this->spawnSent[$id]) && ($this->writeBuffers[$id] ?? '') === '') {
+            $this->spawnSent[$id] = true;
+            $player = $this->players[$id] ?? null;
+            $slotId = $player !== null ? max(0, (int) ($player->getId() ?? 0) - 1) : 0;
+            $slotByte = chr($slotId & 0xFF);
+
+            Packet::writePacket($sock, 14, $slotByte . Packet::writeBool(true), $this, false);
+            Packet::writePacket(
+                $sock,
+                16,
+                Packet::writeInt16($slotId) . Packet::writeInt16(100) . Packet::writeInt16(100),
+                $this,
+                false
+            );
+            Packet::writePacket(
+                $sock,
+                42,
+                Packet::writeInt16($slotId) . Packet::writeInt16(20) . Packet::writeInt16(20),
+                $this,
+                false
+            );
+            PlayerBuffPacket::sendToSocket($sock, $this, $slotId, [], true);
         }
     }
 
@@ -447,6 +486,7 @@ class Server
             $this->sectionFrameQueues[$id],
             $this->sectionTotals[$id],
             $this->sectionsCompletedSent[$id],
+            $this->finishedConnectingSent[$id],
             $this->completeConnectionSent[$id],
             $this->spawnSent[$id],
             $this->dumpedFirstSection[$id]
