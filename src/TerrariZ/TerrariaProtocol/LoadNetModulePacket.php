@@ -32,14 +32,12 @@ class LoadNetModulePacket implements PacketInterface
         }
 
         if ($server->isDebugEnabled) {
-            Logger::log(
-                'debug',
-                "NetModule {$moduleId} len=" . strlen($remaining)
-            );
+            $extra = '';
+            if ($moduleId === 6 && strlen($remaining) >= 2) {
+                $powerId = unpack('v', substr($remaining, 0, 2))[1];
+                $extra = " powerId={$powerId}";
+            }
+            Logger::log('debug', "NetModule {$moduleId} len=" . strlen($remaining) . $extra);
         }
-
-        // Module 6 = Text/Chat module. Keeping this a no-op avoids framing errors,
-        // though the "Receiving tile data complete" hang is still more likely upstream
-        // in your 49/12/14/16/42/50 slot sync or missing post-spawn state.
     }
 }
