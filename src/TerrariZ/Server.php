@@ -9,6 +9,7 @@ use TerrariZ\TerrariaProtocol\PacketHandler;
 use TerrariZ\TerrariaProtocol\PlayerBuffPacket;
 use TerrariZ\TerrariaProtocol\SectionCompletePacket;
 use TerrariZ\TerrariaProtocol\StatusPacket;
+use TerrariZ\TerrariaProtocol\WorldInfoPacket;
 use TerrariZ\Utils\CrashHandler;
 use TerrariZ\Utils\Logger;
 use TerrariZ\Utils\Packet10Inspector;
@@ -27,6 +28,9 @@ class Server
     public bool $isPasswordEnabled = false;
     public bool $isDebugEnabled = true;
     public string $serverPassword = '';
+
+    /** @var float Seconds between WorldInfo time-sync keepalives for spawned clients */
+    public float $keepaliveInterval = 3.0;
 
     /** @var array<int, resource> socketId => client stream */
     private array $clients = [];
@@ -63,6 +67,12 @@ class Server
 
     /** @var array<int, bool> socketId => whether first Packet 10 frame was inspected/dumped */
     private array $dumpedFirstSection = [];
+
+    /** @var array<int, float> socketId => monotonic timestamp of last received bytes */
+    private array $lastRxAt = [];
+
+    /** @var array<int, float> socketId => monotonic timestamp of last keepalive sync */
+    private array $lastKeepaliveAt = [];
 
     public function __construct(string $host = '0.0.0.0', int $port = 7777)
     {
@@ -171,9 +181,13 @@ class Server
                         $rawSock = @socket_import_stream($conn);
                         if ($rawSock !== false) {
                             @socket_set_option($rawSock, SOL_TCP, TCP_NODELAY, 1);
+                            if (defined('SO_KEEPALIVE')) {
+                                @socket_set_option($rawSock, SOL_SOCKET, SO_KEEPALIVE, 1);
+                            }
                         }
                     }
 
+                    $now = microtime(true);
                     $id = $this->socketId($conn);
                     $this->clients[$id] = $conn;
                     $this->readBuffers[$id] = '';
@@ -186,6 +200,8 @@ class Server
                     $this->completeConnectionSent[$id] = false;
                     $this->spawnSent[$id] = false;
                     $this->dumpedFirstSection[$id] = false;
+                    $this->lastRxAt[$id] = $now;
+                    $this->lastKeepaliveAt[$id] = $now;
                     Logger::log('info', "New Client Joining (socket {$id})");
                 }
             }
@@ -199,11 +215,12 @@ class Server
 
                 if ($chunk === '' || $chunk === false) {
                     if (@feof($sock)) {
-                        $this->disconnect($id);
+                        $this->disconnectWithReason($id, 'eof');
                     }
                     continue;
                 }
 
+                $this->lastRxAt[$id] = microtime(true);
                 $this->readBuffers[$id] = ($this->readBuffers[$id] ?? '') . $chunk;
                 $frames = Packet::extractFrames($this->readBuffers[$id]);
 
@@ -236,6 +253,8 @@ class Server
                     $this->maybeSendSectionCompletion($id, $sock);
                 }
             }
+
+            $this->tickKeepalive(microtime(true));
         }
     }
 
@@ -434,6 +453,38 @@ class Server
                 false
             );
             PlayerBuffPacket::sendToSocket($sock, $this, $slotId, [], true);
+            $this->lastKeepaliveAt[$id] = microtime(true);
+        }
+    }
+
+    private function tickKeepalive(float $now): void
+    {
+        if ($this->keepaliveInterval <= 0) {
+            return;
+        }
+
+        foreach ($this->clients as $id => $sock) {
+            if (!is_resource($sock)) {
+                continue;
+            }
+            if (empty($this->spawnSent[$id])) {
+                continue;
+            }
+            if (!empty($this->sectionQueues[$id]) || !empty($this->sectionFrameQueues[$id])) {
+                continue;
+            }
+            if (($this->writeBuffers[$id] ?? '') !== '') {
+                continue;
+            }
+
+            $last = $this->lastKeepaliveAt[$id] ?? 0.0;
+            if (($now - $last) < $this->keepaliveInterval) {
+                continue;
+            }
+
+            $this->lastKeepaliveAt[$id] = $now;
+            $this->world->time = (int) (($this->world->time ?? 0) + 180) % 86400;
+            WorldInfoPacket::send($sock, $this->world, $this, true);
         }
     }
 
@@ -458,7 +509,9 @@ class Server
         $written = @fwrite($sock, $buf);
         if ($written === false) {
             if (@feof($sock)) {
-                $this->disconnect($id);
+                $this->disconnectWithReason($id, 'write_eof');
+            } else {
+                $this->disconnectWithReason($id, 'write_error');
             }
             return;
         }
@@ -471,58 +524,7 @@ class Server
         }
     }
 
-    public function disconnect(int $id): void
+    private function disconnectWithReason(int $id, string $reason): void
     {
-        $sock = $this->clients[$id] ?? null;
-        if (is_resource($sock)) {
-            @fclose($sock);
-        }
-        unset(
-            $this->clients[$id],
-            $this->players[$id],
-            $this->readBuffers[$id],
-            $this->writeBuffers[$id],
-            $this->sectionQueues[$id],
-            $this->sectionFrameQueues[$id],
-            $this->sectionTotals[$id],
-            $this->sectionsCompletedSent[$id],
-            $this->finishedConnectingSent[$id],
-            $this->completeConnectionSent[$id],
-            $this->spawnSent[$id],
-            $this->dumpedFirstSection[$id]
-        );
-    }
-
-    public function addPlayer($clientSocket, Player $player): void
-    {
-        $sockId = $this->socketId($clientSocket);
-
-        if (isset($this->players[$sockId])) {
-            $existing = $this->players[$sockId];
-            $player->setId($existing->getId());
-            $player->setSocketId($sockId);
-            $this->players[$sockId] = $player;
-            return;
-        }
-
-        $newUid = $this->getNextServerUid();
-        $player->setId($newUid);
-        $player->setSocketId($sockId);
-        $this->players[$sockId] = $player;
-    }
-
-    public function getPlayers(): array { return array_values($this->players); }
-    public function getPlayerBySocket($clientSocket): ?Player { return $this->players[$this->socketId($clientSocket)] ?? null; }
-    public function removePlayerBySocket($clientSocket): void { unset($this->players[$this->socketId($clientSocket)]); }
-    public function getWorld(): World { return $this->world; }
-    public function getClientStream($player) { return $player->getSocket(); }
-
-    private function getNextServerUid(): int
-    {
-        if (empty($this->players)) {
-            return 1;
-        }
-        $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
-        return max($ids) + 1;
-    }
-}
+        if ($this->isDebugEnabled) {
+            $rxAge = isset($this->lastRxAt[$id]) ? round(microtime(true) - $this->lastRxAt[$id], 2) : -1
