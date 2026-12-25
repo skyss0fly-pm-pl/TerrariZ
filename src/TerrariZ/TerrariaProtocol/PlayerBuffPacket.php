@@ -10,7 +10,7 @@ final class PlayerBuffPacket implements PacketInterface
 {
     public const ID = 50;
     public const PACKET_ID = 50;
-    public const MAX_BUFFS = 44; // 1.4.4+ / 1.4.6.2 buff slots (1 + 44*2 = 89 payload, +3 hdr = 92)
+    public const BUFF_SLOTS = 22; // 1 + (22 * 2) = 45 bytes payload
 
     public static function getId(): int
     {
@@ -20,10 +20,18 @@ final class PlayerBuffPacket implements PacketInterface
     public function handle(array $packet, $clientSocket, Server $server): void
     {
         $raw = (string) ($packet['data'] ?? '');
-        $minLen = 1 + (22 * 2);
+        $expectedLen = 1 + (self::BUFF_SLOTS * 2);
 
-        if (strlen($raw) < $minLen) {
-            Logger::log('debug', 'PlayerBuff short payload len=' . strlen($raw));
+        if (strlen($raw) < 1) {
+            Logger::log('debug', 'PlayerBuff empty payload');
+            return;
+        }
+
+        if (strlen($raw) < $expectedLen) {
+            Logger::log(
+                'debug',
+                'PlayerBuff short payload len=' . strlen($raw) . ' expected=' . $expectedLen
+            );
             return;
         }
 
@@ -31,11 +39,9 @@ final class PlayerBuffPacket implements PacketInterface
 
         try {
             $playerId = $pkt->readByte() & 0xFF;
-            $availableSlots = intdiv(strlen($raw) - 1, 2);
-            $count = min(self::MAX_BUFFS, $availableSlots);
+            $buffs = [];
 
-            $buffs = array_fill(0, self::MAX_BUFFS, 0);
-            for ($i = 0; $i < $count; $i++) {
+            for ($i = 0; $i < self::BUFF_SLOTS; $i++) {
                 $buffs[$i] = $pkt->readUInt16();
             }
 
@@ -52,7 +58,7 @@ final class PlayerBuffPacket implements PacketInterface
             if ($server->isDebugEnabled) {
                 $name = method_exists($player, 'getUsername') ? $player->getUsername() : 'unknown';
                 $pid = method_exists($player, 'getId') ? ($player->getId() ?? $playerId) : $playerId;
-                Logger::log('debug', "Player {$pid} ({$name}) buffs updated ({$count} slots)");
+                Logger::log('debug', "Player {$pid} ({$name}) buffs updated (" . self::BUFF_SLOTS . " slots)");
             }
 
             $sourceId = method_exists($player, 'getId') ? ($player->getId() ?? $playerId) : $playerId;
@@ -83,7 +89,7 @@ final class PlayerBuffPacket implements PacketInterface
     ): void {
         $payload = chr($playerId & 0xFF);
 
-        for ($i = 0; $i < self::MAX_BUFFS; $i++) {
+        for ($i = 0; $i < self::BUFF_SLOTS; $i++) {
             $buffId = max(0, min(65535, (int) ($buffs[$i] ?? 0)));
             $payload .= pack('v', $buffId);
         }
