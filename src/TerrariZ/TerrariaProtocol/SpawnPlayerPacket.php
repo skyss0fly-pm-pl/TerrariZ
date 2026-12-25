@@ -57,7 +57,8 @@ final class SpawnPlayerPacket implements PacketInterface
                 $server,
                 false
             );
-            Packet::writePacket($clientSocket, 50, $slotByte . str_repeat("\x00", 44), $server, true);
+
+            PlayerBuffPacket::sendToSocket($clientSocket, $server, $playerId, [], true);
         }
 
         foreach ($server->getPlayers() as $other) {
