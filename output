@@ -22,7 +22,7 @@ final class SpawnPlayerPacket implements PacketInterface
         }
 
         $reader = new Packet($payload);
-        $playerId             = $reader->readByte();
+        $playerId             = $reader->readByte() & 0xFF;
         $spawnX               = $reader->readInt16();
         $spawnY               = $reader->readInt16();
         $respawnTimeRemaining = $reader->readInt32();
@@ -41,29 +41,32 @@ final class SpawnPlayerPacket implements PacketInterface
         if ($respawnTimeRemaining <= 0) {
             $server->markSpawnSent($clientSocket);
 
-            $slotByte = chr($playerId & 0xFF);
-            Packet::writePacket($clientSocket, 14, $slotByte . Packet::writeBool(true), $server, false);
-            Packet::writePacket(
-                $clientSocket,
-                16,
-                Packet::writeInt16($playerId) . Packet::writeInt16(100) . Packet::writeInt16(100),
-                $server,
-                false
-            );
-            Packet::writePacket(
-                $clientSocket,
-                42,
-                Packet::writeInt16($playerId) . Packet::writeInt16(20) . Packet::writeInt16(20),
-                $server,
-                false
-            );
+            $slotByte = chr($playerId);
+            $hp    = ($player !== null && method_exists($player, 'getCurrentHP')) ? (int) $player->getCurrentHP() : 100;
+            $maxHp = ($player !== null && method_exists($player, 'getMaxHP')) ? (int) $player->getMaxHP() : 100;
+            $mana    = ($player !== null && method_exists($player, 'getCurrentMana')) ? (int) $player->getCurrentMana() : 20;
+            $maxMana = ($player !== null && method_exists($player, 'getMaxMana')) ? (int) $player->getMaxMana() : 20;
+            $buffs   = ($player !== null && method_exists($player, 'getBuffs')) ? (array) $player->getBuffs() : [];
 
-            PlayerBuffPacket::sendToSocket($clientSocket, $server, $playerId, [], true);
+            // 14: PlayerActive
+            Packet::writePacket($clientSocket, 14, $slotByte . Packet::writeBool(true), $server, false);
+
+            // 16: PlayerHP (uses PlayerHPPacket's 1-byte slot encoding)
+            PlayerHPPacket::sendToSocket($clientSocket, $server, $playerId, $hp, $maxHp, false);
+
+            // 42: PlayerMana (uses PlayerManaPacket's 1-byte slot encoding)
+            PlayerManaPacket::sendToSocket($clientSocket, $server, $playerId, $mana, $maxMana, false);
+
+            // 50: PlayerBuff (flushes the 14/16/42/50 spawn sync batch)
+            PlayerBuffPacket::sendToSocket($clientSocket, $server, $playerId, $buffs, true);
         }
 
         foreach ($server->getPlayers() as $other) {
-            $otherSock = method_exists($other, 'getSocket') ? $other->getSocket() : null;
-            if ($otherSock !== null && $otherSock !== $clientSocket && is_resource($otherSock)) {
+            $otherSock = method_exists($other, 'getSocket')
+                ? $other->getSocket()
+                : (method_exists($server, 'getClientStream') ? $server->getClientStream($other) : null);
+
+            if (is_resource($otherSock) && $otherSock !== $clientSocket) {
                 Packet::writePacket($otherSock, $packetId, $payload, $server, false);
             }
         }
