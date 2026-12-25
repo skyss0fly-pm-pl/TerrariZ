@@ -1,6 +1,8 @@
 <?php
 namespace TerrariZ\World;
 
+use SplFixedArray;
+
 final class Generator
 {
     // Standard Terraria tile IDs
@@ -18,10 +20,8 @@ final class Generator
     private const TILE_LEAF        = 19;
     private const TILE_SNOW        = 147;
     private const TILE_ICE         = 161;
-    private const TILE_SNOW_BRICK  = 148;
     private const TILE_SANDSTONE   = 164;
     private const TILE_HARD_SAND   = 396;
-    private const TILE_HELLSTONE   = 58;
     private const TILE_CLOUD       = 189;
     private const TILE_RAIN_CLOUD  = 196;
 
@@ -40,13 +40,14 @@ final class Generator
         mt_srand($seed);
 
         $count = $w * $h;
-        $hasWall = property_exists($world, 'wall') && is_array($world->wall);
+        $hasWall = property_exists($world, 'wall')
+            && ($world->wall instanceof SplFixedArray || is_array($world->wall));
 
-        // Reset flat tile buffers
-        $world->active = array_fill(0, $count, 0);
-        $world->type   = array_fill(0, $count, 0);
+        // Allocate/reset SplFixedArray tile buffers
+        $world->active = self::ensureFixedArray($world->active ?? null, $count, 0);
+        $world->type   = self::ensureFixedArray($world->type ?? null, $count, 0);
         if ($hasWall) {
-            $world->wall = array_fill(0, $count, 0);
+            $world->wall = self::ensureFixedArray($world->wall ?? null, $count, 0);
         }
 
         // Layer boundaries
@@ -84,7 +85,7 @@ final class Generator
             $macro = sin(($x + $warp * 3.0) * 0.009 + $p1) * 24.0;
             $mid   = sin($x * 0.028 + $p2) * 10.0;
             $micro = sin($x * 0.085 + $p3) * 3.0;
-            $ridge = (1.0 - abs(sin($x * 0.014 + $p2))) * -10.0; // occasional sharp peaks/valleys
+            $ridge = (1.0 - abs(sin($x * 0.014 + $p2))) * -10.0;
 
             $hill = $macro + $mid + $micro + $ridge;
 
@@ -196,8 +197,6 @@ final class Generator
                 self::carveDisk($world, (int) round($cx), (int) round($cy), max(2, $r), $hellLayer - 12);
 
                 $angle += (mt_rand(-100, 100) / 100.0) * 0.28;
-                // Bias slightly downward so tunnels connect strata
-                $angle = sin($angle) * 0.65 + cos($angle) * 0.75;
                 $angle = atan2(sin($angle) + 0.12, cos($angle));
 
                 $cx += cos($angle) * 2.1;
@@ -209,14 +208,14 @@ final class Generator
             }
         }
 
-        // 4. Clay & underground pockets
+        // 4. Clay & ore pockets
         self::scatterOre($world, self::TILE_CLAY,   (int) ($w * 0.05), $surfaceBase + 8,  $rockLayer,        3, 6);
         self::scatterOre($world, self::TILE_COPPER, (int) ($w * 0.16), $surfaceBase + 12, $rockLayer + 140,  4, 9);
         self::scatterOre($world, self::TILE_IRON,   (int) ($w * 0.14), $surfaceBase + 28, $hellLayer - 45,   4, 8);
         self::scatterOre($world, self::TILE_SILVER, (int) ($w * 0.11), $rockLayer - 10,   $hellLayer - 30,   3, 7);
         self::scatterOre($world, self::TILE_GOLD,   (int) ($w * 0.08), $rockLayer + 70,   $hellLayer - 20,   3, 7);
 
-        // 5. Open Underworld horizon + hellstone islands
+        // 5. Open Underworld horizon
         for ($x = 0; $x < $w; $x++) {
             $gapTop = $hellLayer - 36 + (int) round(sin($x * 0.045 + $p3) * 8);
             $gapBot = $hellLayer + (int) round(sin($x * 0.035 + $p1) * 7);
@@ -318,7 +317,7 @@ final class Generator
                 }
             }
 
-            $x += 3; // keep spacing between trees
+            $x += 3;
         }
 
         // 8. Clean spawn clearing & flat starter pad
@@ -345,6 +344,19 @@ final class Generator
                 $world->type[$idx] = 0;
             }
         }
+    }
+
+    private static function ensureFixedArray(mixed $existing, int $size, int $fill = 0): SplFixedArray
+    {
+        $arr = ($existing instanceof SplFixedArray && $existing->getSize() === $size)
+            ? $existing
+            : new SplFixedArray($size);
+
+        for ($i = 0; $i < $size; $i++) {
+            $arr[$i] = $fill;
+        }
+
+        return $arr;
     }
 
     private static function carveDisk(World $world, int $cx, int $cy, int $radius, int $maxY): void
