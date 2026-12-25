@@ -24,6 +24,7 @@ class World
     public string $name;
     public string $uuid;
     public int $generatorVersion = 1;
+    public int $gameMode = 0;
     public int $moonType = 0;
     public int $treeBG = 0;
     public int $corruptBG = 0;
@@ -77,6 +78,11 @@ class World
                 unset($this->sectionCache[$k]);
             }
         }
+    }
+
+    public function clearSectionCache(): void
+    {
+        $this->sectionCache = [];
     }
 
     public function getWidth(): int { return $this->width; }
@@ -152,10 +158,10 @@ class World
             $tileBytes = '';
 
             if ($prevActive === 1) {
-                $flags1 |= 0x02;
+                $flags1 |= 0x02; // active tile
                 if ($prevTileId > 255) {
-                    $flags1 |= 0x01;
-                    $flags1 |= 0x20;
+                    $flags1 |= 0x01; // has flags2
+                    $flags1 |= 0x20; // uint16 tile type
                     $tileBytes = pack('v', $prevTileId);
                 } else {
                     $tileBytes = chr($prevTileId);
@@ -166,10 +172,10 @@ class World
             $rleBytes = '';
             if ($repeats > 0) {
                 if ($repeats <= 255) {
-                    $flags1 |= 0x40;
+                    $flags1 |= 0x40; // uint8 RLE repeat count
                     $rleBytes = chr($repeats);
                 } else {
-                    $flags1 |= 0x80;
+                    $flags1 |= 0x80; // uint16 RLE repeat count
                     $rleBytes = pack('v', $repeats);
                 }
             }
