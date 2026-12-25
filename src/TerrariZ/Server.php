@@ -524,7 +524,69 @@ class Server
         }
     }
 
-    private function disconnectWithReason(int $id, string $reason): void
+     private function disconnectWithReason(int $id, string $reason): void
     {
         if ($this->isDebugEnabled) {
-            $rxAge = isset($this->lastRxAt[$id]) ? round(microtime(true) - $this->lastRxAt[$id], 2) : -1
+            $rxAge = isset($this->lastRxAt[$id]) ? round(microtime(true) - $this->lastRxAt[$id], 2) : -1;
+            Logger::log('debug', "Disconnect sock={$id} reason={$reason} lastRxAge={$rxAge}s");
+        }
+        $this->disconnect($id);
+    }
+
+    public function disconnect(int $id): void
+    {
+        $sock = $this->clients[$id] ?? null;
+        if (is_resource($sock)) {
+            @fclose($sock);
+        }
+        unset(
+            $this->clients[$id],
+            $this->players[$id],
+            $this->readBuffers[$id],
+            $this->writeBuffers[$id],
+            $this->sectionQueues[$id],
+            $this->sectionFrameQueues[$id],
+            $this->sectionTotals[$id],
+            $this->sectionsCompletedSent[$id],
+            $this->finishedConnectingSent[$id],
+            $this->completeConnectionSent[$id],
+            $this->spawnSent[$id],
+            $this->dumpedFirstSection[$id],
+            $this->lastRxAt[$id],
+            $this->lastKeepaliveAt[$id]
+        );
+    }
+
+    public function addPlayer($clientSocket, Player $player): void
+    {
+        $sockId = $this->socketId($clientSocket);
+
+        if (isset($this->players[$sockId])) {
+            $existing = $this->players[$sockId];
+            $player->setId($existing->getId());
+            $player->setSocketId($sockId);
+            $this->players[$sockId] = $player;
+            return;
+        }
+
+        $newUid = $this->getNextServerUid();
+        $player->setId($newUid);
+        $player->setSocketId($sockId);
+        $this->players[$sockId] = $player;
+    }
+
+    public function getPlayers(): array { return array_values($this->players); }
+    public function getPlayerBySocket($clientSocket): ?Player { return $this->players[$this->socketId($clientSocket)] ?? null; }
+    public function removePlayerBySocket($clientSocket): void { unset($this->players[$this->socketId($clientSocket)]); }
+    public function getWorld(): World { return $this->world; }
+    public function getClientStream($player) { return $player->getSocket(); }
+
+    private function getNextServerUid(): int
+    {
+        if (empty($this->players)) {
+            return 1;
+        }
+        $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
+        return max($ids) + 1;
+    }
+}
