@@ -12,8 +12,8 @@ class World
     public int $height;
     public int $spawnX;
     public int $spawnY;
-    public int $worldSurface;
-    public int $rockLayer;
+    public float $worldSurface;
+    public float $rockLayer;
 
     public int $time = 0;
     public bool $isDay = true;
@@ -35,7 +35,7 @@ class World
     /** @var \SplFixedArray<int> tile type (uint16) */
     public \SplFixedArray $type;
 
-    /** @var array<string, string> cacheKey => compressed payload */
+    /** @var array<string, string> cacheKey => encoded payload */
     private array $sectionCache = [];
 
     public function __construct(int $width, int $height, string $name = 'TerrariZ World')
@@ -46,8 +46,8 @@ class World
 
         $this->spawnX = intdiv($width, 2);
         $this->spawnY = intdiv($height, 2);
-        $this->worldSurface = intdiv($height, 2);
-        $this->rockLayer = $this->worldSurface + 200;
+        $this->worldSurface = (float) intdiv($height, 2);
+        $this->rockLayer = $this->worldSurface + 200.0;
 
         $this->worldId = random_int(1, 2147483647);
         $this->uuid = random_bytes(16);
@@ -83,52 +83,56 @@ class World
     public function getHeight(): int { return $this->height; }
 
     public function buildSectionPayload(int $startX, int $startY, int $w, int $h, bool $compressed = true): string
-{
-    $startX = max(0, min($this->width - 1, $startX));
-    $startY = max(0, min($this->height - 1, $startY));
-    $w = max(0, min($this->width - $startX, $w));
-    $h = max(0, min($this->height - $startY, $h));
+    {
+        $startX = max(0, min($this->width - 1, $startX));
+        $startY = max(0, min($this->height - 1, $startY));
+        $w = max(0, min($this->width - $startX, $w));
+        $h = max(0, min($this->height - $startY, $h));
 
-    $tileStream = $this->encodeTileSectionStream($startX, $startY, $w, $h);
-
-    $usedCompressed = false;
-    $tileData = $tileStream;
-    if ($compressed) {
-        $deflated = gzdeflate($tileStream, 6);
-        if ($deflated !== false) {
-            $tileData = $deflated;
-            $usedCompressed = true;
+        $cacheKey = "{$startX}:{$startY}:{$w}:{$h}:" . ($compressed ? '1' : '0');
+        if (isset($this->sectionCache[$cacheKey])) {
+            return $this->sectionCache[$cacheKey];
         }
-    }
 
-    $payload =
-        Packet::writeBool($usedCompressed) .
-        Packet::writeInt32($startX) .
-        Packet::writeInt32($startY) .
-        Packet::writeInt16($w) .
-        Packet::writeInt16($h) .
-        $tileData .
-        Packet::writeInt16(0) . // chests
-        Packet::writeInt16(0) . // signs
-        Packet::writeInt16(0);  // tile entities
+        $tileStream = $this->encodeTileSectionStream($startX, $startY, $w, $h);
 
-    // TShock/Terraria uint16 packet length cap (65535 including 2-byte length + 1-byte ID)
-    if ($usedCompressed && (strlen($payload) + 3) > 65535) {
+        $usedCompressed = false;
+        $tileData = $tileStream;
+        if ($compressed) {
+            $deflated = gzdeflate($tileStream, 6);
+            if ($deflated !== false) {
+                $tileData = $deflated;
+                $usedCompressed = true;
+            }
+        }
+
         $payload =
-            Packet::writeBool(false) .
+            Packet::writeBool($usedCompressed) .
             Packet::writeInt32($startX) .
             Packet::writeInt32($startY) .
             Packet::writeInt16($w) .
             Packet::writeInt16($h) .
-            $tileStream .
-            Packet::writeInt16(0) .
-            Packet::writeInt16(0) .
-            Packet::writeInt16(0);
+            $tileData .
+            Packet::writeInt16(0) . // chests
+            Packet::writeInt16(0) . // signs
+            Packet::writeInt16(0);  // tile entities
+
+        if ($usedCompressed && (strlen($payload) + 3) > 65535) {
+            $payload =
+                Packet::writeBool(false) .
+                Packet::writeInt32($startX) .
+                Packet::writeInt32($startY) .
+                Packet::writeInt16($w) .
+                Packet::writeInt16($h) .
+                $tileStream .
+                Packet::writeInt16(0) .
+                Packet::writeInt16(0) .
+                Packet::writeInt16(0);
+        }
+
+        $this->sectionCache[$cacheKey] = $payload;
+        return $payload;
     }
-
-    return $payload;
-}
-
 
     private function encodeTileSectionStream(int $startX, int $startY, int $w, int $h): string
     {
@@ -148,25 +152,25 @@ class World
             $tileBytes = '';
 
             if ($prevActive === 1) {
-                $flags1 |= 0x02; // active tile
+                $flags1 |= 0x02;
                 if ($prevTileId > 255) {
-                    $flags1 |= 0x01; // has flags2
-                    $flags1 |= 0x20; // uint16 tile type
+                    $flags1 |= 0x01;
+                    $flags1 |= 0x20;
                     $tileBytes = pack('v', $prevTileId);
                 } else {
                     $tileBytes = chr($prevTileId);
                 }
             }
 
-            $repeats = $runLength - 1;
+            $repeats = min(65535, $runLength - 1);
             $rleBytes = '';
             if ($repeats > 0) {
                 if ($repeats <= 255) {
-                    $flags1 |= 0x40; // uint8 RLE repeat count
+                    $flags1 |= 0x40;
                     $rleBytes = chr($repeats);
                 } else {
-                    $flags1 |= 0x80; // uint16 RLE repeat count
-                    $rleBytes = pack('v', min(65535, $repeats));
+                    $flags1 |= 0x80;
+                    $rleBytes = pack('v', $repeats);
                 }
             }
 
