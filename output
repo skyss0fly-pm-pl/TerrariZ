@@ -1,44 +1,8 @@
-[2026-12-25 14:56:25] [debug] Parsing inventory slot update for player test
-[2026-12-25 14:56:25] [debug] Player test slot 221 => NetID: 0, Stack: 3, Prefix: 0
-[2026-12-25 14:56:25] [debug] Parsed packet ID: 6 len=0
-[2026-12-25 14:56:25] [debug] Dispatching packet ID 6 (0 bytes)
-[2026-12-25 14:56:25] [debug] FLUSH sock=44 bytes=85 firstId=7 firstLen=85
-[2026-12-25 14:56:25] [debug] Queued packet ID: 7 len=85
-[2026-12-25 14:56:25] [debug] Parsed packet ID: 8 len=9
-[2026-12-25 14:56:25] [debug] Dispatching packet ID 8 (9 bytes)
-[2026-12-25 14:56:25] [debug] Queued packet ID: 9 len=30
-[2026-12-25 14:56:25] [debug] Dumped first P10 frame sock=44 total=538 hdrLen=538
-[2026-12-25 14:56:25] [debug] FLUSH sock=44 bytes=568 firstId=9 firstLen=30
-[2026-12-25 14:56:26] [debug] Queued packet ID: 49 len=4
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=11264 firstId=49 firstLen=4
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=4739 firstId=10 firstLen=1444
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=9172 firstId=10 firstLen=1426
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=6311 firstId=10 firstLen=171
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5020 firstId=10 firstLen=1264
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5686 firstId=10 firstLen=1501
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=7745 firstId=10 firstLen=1307
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=7961 firstId=10 firstLen=171
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5385 firstId=10 firstLen=1847
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5019 firstId=10 firstLen=1491
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=7689 firstId=10 firstLen=1509
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=6213 firstId=10 firstLen=171
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=4936 firstId=10 firstLen=1322
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5535 firstId=10 firstLen=1724
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=8056 firstId=10 firstLen=1461
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=6215 firstId=10 firstLen=171
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5172 firstId=10 firstLen=1344
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5275 firstId=10 firstLen=1704
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=7691 firstId=10 firstLen=1280
-[2026-12-25 14:56:26] [debug] Parsed packet ID: 12 len=15
-[2026-12-25 14:56:26] [debug] Dispatching packet ID 12 (15 bytes)
-[2026-12-25 14:56:26] [debug] Spawn resolved: test at (2100,358)
-[2026-12-25 14:56:26] [debug] Queued packet ID: 129 len=3
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=10808 firstId=129 firstLen=3
-[2026-12-25 14:56:26] [debug] Parsed packet ID: 82 len=9
-[2026-12-25 14:56:26] [debug] Dispatching packet ID 82 (9 bytes)
-[2026-12-25 14:56:26] [debug] NetModule 6 len=7
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=19463 firstId=10 firstLen=1627
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5047 firstId=10 firstLen=1329
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=5306 firstId=10 firstLen=1536
-[2026-12-25 14:56:26] [debug] Finished queuing 167 section frames for socket 44
-[2026-12-25 14:56:26] [debug] FLUSH sock=44 bytes=6276 firstId=10 firstLen=1182
+skyss0fly@skyss0fly-HP-Laptop-14s-dq3xxx:~/Desktop/devterrariz/TerrariZ$ xxd /tmp/p10_first.bin | head -n 6
+00000000: 1a02 0a01 a00f 0000 1a04 0000 c800 9600  ................
+00000010: edd6 490e 8330 0c05 d0a8 b7ea fd2f 56b1  ..I..0......./V.
+00000020: 6043 18a2 c4c4 143d 8484 98ec ef17 1694  `C.....=........
+00000030: f28e edf3 2d9b 3d7b ae4d 9ca8 d3a6 b15a  ....-.={.M.....Z
+00000040: 9a35 158a 7da8 25d6 7dcf 5ccc d2d1 f8a2  .5..}.%.}.\.....
+00000050: 62dc ed8e 6cd3 5e39 9e72 3cc2 71ed 903b  b...l.^9.r<.q..;
+skyss0fly@skyss0fly-HP-Laptop-14s-dq3xxx:~/Desktop/devterrariz/TerrariZ$ 
