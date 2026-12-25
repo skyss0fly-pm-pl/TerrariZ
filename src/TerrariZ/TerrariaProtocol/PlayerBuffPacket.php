@@ -9,7 +9,8 @@ use TerrariZ\Utils\Logger;
 final class PlayerBuffPacket implements PacketInterface
 {
     public const ID = 50;
-    public const MAX_BUFFS = 22;
+    public const PACKET_ID = 50;
+    public const MAX_BUFFS = 44; // 1.4.4+ / 1.4.6.2 buff slots (1 + 44*2 = 89 payload, +3 hdr = 92)
 
     public static function getId(): int
     {
@@ -19,9 +20,9 @@ final class PlayerBuffPacket implements PacketInterface
     public function handle(array $packet, $clientSocket, Server $server): void
     {
         $raw = (string) ($packet['data'] ?? '');
-        $expectedLen = 1 + (self::MAX_BUFFS * 2);
+        $minLen = 1 + (22 * 2);
 
-        if (strlen($raw) < $expectedLen) {
+        if (strlen($raw) < $minLen) {
             Logger::log('debug', 'PlayerBuff short payload len=' . strlen($raw));
             return;
         }
@@ -29,10 +30,12 @@ final class PlayerBuffPacket implements PacketInterface
         $pkt = new Packet($raw);
 
         try {
-            $playerId = $pkt->readByte();
-            $buffs = [];
+            $playerId = $pkt->readByte() & 0xFF;
+            $availableSlots = intdiv(strlen($raw) - 1, 2);
+            $count = min(self::MAX_BUFFS, $availableSlots);
 
-            for ($i = 0; $i < self::MAX_BUFFS; $i++) {
+            $buffs = array_fill(0, self::MAX_BUFFS, 0);
+            for ($i = 0; $i < $count; $i++) {
                 $buffs[$i] = $pkt->readUInt16();
             }
 
@@ -48,16 +51,22 @@ final class PlayerBuffPacket implements PacketInterface
 
             if ($server->isDebugEnabled) {
                 $name = method_exists($player, 'getUsername') ? $player->getUsername() : 'unknown';
-                Logger::log('debug', "Player {$player->getId()} ({$name}) buffs updated");
+                $pid = method_exists($player, 'getId') ? ($player->getId() ?? $playerId) : $playerId;
+                Logger::log('debug', "Player {$pid} ({$name}) buffs updated ({$count} slots)");
             }
+
+            $sourceId = method_exists($player, 'getId') ? ($player->getId() ?? $playerId) : $playerId;
 
             foreach ($server->getPlayers() as $other) {
                 if ($other === $player) {
                     continue;
                 }
-                $otherSock = method_exists($other, 'getSocket') ? $other->getSocket() : $server->getClientStream($other);
+                $otherSock = method_exists($other, 'getSocket')
+                    ? $other->getSocket()
+                    : $server->getClientStream($other);
+
                 if (is_resource($otherSock)) {
-                    self::sendToSocket($otherSock, $server, (int) ($player->getId() ?? $playerId), $buffs, false);
+                    self::sendToSocket($otherSock, $server, (int) $sourceId, $buffs, false);
                 }
             }
         } catch (\Throwable $e) {
@@ -88,7 +97,8 @@ final class PlayerBuffPacket implements PacketInterface
         $targetSock = $server->getClientStream($target);
 
         if (is_resource($targetSock)) {
-            self::sendToSocket($targetSock, $server, (int) ($source->getId() ?? 0), $buffs, true);
+            $sourceId = method_exists($source, 'getId') ? ($source->getId() ?? 0) : 0;
+            self::sendToSocket($targetSock, $server, (int) $sourceId, $buffs, true);
         }
     }
 }
