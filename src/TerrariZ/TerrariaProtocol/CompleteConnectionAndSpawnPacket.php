@@ -1,3 +1,4 @@
+
 <?php
 namespace TerrariZ\TerrariaProtocol;
 
@@ -8,15 +9,15 @@ class CompleteConnectionAndSpawnPacket
 {
     public const PACKET_ID = 49;
 
-    public static function send($client, Player $player, Server $server): void
+    public static function send($client, Player $player, Server $server, bool $flushNow = false): void
     {
-        $payload = chr($player->getId());
-
+        $slot = max(0, min(254, (int) ($player->getId() ?? 0)));
         Packet::writePacket(
             $client,
             self::PACKET_ID,
-            $payload,
-            $server
+            chr($slot),
+            $server,
+            $flushNow
         );
     }
 }
