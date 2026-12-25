@@ -106,12 +106,12 @@ class Server
 
         stream_set_blocking($this->serverSocket, false);
         Logger::log('info', "Terraria Server Online at {$this->host}:{$this->port}");
- if ($this->isDebugEnabled) {
-        Logger::log(
-            "debug",
-            "This Server is Running in Debug Mode. To Disable Debug Mode,\n Go to Config.yml and set 'DebugEnabled' to false."
-        );
-    }
+        if ($this->isDebugEnabled) {
+            Logger::log(
+                'debug',
+                "This Server is Running in Debug Mode. To Disable Debug Mode,\n Go to Config.yml and set 'DebugEnabled' to false."
+            );
+        }
 
         if (file_exists('world.wld')) {
             $this->world = WorldFile::load('world.wld');
@@ -189,21 +189,18 @@ class Server
 
                 $this->readBuffers[$id] = ($this->readBuffers[$id] ?? '') . $chunk;
                 $frames = Packet::extractFrames($this->readBuffers[$id]);
- $packetId = (int) ($packet['id'] ?? 0);
-$payload  = (string) ($packet['data'] ?? '');
+
                 foreach ($frames as $frame) {
+                    $packetId = (int) ($frame['id'] ?? 0);
+                    $payload  = (string) ($frame['data'] ?? '');
+
                     if ($this->isDebugEnabled) {
-                        Logger::log('debug', "RX sock={$id} id={$frame['id']} len=" . strlen($frame['data']));
+                        Logger::log('debug', "RX sock={$id} id={$packetId} len=" . strlen($payload));
+                        Logger::log('debug', "Parsed packet ID: {$packetId}");
+                        Logger::log('debug', 'Payload bytes: ' . bin2hex($payload));
                     }
 
-         
-
-            if ($this->isDebugEnabled) {
-                Logger::log("debug","Parsed packet ID: $packetId");
-                Logger::log("debug","Payload bytes: " . bin2hex($payload));
-            }
-
-                    PacketHandler::dispatch($frame['id'], $frame, $sock, $this);
+                    PacketHandler::dispatch($packetId, $frame, $sock, $this);
                     if (!isset($this->clients[$id])) {
                         break;
                     }
@@ -304,7 +301,7 @@ $payload  = (string) ($packet['data'] ?? '');
                     $this->writeBuffers[$id] = implode('', $this->sectionFrameQueues[$id]);
                     $this->sectionFrameQueues[$id] = [];
                     if ($this->isDebugEnabled) {
-                        Logger::log('debug', "Flushed {$count11} Packet 11 section frames for socket {$id}");
+                        Logger::log('debug', "Queued {$count11} Packet 11 section frames into write buffer for socket {$id}");
                     }
                 }
                 continue;
@@ -335,7 +332,7 @@ $payload  = (string) ($packet['data'] ?? '');
                 $this->writeBuffers[$id] = implode('', $this->sectionFrameQueues[$id]);
                 $this->sectionFrameQueues[$id] = [];
                 if ($this->isDebugEnabled) {
-                    Logger::log('debug', "Flushed {$count11} Packet 11 section frames for socket {$id}");
+                    Logger::log('debug', "Queued {$count11} Packet 11 section frames into write buffer for socket {$id}");
                 }
             }
         }
