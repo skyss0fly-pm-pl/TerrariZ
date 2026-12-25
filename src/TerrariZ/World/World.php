@@ -92,38 +92,21 @@ class World
         return $this->sectionCache[$key];
     }
 
-    $raw = '';
-    $rle = 0;
-    $prevTileId = -1;
-    $prevActive = -1;
+    $tileStream = $this->encodeTileSectionStream($startX, $startY, $w, $h);
 
-    for ($y = $startY; $y < $startY + $h; $y++) {
-        $row = $y * $this->width;
-        for ($x = $startX; $x < $startX + $w; $x++) {
-            $idx = $row + $x;
-            $active = (($this->active[$idx] ?? 0) === 1) ? 1 : 0;
-            $tileId = $active ? (int) ($this->type[$idx] ?? 0) : 0;
-
-            // Simple RLE flush if tile state/ID changed or hit max int16
-            if ($prevActive !== -1 && ($active !== $prevActive || $tileId !== $prevTileId || $rle === 32767)) {
-                $raw .= $this->encodeTerrariaTileRun($prevActive, $prevTileId, $rle);
-                $rle = 0;
-            }
-
-            $prevActive = $active;
-            $prevTileId = $tileId;
-            $rle++;
+    $usedCompressed = $compressed;
+    if ($compressed) {
+        $tileData = gzdeflate($tileStream, 6);
+        if ($tileData === false) {
+            $usedCompressed = false;
+            $tileData = $tileStream;
         }
+    } else {
+        $tileData = $tileStream;
     }
 
-    if ($prevActive !== -1 && $rle > 0) {
-        $raw .= $this->encodeTerrariaTileRun($prevActive, $prevTileId, $rle);
-    }
-
-    $tileData = $compressed ? gzdeflate($raw, 1) : $raw;
-
-    return $this->sectionCache[$key] =
-        Packet::writeBool($compressed) .
+    $payload =
+        Packet::writeBool($usedCompressed) .
         Packet::writeInt32($startX) .
         Packet::writeInt32($startY) .
         Packet::writeInt16($w) .
@@ -132,7 +115,95 @@ class World
         Packet::writeInt16(0) . // chests
         Packet::writeInt16(0) . // signs
         Packet::writeInt16(0);  // tile entities
+
+    // Safety fallback: if compressed payload somehow exceeds uint16 packet framing, try raw
+    if (strlen($payload) + 3 > 65535 && $usedCompressed) {
+        $payload =
+            Packet::writeBool(false) .
+            Packet::writeInt32($startX) .
+            Packet::writeInt32($startY) .
+            Packet::writeInt16($w) .
+            Packet::writeInt16($h) .
+            $tileStream .
+            Packet::writeInt16(0) .
+            Packet::writeInt16(0) .
+            Packet::writeInt16(0);
+    }
+
+    return $this->sectionCache[$key] = $payload;
 }
+
+private function encodeTileSectionStream(int $startX, int $startY, int $w, int $h): string
+{
+    $out = '';
+    $prevKey = null;
+    $prevActive = 0;
+    $prevTileId = 0;
+    $runLength = 0; // total tiles in current run
+
+    $flushRun = static function () use (&$out, &$prevActive, &$prevTileId, &$runLength): void {
+        if ($runLength <= 0) {
+            return;
+        }
+
+        $flags1 = 0;
+        $flags2 = 0;
+        $tileBytes = '';
+
+        if ($prevActive === 1) {
+            $flags1 |= 0x01; // active tile
+            if ($prevTileId > 255) {
+                $flags2 |= 0x01; // uint16 tile ID
+                $tileBytes = pack('v', $prevTileId);
+            } else {
+                $tileBytes = chr($prevTileId);
+            }
+        }
+
+        $repeats = $runLength - 1;
+        $rleBytes = '';
+        if ($repeats > 0) {
+            if ($repeats <= 255) {
+                $flags1 |= 0x40; // byte RLE repeat count
+                $rleBytes = chr($repeats);
+            } else {
+                $flags1 |= 0x80; // uint16 RLE repeat count
+                $rleBytes = pack('v', min(65535, $repeats));
+            }
+        }
+
+        $out .= chr($flags1);
+        if ($flags2 !== 0) {
+            $out .= chr($flags2);
+        }
+        $out .= $tileBytes . $rleBytes;
+
+        $runLength = 0;
+    };
+
+    for ($y = $startY; $y < $startY + $h; $y++) {
+        $row = $y * $this->width;
+        for ($x = $startX; $x < $startX + $w; $x++) {
+            $idx = $row + $x;
+            $active = (($this->active[$idx] ?? 0) === 1) ? 1 : 0;
+            $tileId = $active ? (int) ($this->type[$idx] ?? 0) : 0;
+            $key = $active . ':' . $tileId;
+
+            if ($prevKey !== null && ($key !== $prevKey || $runLength >= 65536)) {
+                $flushRun();
+            }
+
+            $prevKey = $key;
+            $prevActive = $active;
+            $prevTileId = $tileId;
+            $runLength++;
+        }
+    }
+
+    $flushRun();
+    return $out;
+}
+
 
 private function encodeTerrariaTileRun(int $active, int $tileId, int $rle): string
 {
