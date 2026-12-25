@@ -4,114 +4,78 @@ namespace TerrariZ\TerrariaProtocol;
 use TerrariZ\Server;
 use TerrariZ\World\World;
 
-class WorldInfoPacket implements PacketInterface
+final class WorldInfoPacket
 {
-    public const PACKET_ID = 7;
+    public const ID = 7;
 
-    public static function send($client, World $world, Server $server, bool $flushNow = true): void
+    public static function send($clientSocket, World $world, Server $server, bool $flushNow = false): void
     {
-        $payload = '';
+        $buf = '';
 
-        // Time (Int32)
-        $payload .= Packet::writeInt32((int) ($world->time ?? 0));
+        // Time (Int32), Day/Moon Info (Byte), Moon Phase (Byte)
+        $time = (int) ($world->time ?? 13500);
+        $dayAndMoon = (int) ($world->dayAndMoonInfo ?? 1); // 1 = Day Time
+        $moonPhase = (int) ($world->moonPhase ?? 0);
 
-        // Day and Moon Info (Byte: 1=Day, 2=Blood Moon, 4=Eclipse)
-        $dayMoonFlags = 0;
-        if (!empty($world->isDay))     $dayMoonFlags |= 1;
-        if (!empty($world->bloodMoon)) $dayMoonFlags |= 2;
-        if (!empty($world->eclipse))   $dayMoonFlags |= 4;
-        $payload .= chr($dayMoonFlags & 0xFF);
+        $buf .= Packet::writeInt32($time);
+        $buf .= chr($dayAndMoon & 0xFF);
+        $buf .= chr($moonPhase & 0xFF);
 
-        // Moon Phase (Byte)
-        $payload .= chr(((int) ($world->moonPhase ?? 0)) & 0xFF);
+        // Dimensions & spawn/layers (Int16 each)
+        $buf .= Packet::writeInt16((int) $world->width);
+        $buf .= Packet::writeInt16((int) $world->height);
+        $buf .= Packet::writeInt16((int) ($world->spawnX ?? intdiv((int) $world->width, 2)));
+        $buf .= Packet::writeInt16((int) ($world->spawnY ?? 150));
+        $buf .= Packet::writeInt16((int) round((float) ($world->worldSurface ?? 200)));
+        $buf .= Packet::writeInt16((int) round((float) ($world->rockLayer ?? 400)));
 
-        // Max Tiles X/Y, Spawn X/Y, WorldSurface, RockLayer (Int16 each per table)
-        $payload .= Packet::writeInt16((int) $world->width);
-        $payload .= Packet::writeInt16((int) $world->height);
-        $payload .= Packet::writeInt16((int) $world->spawnX);
-        $payload .= Packet::writeInt16((int) $world->spawnY);
-        $payload .= Packet::writeInt16((int) round((float) $world->worldSurface));
-        $payload .= Packet::writeInt16((int) round((float) $world->rockLayer));
+        // World ID (Int32), World Name (Terraria 7-bit length-prefixed string), Game Mode (Byte)
+        $buf .= Packet::writeInt32((int) ($world->worldId ?? 123456));
+        $buf .= Packet::writeString((string) ($world->name ?? 'TerrariZ World'));
+        $buf .= chr(((int) ($world->gameMode ?? 0)) & 0xFF);
 
-        // World ID (Int32) + World Name (String)
-        $name = (string) ($world->name ?? 'TerrariZ World');
-        if (strlen($name) > 255) {
-            $name = substr($name, 0, 255);
-        }
-        $payload .= Packet::writeInt32((int) ($world->worldId ?? 0));
-        $payload .= Packet::writeString($name);
-
-        // Game Mode (Byte)
-        $payload .= chr(((int) ($world->gameMode ?? 0)) & 0xFF);
-
-        // World Unique ID (16 bytes)
+        // World Unique ID (16 bytes) + Generator Version (UInt64)
         $uuid = (string) ($world->uuid ?? '');
-        if (strlen($uuid) < 16) {
-            $uuid = str_pad($uuid, 16, "\0");
-        } elseif (strlen($uuid) > 16) {
-            $uuid = substr($uuid, 0, 16);
+        if (strlen($uuid) !== 16) {
+            $uuid = str_pad(substr($uuid, 0, 16), 16, "\0");
         }
-        $payload .= $uuid;
+        $buf .= $uuid;
+        $buf .= pack('P', (int) ($world->generatorVersion ?? 0));
 
-        // World Generator Version (UInt64 LE)
-        $genVersion = max(0, (int) ($world->generatorVersion ?? 1));
-        $payload .= pack('P', $genVersion);
+        // Backgrounds (13 Bytes) + Ice/Jungle/Hell back styles (3 Bytes)
+        $buf .= str_repeat("\0", 13);
+        $buf .= str_repeat("\0", 3);
 
-        // Moon Type + Backgrounds (14 Bytes total: Moon, Tree, Corrupt, Jungle, Snow, Hallow, Crimson, Desert, Ocean, 5x ??)
-        $payload .= chr(((int) ($world->moonType ?? 0)) & 0xFF);
-        $payload .= chr(((int) ($world->treeBG ?? 0)) & 0xFF);
-        $payload .= chr(((int) ($world->corruptBG ?? 0)) & 0xFF);
-        $payload .= chr(((int) ($world->jungleBG ?? 0)) & 0xFF);
-        $payload .= chr(((int) ($world->snowBG ?? 0)) & 0xFF);
-        $payload .= str_repeat("\x00", 9);
+        // Wind Speed (Single), Cloud Number (Byte)
+        $buf .= pack('g', (float) ($world->windSpeed ?? 0.0));
+        $buf .= chr(((int) ($world->cloudNumber ?? 0)) & 0xFF);
 
-        // Ice, Jungle, Hell Back Styles (3 Bytes)
-        $payload .= str_repeat("\x00", 3);
+        // Trees (3x Int32) + Tree Styles (4x Byte)
+        $buf .= str_repeat("\0", 12);
+        $buf .= str_repeat("\0", 4);
 
-        // Wind Speed Set (Single / float32 LE) + Cloud Number (Byte)
-        $payload .= pack('g', 0.0);
-        $payload .= chr(0);
+        // Cave Backs (3x Int32) + Cave Back Styles (4x Byte)
+        $buf .= str_repeat("\0", 12);
+        $buf .= str_repeat("\0", 4);
 
-        // Tree 1..3 (3 x Int32) + Tree Style 1..4 (4 x Byte)
-        $payload .= Packet::writeInt32(0) . Packet::writeInt32(0) . Packet::writeInt32(0);
-        $payload .= str_repeat("\x00", 4);
+        // Forest/Biome Tree Top Styles — 1 BYTE each on the wire (NOT 4 bytes!)
+        $buf .= str_repeat("\0", 13);
 
-        // Cave Back 1..3 (3 x Int32) + Cave Back Style 1..4 (4 x Byte)
-        $payload .= Packet::writeInt32(0) . Packet::writeInt32(0) . Packet::writeInt32(0);
-        $payload .= str_repeat("\x00", 4);
+        // Rain (Single) + Event Info 1..7 (7 Bytes)
+        $buf .= pack('g', (float) ($world->rain ?? 0.0));
+        $buf .= str_repeat("\0", 7);
 
-        // Forest 1..4, Corruption, Jungle, Snow, Hallow, Crimson, Desert, Ocean, Mushroom, Underworld Tree Top Styles (13 Bytes)
-        $payload .= str_repeat("\x00", 13);
+        // Ore Tiers (7x Int16)
+        $ores = [7, 6, 9, 8, 107, 108, 111];
+        foreach ($ores as $oreId) {
+            $buf .= Packet::writeInt16($oreId);
+        }
 
-        // Rain (Single)
-        $payload .= pack('g', 0.0);
+        // Invasion Type (SByte), Lobby ID (UInt64), Sandstorm Severity (Single)
+        $buf .= pack('c', (int) ($world->invasionType ?? 0));
+        $buf .= pack('P', 0);
+        $buf .= pack('g', (float) ($world->sandstormSeverity ?? 0.0));
 
-        // Event Info 1..7 (7 Bytes)
-        $payload .= str_repeat("\x00", 7);
-
-        // Ore Tiers (7 x Int16)
-        $payload .= Packet::writeInt16(7);   // Copper
-        $payload .= Packet::writeInt16(6);   // Iron
-        $payload .= Packet::writeInt16(9);   // Silver
-        $payload .= Packet::writeInt16(8);   // Gold
-        $payload .= Packet::writeInt16(107); // Cobalt
-        $payload .= Packet::writeInt16(108); // Mythril
-        $payload .= Packet::writeInt16(111); // Adamantite
-
-        // Invasion Type (SByte)
-        $payload .= pack('c', 0);
-
-        // Lobby ID (UInt64 LE)
-        $payload .= pack('P', 0);
-
-        // Sandstorm Severity (Single)
-        $payload .= pack('g', 0.0);
-
-        Packet::writePacket($client, self::PACKET_ID, $payload, $server, $flushNow);
-    }
-
-    public function handle(array $data, $clientSocket, Server $server): void
-    {
-        self::send($clientSocket, $server->getWorld(), $server, true);
+        Packet::writePacket($clientSocket, self::ID, $buf, $server, $flushNow);
     }
 }
