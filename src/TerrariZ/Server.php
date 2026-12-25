@@ -4,6 +4,7 @@ namespace TerrariZ;
 use TerrariZ\Player\Player;
 use TerrariZ\TerrariaProtocol\Packet;
 use TerrariZ\TerrariaProtocol\PacketHandler;
+use TerrariZ\TerrariaProtocol\SectionCompletePacket;
 use TerrariZ\Utils\CrashHandler;
 use TerrariZ\Utils\Logger;
 use TerrariZ\Utils\Packet10Inspector;
@@ -37,6 +38,9 @@ class Server
 
     /** @var array<int, array<int, string>> socketId => encoded Packet 10 frames */
     private array $sectionQueues = [];
+
+    /** @var array<int, array<int, string>> socketId => encoded Packet 11 frames */
+    private array $sectionFrameQueues = [];
 
     /** @var array<int, int> socketId => total queued section frames for current batch */
     private array $sectionTotals = [];
@@ -121,7 +125,14 @@ class Server
 
             $write = [];
             foreach ($this->clients as $id => $sock) {
-                if (is_resource($sock) && (($this->writeBuffers[$id] ?? '') !== '' || !empty($this->sectionQueues[$id]))) {
+                if (
+                    is_resource($sock)
+                    && (
+                        ($this->writeBuffers[$id] ?? '') !== ''
+                        || !empty($this->sectionQueues[$id])
+                        || (empty($this->sectionQueues[$id]) && !empty($this->sectionFrameQueues[$id]))
+                    )
+                ) {
                     $write[] = $sock;
                 }
             }
@@ -149,6 +160,7 @@ class Server
                     $this->readBuffers[$id] = '';
                     $this->writeBuffers[$id] = '';
                     $this->sectionQueues[$id] = [];
+                    $this->sectionFrameQueues[$id] = [];
                     $this->sectionTotals[$id] = 0;
                     $this->dumpedFirstSection[$id] = false;
                     Logger::log('info', "New Client Joining (socket {$id})");
@@ -229,9 +241,22 @@ class Server
         }
     }
 
+    /** @param array<int, array{0:int,1:int,2:int,3:int}> $ranges [startX, startY, endX, endY] */
+    public function queueSectionFrames11($clientSocket, array $ranges): void
+    {
+        $id = $this->socketId($clientSocket);
+        if (!isset($this->clients[$id]) || $ranges === []) {
+            return;
+        }
+        foreach ($ranges as [$sx, $sy, $ex, $ey]) {
+            $this->sectionFrameQueues[$id][] = SectionCompletePacket::encodeFrame($sx, $sy, $ex, $ey);
+        }
+    }
+
     public function hasPendingSections($clientSocket): bool
     {
-        return !empty($this->sectionQueues[$this->socketId($clientSocket)]);
+        $id = $this->socketId($clientSocket);
+        return !empty($this->sectionQueues[$id]) || !empty($this->sectionFrameQueues[$id]);
     }
 
     public function markSpawnSent($clientSocket): void
@@ -248,7 +273,7 @@ class Server
     {
         foreach ($this->sectionQueues as $id => &$queue) {
             if (!isset($this->clients[$id])) {
-                unset($this->sectionQueues[$id], $this->sectionTotals[$id]);
+                unset($this->sectionQueues[$id], $this->sectionFrameQueues[$id], $this->sectionTotals[$id]);
                 continue;
             }
 
@@ -257,6 +282,15 @@ class Server
                     $total = $this->sectionTotals[$id];
                     unset($this->sectionTotals[$id]);
                     Logger::log('debug', "Finished queuing {$total} section frames for socket {$id}");
+                }
+
+                if (!empty($this->sectionFrameQueues[$id])) {
+                    $count11 = count($this->sectionFrameQueues[$id]);
+                    $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . implode('', $this->sectionFrameQueues[$id]);
+                    $this->sectionFrameQueues[$id] = [];
+                    if ($this->isDebugEnabled) {
+                        Logger::log('debug', "Flushed {$count11} Packet 11 section frames for socket {$id}");
+                    }
                 }
                 continue;
             }
@@ -279,6 +313,15 @@ class Server
                 $total = $this->sectionTotals[$id];
                 unset($this->sectionTotals[$id]);
                 Logger::log('debug', "Finished queuing {$total} section frames for socket {$id}");
+            }
+
+            if (empty($queue) && !empty($this->sectionFrameQueues[$id])) {
+                $count11 = count($this->sectionFrameQueues[$id]);
+                $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . implode('', $this->sectionFrameQueues[$id]);
+                $this->sectionFrameQueues[$id] = [];
+                if ($this->isDebugEnabled) {
+                    Logger::log('debug', "Flushed {$count11} Packet 11 section frames for socket {$id}");
+                }
             }
         }
         unset($queue);
@@ -330,6 +373,7 @@ class Server
             $this->readBuffers[$id],
             $this->writeBuffers[$id],
             $this->sectionQueues[$id],
+            $this->sectionFrameQueues[$id],
             $this->sectionTotals[$id],
             $this->spawnSent[$id],
             $this->dumpedFirstSection[$id]
