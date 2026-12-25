@@ -1,11 +1,13 @@
 <?php
 namespace TerrariZ;
 
-use TerrariZ\TerrariaProtocol\PacketHandler;
-use TerrariZ\Utils\Logger;
 use TerrariZ\Player\Player;
-use TerrariZ\World\World;
+use TerrariZ\TerrariaProtocol\Packet;
+use TerrariZ\TerrariaProtocol\PacketHandler;
+use TerrariZ\Utils\CrashHandler;
+use TerrariZ\Utils\Logger;
 use TerrariZ\World\Generator;
+use TerrariZ\World\World;
 use TerrariZ\World\WorldFile;
 
 class Server
@@ -14,16 +16,29 @@ class Server
     private int $port;
     private $serverSocket;
     private World $world;
-	public bool $isPasswordEnabled = false;
-	public bool $isDebugEnabled = false;
+    private bool $running = true;
+
+    public bool $isPasswordEnabled = false;
+    public bool $isDebugEnabled = false;
     public string $serverPassword = '';
 
-    
-	
-/** @var Player[] keyed by socketId */
-private array $players = [];
+    /** @var array<int, resource> socketId => client stream */
+    private array $clients = [];
 
+    /** @var array<int, Player> socketId => Player */
+    private array $players = [];
 
+    /** @var array<int, string> socketId => incoming TCP bytes */
+    private array $readBuffers = [];
+
+    /** @var array<int, string> socketId => outgoing TCP bytes */
+    private array $writeBuffers = [];
+
+    /** @var array<int, array<int, string>> socketId => encoded Packet 10 frames */
+    private array $sectionQueues = [];
+
+    /** @var array<int, bool> socketId => whether spawn/completion was sent */
+    private array $spawnSent = [];
 
     public function __construct(string $host = '0.0.0.0', int $port = 7777)
     {
@@ -33,18 +48,17 @@ private array $players = [];
         $configPath = __DIR__ . '/Resources/Config.yml';
         if (file_exists($configPath)) {
             $config = $this->parseSimpleYaml($configPath);
-			$this->isDebugEnabled = isset($config['DebugEnabled']) && strtolower($config['DebugEnabled']) === 'true';
+            $this->isDebugEnabled = isset($config['DebugEnabled']) && strtolower($config['DebugEnabled']) === 'true';
             $this->isPasswordEnabled = isset($config['IsPasswordEnabled']) && strtolower($config['IsPasswordEnabled']) === 'true';
             $this->serverPassword = $config['Password'] ?? '';
         } else {
-            Logger::log("warning","Config.yml not found at $configPath\n");
+            Logger::log('warning', "Config.yml not found at $configPath");
         }
-
     }
 
     private function parseSimpleYaml(string $path): array
     {
-        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
         $config = [];
 
         foreach ($lines as $line) {
@@ -58,139 +72,243 @@ private array $players = [];
     }
 
     public function start(): void
-{
-\TerrariZ\Utils\CrashHandler::register();
-    $this->serverSocket = stream_socket_server("tcp://{$this->host}:{$this->port}", $errno, $errstr);
+    {
+        CrashHandler::register();
 
-    if (!$this->serverSocket) {
-        die("Failed to start server: $errstr ($errno)\n");
+        $this->serverSocket = @stream_socket_server(
+            "tcp://{$this->host}:{$this->port}",
+            $errno,
+            $errstr
+        );
+
+        if (!$this->serverSocket) {
+            die("Failed to start server: $errstr ($errno)\n");
+        }
+
+        stream_set_blocking($this->serverSocket, false);
+        Logger::log('info', "Terraria Server Online at {$this->host}:{$this->port}");
+
+        if (file_exists('world.wld')) {
+            $this->world = WorldFile::load('world.wld');
+        } else {
+            $this->world = new World(4200, 1200, 'TerrariZ World');
+            Generator::generate($this->world);
+            WorldFile::save($this->world, 'world.wld');
+        }
+
+        while ($this->running) {
+            $read = [$this->serverSocket];
+            foreach ($this->clients as $sock) {
+                if (is_resource($sock)) {
+                    $read[] = $sock;
+                }
+            }
+
+            $write = [];
+            foreach ($this->clients as $id => $sock) {
+                if (is_resource($sock) && (($this->writeBuffers[$id] ?? '') !== '' || !empty($this->sectionQueues[$id]))) {
+                    $write[] = $sock;
+                }
+            }
+
+            $except = null;
+            $ready = @stream_select($read, $write, $except, 0, 50000); // 50ms tick
+
+            if ($ready === false) {
+                continue;
+            }
+
+            // 1. Accept new connections
+            if (in_array($this->serverSocket, $read, true)) {
+                while ($conn = @stream_socket_accept($this->serverSocket, 0)) {
+                    stream_set_blocking($conn, false);
+                    @stream_set_nodelay($conn, true);
+                    $id = (int) $conn;
+                    $this->clients[$id] = $conn;
+                    $this->readBuffers[$id] = '';
+                    $this->writeBuffers[$id] = '';
+                    $this->sectionQueues[$id] = [];
+                    Logger::log('info', "New Client Joining (socket {$id})");
+                }
+            }
+
+            // 2. Read & dispatch packets
+            foreach ($read as $sock) {
+                if ($sock === $this->serverSocket) {
+                    continue;
+                }
+                $id = (int) $sock;
+                $chunk = @fread($sock, 65536);
+
+                if ($chunk === '' || $chunk === false) {
+                    if (@feof($sock)) {
+                        $this->disconnect($id);
+                    }
+                    continue;
+                }
+
+                $this->readBuffers[$id] = ($this->readBuffers[$id] ?? '') . $chunk;
+                $frames = Packet::extractFrames($this->readBuffers[$id]);
+
+                foreach ($frames as $frame) {
+                    if ($this->isDebugEnabled) {
+                        Logger::log('debug', "Parsed packet ID: {$frame['id']}");
+                    }
+                    PacketHandler::dispatch($frame['id'], $frame, $sock, $this);
+                    if (!isset($this->clients[$id])) {
+                        break;
+                    }
+                }
+            }
+
+            // 3. Stream budgeted world sections into write buffers
+            $this->tickSectionStreaming(6, 524288);
+
+            // 4. Flush writable sockets
+            foreach ($write as $sock) {
+                $id = (int) $sock;
+                if (!isset($this->clients[$id])) {
+                    continue;
+                }
+                $this->flushClientBuffer($id);
+            }
+        }
     }
 
-    Logger::log("info"," Terraria Server Online at {$this->host}:{$this->port}");
+    public function enqueueClientWrite($clientSocket, string $bytes, bool $flushNow = false): void
+    {
+        $id = (int) $clientSocket;
+        if (!isset($this->clients[$id])) {
+            return;
+        }
+        $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . $bytes;
+        if ($flushNow) {
+            $this->flushClientBuffer($id);
+        }
+    }
 
-    if ($this->isDebugEnabled) {
-        Logger::log(
-            "debug",
-            "This Server is Running in Debug Mode. To Disable Debug Mode,\n Go to Config.yml and set 'DebugEnabled' to false."
+    /** @param array<int, string> $frames */
+    public function queueSectionFrames($clientSocket, array $frames): void
+    {
+        $id = (int) $clientSocket;
+        if (!isset($this->clients[$id])) {
+            return;
+        }
+        foreach ($frames as $frame) {
+            $this->sectionQueues[$id][] = $frame;
+        }
+    }
+
+    public function hasPendingSections($clientSocket): bool
+    {
+        return !empty($this->sectionQueues[(int) $clientSocket]);
+    }
+
+    public function markSpawnSent($clientSocket): void
+    {
+        $this->spawnSent[(int) $clientSocket] = true;
+    }
+
+    public function isSpawnSent($clientSocket): bool
+    {
+        return $this->spawnSent[(int) $clientSocket] ?? false;
+    }
+
+    private function tickSectionStreaming(int $maxSectionsPerClient, int $maxBytesPerClient): void
+    {
+        foreach ($this->sectionQueues as $id => &$queue) {
+            if (empty($queue) || !isset($this->clients[$id])) {
+                continue;
+            }
+
+            $bufLen = strlen($this->writeBuffers[$id] ?? '');
+            $sent = 0;
+
+            while ($sent < $maxSectionsPerClient && !empty($queue)) {
+                $frame = $queue[0];
+                if ($bufLen > 0 && ($bufLen + strlen($frame)) > $maxBytesPerClient) {
+                    break;
+                }
+                array_shift($queue);
+                $this->writeBuffers[$id] = ($this->writeBuffers[$id] ?? '') . $frame;
+                $bufLen += strlen($frame);
+                $sent++;
+            }
+        }
+        unset($queue);
+    }
+
+    public function flushClientBuffer(int $id): void
+    {
+        $sock = $this->clients[$id] ?? null;
+        if (!is_resource($sock)) {
+            return;
+        }
+
+        $buf = $this->writeBuffers[$id] ?? '';
+        if ($buf === '') {
+            return;
+        }
+
+        $written = @fwrite($sock, $buf);
+        if ($written === false) {
+            if (@feof($sock)) {
+                $this->disconnect($id);
+            }
+            return;
+        }
+
+        if ($written > 0) {
+            $this->writeBuffers[$id] = substr($buf, $written);
+        }
+    }
+
+    public function disconnect(int $id): void
+    {
+        $sock = $this->clients[$id] ?? null;
+        if (is_resource($sock)) {
+            @fclose($sock);
+        }
+        unset(
+            $this->clients[$id],
+            $this->players[$id],
+            $this->readBuffers[$id],
+            $this->writeBuffers[$id],
+            $this->sectionQueues[$id],
+            $this->spawnSent[$id]
         );
     }
 
-    // Load or generate world
-    if (file_exists("world.wld")) {
-        $this->world = WorldFile::load("world.wld");
-    } else {
-        $this->world = new World(4200,1200,"TerrariZ World");
-        Generator::generate($this->world);
-        WorldFile::save($this->world,"world.wld");
-    }
+    public function addPlayer($clientSocket, Player $player): void
+    {
+        $sockId = (int) $clientSocket;
 
-    while (true) {
-        $clientSocket = @stream_socket_accept($this->serverSocket, 5);
-
-        if ($clientSocket === false) {
-            continue;
+        if (isset($this->players[$sockId])) {
+            $existing = $this->players[$sockId];
+            $player->setId($existing->getId());
+            $player->setSocketId($sockId);
+            $this->players[$sockId] = $player;
+            return;
         }
 
-        Logger::log("info", "New Client Joining");
-
-        while (!feof($clientSocket)) {
-
-            // 🔥 Correct Terraria packet read (handles TCP fragmentation)
-            $packet = \TerrariZ\TerrariaProtocol\Packet::readPacket($clientSocket);
-
-            if ($packet === null) {
-                Logger::log("info","Client disconnected or sent nothing");
-                break;
-            }
-
-            $packetId = $packet['id'];
-            $payload  = $packet['data'];
-
-            if ($this->isDebugEnabled) {
-                Logger::log("debug","Parsed packet ID: $packetId");
-                Logger::log("debug","Payload bytes: " . bin2hex($payload));
-            }
-
-            PacketHandler::dispatch(
-                $packetId,
-                [
-                    'id'   => $packetId,
-                    'data' => $payload
-                ],
-                $clientSocket,
-                $this
-            );
-        }
-
-        fclose($clientSocket);
-    }
-}
-    
-public function addPlayer($clientSocket, Player $player): void
-{
-    $sockId = (int)$clientSocket;
-
-    // If player already exists for this socket, keep their ID
-    if (isset($this->players[$sockId])) {
-        $existing = $this->players[$sockId];
-
-        $player->setId($existing->getId());
+        $newUid = $this->getNextServerUid();
+        $player->setId($newUid);
         $player->setSocketId($sockId);
-
         $this->players[$sockId] = $player;
-        return;
     }
 
-    // New player
-    $newUid = $this->getNextServerUid();
+    public function getPlayers(): array { return array_values($this->players); }
+    public function getPlayerBySocket($clientSocket): ?Player { return $this->players[(int) $clientSocket] ?? null; }
+    public function removePlayerBySocket($clientSocket): void { unset($this->players[(int) $clientSocket]); }
+    public function getWorld(): World { return $this->world; }
+    public function getClientStream($player) { return $player->getSocket(); }
 
-    $player->setId($newUid);
-    $player->setSocketId($sockId);
-
-    $this->players[$sockId] = $player;
-
-    if ($this->isDebugEnabled) {
-        Logger::log(
-            "debug",
-            "Player #{$newUid} ({$player->getUsername()}) joined on socket {$sockId}"
-        );
+    private function getNextServerUid(): int
+    {
+        if (empty($this->players)) {
+            return 1;
+        }
+        $ids = array_map(fn(Player $p) => $p->getId() ?? 0, $this->players);
+        return max($ids) + 1;
     }
-}
-
-public function getPlayers(): array
-{
-    return array_values($this->players);
-}
-
-public function getPlayerBySocket($clientSocket): ?Player
-{
-    return $this->players[(int)$clientSocket] ?? null;
-}
-
-public function removePlayerBySocket($clientSocket): void
-{
-    unset($this->players[(int)$clientSocket]);
-}
-public function getWorld(): World
-{
-    return $this->world;
-}
-
-public function getClientStream($player)
-{
-    return $player->getSocket();
-}
-private function getNextServerUid(): int
-{
-    if (empty($this->players)) {
-        return 1;
-    }
-
-    $ids = array_map(
-        fn(Player $p) => $p->getId() ?? 0,
-        $this->players
-    );
-
-    return max($ids) + 1;
-}
 }
