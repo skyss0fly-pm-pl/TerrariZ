@@ -9,15 +9,12 @@ final class SectionCompletePacket
 
     public static function encodeFrame(int $startX, int $startY, int $endX, int $endY): string
     {
-        // Little-endian signed 16-bit (Int16 x 4 = 8 bytes) matching the Section Tile Frame [11] spec
-        $body = chr(self::ID)
-            . self::packInt16LE($startX)
+        $payload = self::packInt16LE($startX)
             . self::packInt16LE($startY)
             . self::packInt16LE($endX)
             . self::packInt16LE($endY);
 
-        $totalLen = strlen($body) + 2; // includes 2-byte uint16 LE length prefix
-        return pack('v', $totalLen) . $body;
+        return Packet::encode(self::ID, $payload);
     }
 
     public static function send(
