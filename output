@@ -1,127 +1,2223 @@
-[2026-12-25 18:52:22] [debug] Parsed packet ID: 5
-[2026-12-25 18:52:22] [debug] Payload bytes: 01dd03000000000000
-[2026-12-25 18:52:22] [debug] Dispatching packet ID 5 (9 bytes)
-[2026-12-25 18:52:22] [debug] Parsing inventory slot update for player test
-[2026-12-25 18:52:22] [debug] Player test slot 221 => NetID: 0, Stack: 3, Prefix: 0
-[2026-12-25 18:52:22] [debug] RX sock=4483 id=6 len=0
-[2026-12-25 18:52:22] [debug] Parsed packet ID: 6
-[2026-12-25 18:52:22] [debug] Payload bytes: 
-[2026-12-25 18:52:22] [debug] Dispatching packet ID 6 (0 bytes)
-[2026-12-25 18:52:22] [debug] FLUSH sock=4483 bytes=170 firstId=7 firstLen=170
-[2026-12-25 18:52:22] [debug] Queued packet ID: 7 len=170
-[2026-12-25 18:52:23] [debug] RX sock=4483 id=8 len=9
-[2026-12-25 18:52:23] [debug] Parsed packet ID: 8
-[2026-12-25 18:52:23] [debug] Payload bytes: ffffffffffffffff00
-[2026-12-25 18:52:23] [debug] Dispatching packet ID 8 (9 bytes)
-[2026-12-25 18:52:23] [debug] P10_CHECK {"ok":true,"pktLen":553,"actualLen":553,"compressed":1,"mode":"raw_deflate","origin":"2000,300","size":"200x150","encodedBytes":531,"inflatedBytes":904,"runs":340,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=553 firstId=10 firstLen=553
-[2026-12-25 18:52:23] [debug] Queued packet ID: 9 len=29
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=4040 firstId=9 firstLen=29
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1917 firstId=10 firstLen=715
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3863 firstId=10 firstLen=919
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2522 firstId=10 firstLen=27
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1859 firstId=10 firstLen=527
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2016 firstId=10 firstLen=596
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2856 firstId=10 firstLen=634
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3197 firstId=10 firstLen=27
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2101 firstId=10 firstLen=772
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1595 firstId=10 firstLen=489
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2988 firstId=10 firstLen=665
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2492 firstId=10 firstLen=27
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2023 firstId=10 firstLen=491
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2080 firstId=10 firstLen=630
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2593 firstId=10 firstLen=754
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3214 firstId=10 firstLen=27
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1925 firstId=10 firstLen=106
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1612 firstId=10 firstLen=390
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2433 firstId=10 firstLen=555
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2860 firstId=10 firstLen=27
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1890 firstId=10 firstLen=112
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1874 firstId=10 firstLen=555
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2834 firstId=10 firstLen=788
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=3192 firstId=10 firstLen=27
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1886 firstId=10 firstLen=89
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1866 firstId=10 firstLen=573
-[2026-12-25 18:52:23] [debug] Finished queuing 167 section frames for socket 4483
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=2167 firstId=10 firstLen=428
-[2026-12-25 18:52:23] [debug] Queued 168 Packet 11 section frames into write buffer for socket 4483
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=1848 firstId=11 firstLen=11
-[2026-12-25 18:52:23] [debug] Queued packet ID: 9 len=10
-[2026-12-25 18:52:23] [debug] Queued packet ID: 49 len=4
-[2026-12-25 18:52:23] [debug] FLUSH sock=4483 bytes=14 firstId=9 firstLen=10
-[2026-12-25 18:52:25] [debug] RX sock=4483 id=12 len=15
-[2026-12-25 18:52:25] [debug] Parsed packet ID: 12
-[2026-12-25 18:52:25] [debug] Payload bytes: 01ffffffff00000000000000000001
-[2026-12-25 18:52:25] [debug] Dispatching packet ID 12 (15 bytes)
-[2026-12-25 18:52:25] [debug] Queued packet ID: 14 len=5
-[2026-12-25 18:52:25] [debug] Queued packet ID: 16 len=8
-[2026-12-25 18:52:25] [debug] Queued packet ID: 42 len=8
-[2026-12-25 18:52:25] [debug] FLUSH sock=4483 bytes=113 firstId=14 firstLen=5
-[2026-12-25 18:52:25] [debug] Queued packet ID: 50 len=92
-[2026-12-25 18:52:25] [debug] FLUSH sock=4483 bytes=16 firstId=13 firstLen=16
-[2026-12-25 18:52:25] [debug] Queued packet ID: 13 len=16
-[2026-12-25 18:52:25] [debug] RX sock=4483 id=82 len=9
-[2026-12-25 18:52:25] [debug] Parsed packet ID: 82
-[2026-12-25 18:52:25] [debug] Payload bytes: 06000e00010000003f
-[2026-12-25 18:52:25] [debug] Dispatching packet ID 82 (9 bytes)
-[2026-12-25 18:52:25] [debug] NetModule 6 len=7 powerId=14
-026-12-25 18:33:11] [debug] Dispatching packet ID 6 (0 bytes)
-[2026-12-25 18:33:11] [debug] FLUSH sock=48 bytes=170 firstId=7 firstLen=170
-[2026-12-25 18:33:11] [debug] Queued packet ID: 7 len=170
-[2026-12-25 18:33:12] [debug] RX sock=48 id=8 len=9
-[2026-12-25 18:33:12] [debug] Parsed packet ID: 8
-[2026-12-25 18:33:12] [debug] Payload bytes: ffffffffffffffff00
-[2026-12-25 18:33:12] [debug] Dispatching packet ID 8 (9 bytes)
-[2026-12-25 18:33:12] [debug] P10_CHECK {"ok":true,"pktLen":553,"actualLen":553,"compressed":1,"mode":"raw_deflate","origin":"2000,300","size":"200x150","encodedBytes":531,"inflatedBytes":904,"runs":340,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
-[2026-12-25 18:33:12] [debug] FLUSH sock=48 bytes=553 firstId=10 firstLen=553
-[2026-12-25 18:33:13] [debug] Queued packet ID: 9 len=29
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=4040 firstId=9 firstLen=29
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1917 firstId=10 firstLen=715
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=3863 firstId=10 firstLen=919
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2522 firstId=10 firstLen=27
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1859 firstId=10 firstLen=527
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2016 firstId=10 firstLen=596
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2856 firstId=10 firstLen=634
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=3197 firstId=10 firstLen=27
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2101 firstId=10 firstLen=772
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1595 firstId=10 firstLen=489
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2988 firstId=10 firstLen=665
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2492 firstId=10 firstLen=27
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2023 firstId=10 firstLen=491
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2080 firstId=10 firstLen=630
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2593 firstId=10 firstLen=754
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=3214 firstId=10 firstLen=27
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1925 firstId=10 firstLen=106
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1612 firstId=10 firstLen=390
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2433 firstId=10 firstLen=555
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2860 firstId=10 firstLen=27
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1890 firstId=10 firstLen=112
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1874 firstId=10 firstLen=555
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2834 firstId=10 firstLen=788
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=3192 firstId=10 firstLen=27
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1886 firstId=10 firstLen=89
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1866 firstId=10 firstLen=573
-[2026-12-25 18:33:13] [debug] Finished queuing 167 section frames for socket 48
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=2167 firstId=10 firstLen=428
-[2026-12-25 18:33:13] [debug] Queued 168 Packet 11 section frames into write buffer for socket 48
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=1848 firstId=11 firstLen=11
-[2026-12-25 18:33:13] [debug] Queued packet ID: 9 len=10
-[2026-12-25 18:33:13] [debug] Queued packet ID: 49 len=4
-[2026-12-25 18:33:13] [debug] FLUSH sock=48 bytes=14 firstId=9 firstLen=10
-[2026-12-25 18:33:16] [debug] RX sock=48 id=12 len=15
-[2026-12-25 18:33:16] [debug] Parsed packet ID: 12
-[2026-12-25 18:33:16] [debug] Payload bytes: 01ffffffff00000000000000000001
-[2026-12-25 18:33:16] [debug] Dispatching packet ID 12 (15 bytes)
-[2026-12-25 18:33:16] [debug] Queued packet ID: 14 len=5
-[2026-12-25 18:33:16] [debug] Queued packet ID: 16 len=8
-[2026-12-25 18:33:16] [debug] Queued packet ID: 42 len=8
-[2026-12-25 18:33:16] [debug] FLUSH sock=48 bytes=113 firstId=14 firstLen=5
-[2026-12-25 18:33:16] [debug] Queued packet ID: 50 len=92
-[2026-12-25 18:33:16] [debug] FLUSH sock=48 bytes=16 firstId=13 firstLen=16
-[2026-12-25 18:33:16] [debug] Queued packet ID: 13 len=16
-[2026-12-25 18:33:16] [debug] RX sock=48 id=82 len=9
-[2026-12-25 18:33:16] [debug] Parsed packet ID: 82
-[2026-12-25 18:33:16] [debug] Payload bytes: 06000e00010000003f
-[2026-12-25 18:33:16] [debug] Dispatching packet ID 82 (9 bytes)
-[2026-12-25 18:33:16] [debug] NetModule 6 len=7 powerId=14
-^F
+[2026-12-25 18:56:25] [info] Terraria Server Online at 0.0.0.0:7777
+[2026-12-25 18:56:25] [debug] This Server is Running in Debug Mode. To Disable Debug Mode,
+ Go to Config.yml and set 'DebugEnabled' to false.
+[2026-12-25 18:56:30] [info] New Client Joining (socket 48)
+[2026-12-25 18:56:30] [error] PHP ERROR: stream_socket_accept(): Accept failed: Connection timed out (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Server.php:158)
+[2026-12-25 18:56:30] [debug] Queued packet ID: 9 len=10
+[2026-12-25 18:56:30] [debug] Queued packet ID: 49 len=4
+[2026-12-25 18:56:30] [debug] FLUSH sock=48 bytes=14 firstId=9 firstLen=10
+[2026-12-25 18:56:30] [debug] RX sock=48 id=1 len=12
+[2026-12-25 18:56:30] [debug] Parsed packet ID: 1
+[2026-12-25 18:56:30] [debug] Payload bytes: 0b5465727261726961333239
+[2026-12-25 18:56:30] [debug] Dispatching packet ID 1 (12 bytes)
+[2026-12-25 18:56:30] [debug] Sent the Password Request Packet to the Client
+[2026-12-25 18:56:30] [debug] Queued packet ID: 37 len=3
+[2026-12-25 18:56:30] [debug] FLUSH sock=48 bytes=3 firstId=37 firstLen=3
+[2026-12-25 18:56:30] [debug] RX sock=48 id=38 len=5
+[2026-12-25 18:56:30] [debug] Parsed packet ID: 38
+[2026-12-25 18:56:30] [debug] Payload bytes: 0474657374
+[2026-12-25 18:56:30] [debug] Dispatching packet ID 38 (5 bytes)
+[2026-12-25 18:56:30] [info] Password accepted
+
+[2026-12-25 18:56:30] [debug] Queued packet ID: 3 len=4
+[2026-12-25 18:56:30] [debug] FLUSH sock=48 bytes=4 firstId=3 firstLen=4
+[2026-12-25 18:56:30] [debug] RX sock=48 id=4 len=41
+[2026-12-25 18:56:30] [debug] Parsed packet ID: 4
+[2026-12-25 18:56:30] [debug] Payload bytes: 01060200000000a6047465737400000000e3d54af072671a975b8ee5c14d05adad47c788f1d0081000
+[2026-12-25 18:56:30] [debug] Dispatching packet ID 4 (41 bytes)
+[2026-12-25 18:56:30] [debug] Parsed username: test
+[2026-12-25 18:56:30] [info] test joined the Server!
+[2026-12-25 18:56:31] [debug] RX sock=48 id=68 len=37
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 68
+[2026-12-25 18:56:31] [debug] Payload bytes: 2463613034346637632d356538302d343565352d393838312d653337313761653135383138
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 68 (37 bytes)
+[2026-12-25 18:56:31] [debug] UUID received: ca044f7c-5e80-45e5-9881-e3717ae15818
+[2026-12-25 18:56:31] [debug] UUID assigned to player 1 (test)
+[2026-12-25 18:56:31] [debug] RX sock=48 id=16 len=5
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 16
+[2026-12-25 18:56:31] [debug] Payload bytes: 0164006400
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 16 (5 bytes)
+[2026-12-25 18:56:31] [debug] RX sock=48 id=42 len=5
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 42
+[2026-12-25 18:56:31] [debug] Payload bytes: 0114001400
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 42 (5 bytes)
+[2026-12-25 18:56:31] [debug] Player 1 (test) mana updated: 20 / 20
+[2026-12-25 18:56:31] [debug] RX sock=48 id=50 len=7
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 50
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d8004c010000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 50 (7 bytes)
+[2026-12-25 18:56:31] [debug] PlayerBuff short payload len=7
+[2026-12-25 18:56:31] [debug] RX sock=48 id=147 len=4
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 147
+[2026-12-25 18:56:31] [debug] Payload bytes: 01000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 147 (4 bytes)
+[2026-12-25 18:56:31] [error] No handler found for packet ID 147.
+[2026-12-25 18:56:31] [debug] RX sock=48 id=164 len=4
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 164
+[2026-12-25 18:56:31] [debug] Payload bytes: 010a0000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 164 (4 bytes)
+[2026-12-25 18:56:31] [error] No handler found for packet ID 164.
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010000010035060000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 0 => NetID: 1589, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01010001002d010000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 1 => NetID: 301, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 0102000100310a0000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 2 => NetID: 2609, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01030001000a070000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 3 => NetID: 1802, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010400010000b91000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 4 => NetID: -18176, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010500640000080000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 5 => NetID: 2048, Stack: 25600, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010600640000c50300
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 6 => NetID: -15104, Stack: 25600, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010700010000320000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 7 => NetID: 12800, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010800010000540000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 8 => NetID: 21504, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 9 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 10 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 11 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 12 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 13 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 14 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 15 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 16 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 17 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 18 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 19 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 20 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 21 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 22 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 23 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 24 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 25 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 26 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 27 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 28 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 29 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 30 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 31 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 32 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 33 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 34 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 35 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 36 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 37 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 38 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 39 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 40 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 41 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 42 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 43 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 44 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 45 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 46 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 47 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 48 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 49 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 50 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 51 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 52 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 53 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 54 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 55 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 56 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 57 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 58 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 59 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 60 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 61 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013e0001004a721300
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 62 => NetID: 29258, Stack: 256, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 63 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 64 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 65 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 66 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 67 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 68 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 69 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 70 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 71 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 72 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 73 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 74 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 75 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 76 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 77 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 78 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 79 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 80 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 81 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 82 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 83 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 84 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 85 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 86 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 87 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 88 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 89 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 90 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 91 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 92 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 93 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 94 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 95 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 96 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 97 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 98 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 99 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 100 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 101 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 102 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 103 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 104 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 105 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 106 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 107 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 108 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 109 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 110 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 016f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 111 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 112 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 113 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 114 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 115 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 116 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 117 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 118 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 119 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 120 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 121 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 122 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017b00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 123 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017c00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 124 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017d00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 125 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017e00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 126 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 017f00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 127 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018000000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 128 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018100000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 129 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018200000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 130 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018300000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 131 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018400000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 132 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018500000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 133 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018600000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 134 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018700000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 135 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018800000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 136 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018900000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 137 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018a00000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 138 => NetID: 0, Stack: 0, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012b01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 43 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012c01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 44 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012d01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 45 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012e01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 46 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 012f01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 47 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013001000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 48 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013101000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 49 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013201000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 50 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013301000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 51 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013401000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 52 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013501000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 53 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013601000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 54 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013701000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 55 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013801000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 56 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013901000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 57 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013a01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 58 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013b01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 59 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013c01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 60 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013d01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 61 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013e01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 62 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 013f01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 63 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014001000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 64 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014101000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 65 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014201000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 66 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014301000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 67 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014401000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 68 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014501000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 69 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014601000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 70 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014701000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 71 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014801000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 72 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014901000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 73 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014a01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 74 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014b01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 75 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014c01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 76 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014d01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 77 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014e01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 78 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 014f01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 79 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015001000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 80 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015101000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 81 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 015201000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 82 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f301000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 243 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f401000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 244 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f501000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 245 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f601000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 246 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f701000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 247 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f801000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 248 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01f901000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 249 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01fa01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 250 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01fb01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 251 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01fc01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 252 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01fd01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 253 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01fe01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 254 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ff01000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 255 => NetID: 0, Stack: 1, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010002000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 0 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010102000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 1 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010202000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 2 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010302000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 3 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010402000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 4 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010502000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 5 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010602000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 6 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010702000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 7 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010802000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 8 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010902000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 9 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010a02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 10 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010b02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 11 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010c02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 12 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010d02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 13 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010e02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 14 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 010f02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 15 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011002000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 16 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011102000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 17 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011202000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 18 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011302000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 19 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011402000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 20 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011502000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 21 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011602000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 22 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011702000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 23 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011802000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 24 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011902000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 25 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011a02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 26 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 011b02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 27 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bc02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 188 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bd02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 189 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01be02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 190 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bf02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 191 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c002000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 192 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c102000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 193 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c202000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 194 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c302000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 195 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c402000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 196 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c502000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 197 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c602000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 198 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c702000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 199 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c802000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 200 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c902000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 201 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ca02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 202 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cb02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 203 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cc02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 204 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cd02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 205 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ce02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 206 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cf02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 207 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d002000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 208 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d102000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 209 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d202000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 210 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d302000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 211 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d402000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 212 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d502000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 213 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d602000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 214 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d702000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 215 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d802000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 216 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d902000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 217 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01da02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 218 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01db02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 219 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01dc02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 220 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01dd02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 221 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01de02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 222 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01df02000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 223 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01e002000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 224 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01e102000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 225 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01e202000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 226 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01e302000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 227 => NetID: 0, Stack: 2, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018403000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 132 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018503000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 133 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018603000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 134 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018703000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 135 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018803000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 136 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018903000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 137 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018a03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 138 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018b03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 139 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018c03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 140 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018d03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 141 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018e03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 142 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 018f03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 143 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019003000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 144 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019103000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 145 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019203000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 146 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019303000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 147 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019403000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 148 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019503000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 149 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019603000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 150 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019703000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 151 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019803000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 152 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019903000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 153 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019a03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 154 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019b03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 155 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019c03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 156 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019d03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 157 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019e03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 158 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 019f03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 159 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a003000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 160 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a103000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 161 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a203000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 162 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a303000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 163 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a403000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 164 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a503000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 165 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a603000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 166 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a703000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 167 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a803000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 168 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01a903000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 169 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01aa03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 170 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ab03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 171 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ac03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 172 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ad03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 173 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ae03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 174 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01af03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 175 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b003000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 176 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b103000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 177 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b203000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 178 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b303000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 179 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b403000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 180 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b503000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 181 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b603000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 182 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b703000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 183 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b803000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 184 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01b903000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 185 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ba03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 186 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bb03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 187 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bc03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 188 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bd03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 189 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01be03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 190 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01bf03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 191 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c003000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 192 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c103000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 193 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c203000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 194 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c303000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 195 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c403000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 196 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c503000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 197 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c603000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 198 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c703000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 199 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c803000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 200 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01c903000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 201 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ca03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 202 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cb03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 203 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cc03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 204 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cd03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 205 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01ce03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 206 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01cf03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 207 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d003000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 208 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d103000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 209 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d203000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 210 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d303000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 211 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d403000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 212 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d503000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 213 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d603000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 214 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d703000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 215 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d803000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 216 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01d903000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 217 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01da03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 218 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01db03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 219 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01dc03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 220 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=5 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 5
+[2026-12-25 18:56:31] [debug] Payload bytes: 01dd03000000000000
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 5 (9 bytes)
+[2026-12-25 18:56:31] [debug] Parsing inventory slot update for player test
+[2026-12-25 18:56:31] [debug] Player test slot 221 => NetID: 0, Stack: 3, Prefix: 0
+[2026-12-25 18:56:31] [debug] RX sock=48 id=6 len=0
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 6
+[2026-12-25 18:56:31] [debug] Payload bytes: 
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 6 (0 bytes)
+[2026-12-25 18:56:31] [debug] FLUSH sock=48 bytes=170 firstId=7 firstLen=170
+[2026-12-25 18:56:31] [debug] Queued packet ID: 7 len=170
+[2026-12-25 18:56:31] [debug] RX sock=48 id=8 len=9
+[2026-12-25 18:56:31] [debug] Parsed packet ID: 8
+[2026-12-25 18:56:31] [debug] Payload bytes: ffffffffffffffff00
+[2026-12-25 18:56:31] [debug] Dispatching packet ID 8 (9 bytes)
+[2026-12-25 18:56:31] [debug] P10_CHECK {"ok":true,"pktLen":553,"actualLen":553,"compressed":1,"mode":"raw_deflate","origin":"2000,300","size":"200x150","encodedBytes":531,"inflatedBytes":904,"runs":340,"decodedTiles":30000,"expectedTiles":30000,"leftoverBytes":0,"trailer":"0\/0\/0","rleError":null}
+[2026-12-25 18:56:31] [debug] FLUSH sock=48 bytes=553 firstId=10 firstLen=553
+[2026-12-25 18:56:32] [debug] Queued packet ID: 9 len=29
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=4040 firstId=9 firstLen=29
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1917 firstId=10 firstLen=715
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=3863 firstId=10 firstLen=919
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2522 firstId=10 firstLen=27
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1859 firstId=10 firstLen=527
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2016 firstId=10 firstLen=596
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2856 firstId=10 firstLen=634
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=3197 firstId=10 firstLen=27
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2101 firstId=10 firstLen=772
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1595 firstId=10 firstLen=489
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2988 firstId=10 firstLen=665
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2492 firstId=10 firstLen=27
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2023 firstId=10 firstLen=491
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2080 firstId=10 firstLen=630
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2593 firstId=10 firstLen=754
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=3214 firstId=10 firstLen=27
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1925 firstId=10 firstLen=106
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1612 firstId=10 firstLen=390
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2433 firstId=10 firstLen=555
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2860 firstId=10 firstLen=27
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1890 firstId=10 firstLen=112
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1874 firstId=10 firstLen=555
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2834 firstId=10 firstLen=788
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=3192 firstId=10 firstLen=27
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1886 firstId=10 firstLen=89
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1866 firstId=10 firstLen=573
+[2026-12-25 18:56:32] [debug] Finished queuing 167 section frames for socket 48
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=2167 firstId=10 firstLen=428
+[2026-12-25 18:56:32] [debug] Queued 168 Packet 11 section frames into write buffer for socket 48
+[2026-12-25 18:56:32] [debug] FLUSH sock=48 bytes=1848 firstId=11 firstLen=11
+[2026-12-25 18:56:33] [debug] Queued packet ID: 9 len=10
+[2026-12-25 18:56:33] [debug] Queued packet ID: 49 len=4
+[2026-12-25 18:56:33] [debug] FLUSH sock=48 bytes=14 firstId=9 firstLen=10
+[2026-12-25 18:56:35] [debug] RX sock=48 id=12 len=15
+[2026-12-25 18:56:35] [debug] Parsed packet ID: 12
+[2026-12-25 18:56:35] [debug] Payload bytes: 01ffffffff00000000000000000001
+[2026-12-25 18:56:35] [debug] Dispatching packet ID 12 (15 bytes)
+[2026-12-25 18:56:35] [debug] Queued packet ID: 14 len=5
+[2026-12-25 18:56:35] [debug] Queued packet ID: 16 len=8
+[2026-12-25 18:56:35] [debug] Queued packet ID: 42 len=8
+[2026-12-25 18:56:35] [debug] FLUSH sock=48 bytes=113 firstId=14 firstLen=5
+[2026-12-25 18:56:35] [debug] Queued packet ID: 50 len=92
+[2026-12-25 18:56:35] [debug] FLUSH sock=48 bytes=16 firstId=13 firstLen=16
+[2026-12-25 18:56:35] [debug] Queued packet ID: 13 len=16
+[2026-12-25 18:56:35] [debug] RX sock=48 id=82 len=9
+[2026-12-25 18:56:35] [debug] Parsed packet ID: 82
+[2026-12-25 18:56:35] [debug] Payload bytes: 06000e00010000003f
+[2026-12-25 18:56:35] [debug] Dispatching packet ID 82 (9 bytes)
+[2026-12-25 18:56:35] [debug] NetModule 6 len=7 powerId=14
+
+
