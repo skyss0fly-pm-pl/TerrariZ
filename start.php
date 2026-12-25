@@ -1,4 +1,5 @@
 <?php
+require_once 'src/TerrariZ/Utils/Packet10Inspector.php';
 
 require_once 'src/TerrariZ/Server.php';
 require_once 'src/TerrariZ/TerrariaProtocol/PacketHandler.php';

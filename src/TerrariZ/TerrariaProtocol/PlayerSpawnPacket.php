@@ -13,30 +13,33 @@ class PlayerSpawnPacket implements PacketInterface
         $pkt = new Packet($data['data']);
 
         $playerId = $pkt->readByte();
-$spawnX   = $pkt->readInt16();
-$spawnY   = $pkt->readInt16();
-$respawn  = $pkt->readInt32();
-$context  = $pkt->readByte();
+        $spawnX   = $pkt->readInt16();
+        $spawnY   = $pkt->readInt16();
+        $respawn  = $pkt->readInt32();
+        $context  = $pkt->readByte();
 
-$player = $server->getPlayerBySocket($clientSocket);
-if (!$player) return;
+        $player = $server->getPlayerBySocket($clientSocket);
+        if (!$player) {
+            return;
+        }
 
-$world = $server->getWorld();
+        $world = $server->getWorld();
 
-if ($spawnX === 65535 || $spawnY === 65535) {
-    $spawnX = $world->spawnX;
-    $spawnY = $world->spawnY;
-}
+        if ($spawnX < 0 || $spawnY < 0 || $spawnX === 65535 || $spawnY === 65535) {
+            $spawnX = (int) $world->spawnX;
+            $spawnY = (int) $world->spawnY;
+        }
 
-$player->setPosition($spawnX, $spawnY);
-$player->setDead($respawn > 0);
+        $player->setPosition($spawnX, $spawnY);
+        $player->setDead($respawn > 0);
 
-Logger::log(
-    "debug",
-    "Spawn resolved: {$player->getUsername()} at ($spawnX,$spawnY)"
-);
+        Logger::log(
+            'debug',
+            "Spawn resolved: {$player->getUsername()} (pktSlot={$playerId}, ctx={$context}) at ({$spawnX},{$spawnY})"
+        );
 
-//CompleteConnectionAndSpawnPacket::send($clientSocket, $player, $server);
-FinishedConnectingToServerPacket::send($clientSocket, $server);
+        // Keep Packet 49 owned by Server::maybeSendSectionCompletion() unless your
+        // CompleteConnectionAndSpawnPacket does something distinct from slot-nudge 49.
+        FinishedConnectingToServerPacket::send($clientSocket, $server);
     }
 }

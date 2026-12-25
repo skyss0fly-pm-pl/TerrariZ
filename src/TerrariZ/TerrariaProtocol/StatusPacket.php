@@ -1,25 +1,24 @@
 <?php
 namespace TerrariZ\TerrariaProtocol;
 
-use TerrariZ\TerrariaProtocol\PacketInterface;
 use TerrariZ\Server;
-use TerrariZ\TerrariaProtocol\Packet;
-use TerrariZ\Utils\Logger;
 
-
-class StatusPacket
+final class StatusPacket
 {
+    public const ID = 9;
+
     public static function send(
         $client,
+        Server $server,
         int $statusMax,
         string $text,
-        Server $server,
-        int $flags = 1
+        int $flags = 0,
+        bool $flushNow = true
     ): void {
         $payload  = pack('V', $statusMax);
         $payload .= Packet::writeNetworkText($text);
-        $payload .= pack('C', $flags);
+        $payload .= pack('C', $flags & 0xFF);
 
-        Packet::writePacket($client, 9, $payload, $server);
+        Packet::writePacket($client, self::ID, $payload, $server, $flushNow);
     }
 }

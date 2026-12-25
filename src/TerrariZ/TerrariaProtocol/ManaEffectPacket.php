@@ -2,56 +2,66 @@
 
 namespace TerrariZ\TerrariaProtocol;
 
+use TerrariZ\Player\Player;
 use TerrariZ\Server;
 use TerrariZ\Utils\Logger;
-use TerrariZ\Player\Player;
 
-class ManaEffectPacket implements PacketInterface
+final class ManaEffectPacket implements PacketInterface
 {
+    public const ID = 43;
+
+    public static function getId(): int
+    {
+        return self::ID;
+    }
+
     public function handle(array $data, $clientSocket, Server $server): void
     {
-        $pkt = new Packet($data['data']);
+        $raw = (string) ($data['data'] ?? '');
+        if (strlen($raw) < 3) {
+            return;
+        }
+
+        $pkt = new Packet($raw);
 
         try {
             $playerId  = $pkt->readByte();
-            $manaDelta = $pkt->readInt16(); // can be positive or negative
+            $manaDelta = $pkt->readInt16();
 
-            // Authoritative player = socket owner
             $player = $server->getPlayerBySocket($clientSocket);
-
             if (!$player) {
-                Logger::log("debug", "ManaEffect from unknown socket (pid=$playerId)");
+                Logger::log('debug', "ManaEffect from unknown socket (pid={$playerId})");
                 return;
             }
 
-            Logger::log(
-                "debug",
-                "ManaEffect: Player {$player->getId()} ({$player->getUsername()}) delta=$manaDelta"
-            );
+            if ($server->isDebugEnabled) {
+                Logger::log(
+                    'debug',
+                    "ManaEffect: Player {$player->getId()} ({$player->getUsername()}) delta={$manaDelta}"
+                );
+            }
 
-            // Broadcast to others so they see the effect
             foreach ($server->getPlayers() as $other) {
                 if ($other !== $player) {
                     self::send($other, $player, $manaDelta, $server);
                 }
             }
-
-        } catch (\Exception $e) {
-            Logger::log("error", "Failed to parse ManaEffectPacket: " . $e->getMessage());
+        } catch (\Throwable $e) {
+            Logger::log('error', 'Failed to parse ManaEffectPacket: ' . $e->getMessage());
         }
     }
 
     public static function send(Player $target, Player $source, int $manaDelta, Server $server): void
     {
+        $sock = $server->getClientStream($target);
+        if (!is_resource($sock)) {
+            return;
+        }
+
         $payload =
-            chr($source->getId()) .
+            chr(($source->getId() ?? 0) & 0xFF) .
             Packet::writeInt16($manaDelta);
 
-        Packet::writePacket(
-            $server->getClientStream($target),
-            43,
-            $payload,
-            $server
-        );
+        Packet::writePacket($sock, self::ID, $payload, $server);
     }
 }

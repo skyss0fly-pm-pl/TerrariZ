@@ -1,0 +1,207 @@
+[2026-12-25 20:44:43] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:43] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:43] [debug] Payload bytes: 014014008000003e034733b3b14500000000cdcccc3e
+[2026-12-25 20:44:43] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:43] [error] PHP ERROR: Implicit conversion from float 5686.39990234375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:43] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:43] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:43] [debug] Payload bytes: 014014008000003e03470040b2450000000068666640
+[2026-12-25 20:44:43] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:43] [debug] RX sock=50 id=36 len=7
+[2026-12-25 20:44:43] [debug] Parsed packet ID: 36
+[2026-12-25 20:44:43] [debug] Payload bytes: 01000004000000
+[2026-12-25 20:44:43] [debug] Dispatching packet ID 36 (7 bytes)
+[2026-12-25 20:44:44] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:44] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:44] [debug] Payload bytes: 015014008000003e03475411bb4500000000f6282041
+[2026-12-25 20:44:44] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:44] [error] PHP ERROR: Implicit conversion from float 5986.166015625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:44] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:44] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:44] [debug] Payload bytes: 014014008000003e03472076bd4500000000783d4abf
+[2026-12-25 20:44:44] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:44] [error] PHP ERROR: Implicit conversion from float 6062.765625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:44] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:44] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:44] [debug] Payload bytes: 01401400c005003e03478b65c34500000000f6282041
+[2026-12-25 20:44:44] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:44] [error] PHP ERROR: Implicit conversion from float 6252.69287109375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:46] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:46] [debug] Payload bytes: 01441400c005003e03479fbad74500000000f6282041
+[2026-12-25 20:44:46] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 6903.32763671875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:46] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:46] [debug] Payload bytes: 01041400c005eb3d0347b30ad845e61da7bdf6282041
+[2026-12-25 20:44:46] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 33597.91796875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 6913.33740234375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:46] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:46] [debug] Payload bytes: 01001400c005980a03475bade245b0c836c0f6282041
+[2026-12-25 20:44:46] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 33546.59375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 7253.66943359375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:46] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:46] [debug] Payload bytes: 01081400c005d0fd0247bf3de445b2c816c0f6282041
+[2026-12-25 20:44:46] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 33533.8125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 7303.71826171875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:46] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:46] [debug] Payload bytes: 01481400c005bdfb0247d38de445f6c204c0f6282041
+[2026-12-25 20:44:46] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 33531.73828125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:46] [error] PHP ERROR: Implicit conversion from float 7313.72802734375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01401400c00538fa02474f7fea459441603ff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33530.21875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7503.91357421875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01441400c0053ffc02478b6feb45c674133ff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33532.24609375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7533.94287109375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01041400c0058afc02479fbfeb45acbb963ef6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33532.5390625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7543.95263671875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01001400c00548f002470761f14551ecafbff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33520.28125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7724.12841796875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01081400c005c9eb024757a1f2453a7279bff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33515.78515625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7764.16748046875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01481400c00518eb02476bf1f2454a5b31bff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33515.09375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7774.17724609375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01401400c00519f9024723d3f945a94ec03ff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33529.09765625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 7994.39208984375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01441400c005cdfb02474b73fa450fb5a63ff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33531.80078125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 8014.41162109375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:47] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:47] [debug] Payload bytes: 01041400c005d2fc02475fc3fa4597a9823ff6282041
+[2026-12-25 20:44:47] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 33532.8203125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:47] [error] PHP ERROR: Implicit conversion from float 8024.42138671875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:48] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:48] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:48] [debug] Payload bytes: 01141400c00518e40247dc120246a1bd01c0f6282041
+[2026-12-25 20:44:48] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:48] [error] PHP ERROR: Implicit conversion from float 33508.09375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:48] [error] PHP ERROR: Implicit conversion from float 8324.71484375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:48] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:48] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:48] [debug] Payload bytes: 01101400c00597970247b5dc0346d80249c0f38b5540
+[2026-12-25 20:44:48] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:48] [error] PHP ERROR: Implicit conversion from float 33431.58984375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:48] [error] PHP ERROR: Implicit conversion from float 8439.1767578125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:49] [debug] Payload bytes: 01181400c005376a02470d1d054606a53dbff38b5540
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 33386.21484375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 8519.2626953125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:49] [debug] Payload bytes: 01581400c005c1690247662a05462c1cebbef38b5540
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 33385.75390625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 8522.599609375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:49] [debug] Payload bytes: 01501400c005c5960247ea0a0746e76a2b40f38b5540
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 33430.76953125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 8642.728515625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:49] [debug] Payload bytes: 01521400c005599902474318074681042540f38b5540
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 33433.34765625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 8646.0654296875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:49] [debug] Payload bytes: 01561400c005d39b0247242607461b9e1e407c145e40
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 33435.82421875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 8649.53515625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=36 len=7
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 36
+[2026-12-25 20:44:49] [debug] Payload bytes: 01000008000000
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 36 (7 bytes)
+[2026-12-25 20:44:49] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:49] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:49] [debug] Payload bytes: 01161400c005059e02478e3407465f980c40059d6640
+[2026-12-25 20:44:49] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 33438.01953125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:49] [error] PHP ERROR: Implicit conversion from float 8653.138671875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:50] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:50] [debug] Payload bytes: 01061400c0057f96024780660946a32cc3bf6c3de240
+[2026-12-25 20:44:50] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 33430.49609375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 8793.625 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:50] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:50] [debug] Payload bytes: 01061400c005c382024760d10a46a8cf15c0f6282041
+[2026-12-25 20:44:50] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 33410.76171875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 8884.34375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:50] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:50] [debug] Payload bytes: 01061400c405007302479cc10b46422535c0f6282041
+[2026-12-25 20:44:50] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 8944.40234375 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:50] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:50] [debug] Payload bytes: 01041400c005453c024750920e46bdca41c0f6282041
+[2026-12-25 20:44:50] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 33340.26953125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:50] [error] PHP ERROR: Implicit conversion from float 9124.578125 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:51] [debug] RX sock=50 id=13 len=22
+[2026-12-25 20:44:51] [debug] Parsed packet ID: 13
+[2026-12-25 20:44:51] [debug] Payload bytes: 01001400c0058ed10147ae0b14461a9e3ec0f6282041
+[2026-12-25 20:44:51] [debug] Dispatching packet ID 13 (22 bytes)
+[2026-12-25 20:44:51] [error] PHP ERROR: Implicit conversion from float 33233.5546875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:51] [error] PHP ERROR: Implicit conversion from float 9474.919921875 to int loses precision (/home/skyss0fly/Desktop/devterrariz/TerrariZ/src/TerrariZ/Player/Player.php:188)
+[2026-12-25 20:44:52] [debug] RX sock=50 id=36 len=7
+[2026-12-25 20:44:52] [debug] Parsed packet ID: 36
+[2026-12-25 20:44:52] [debug] Payload bytes: 01000008000000
+[2026-12-25 20:44:52] [debug] Dispatching packet ID 36 (7 bytes)
+[2026-12-25 20:44:52] [debug] RX sock=50 id=16 len=5
+[2026-12-25 20:44:52] [debug] Parsed packet ID: 16
+[2026-12-25 20:44:52] [debug] Payload bytes: 0164006400
+[2026-12-25 20:44:52] [debug] Dispatching packet ID 16 (5 bytes)
+[2026-12-25 20:44:52] [debug] RX sock=50 id=40 len=3
+[2026-12-25 20:44:52] [debug] Parsed packet ID: 40
+[2026-12-25 20:44:52] [debug] Payload bytes: 01ffff
+[2026-12-25 20:44:52] [debug] Dispatching packet ID 40 (3 bytes)
+[2026-12-25 20:44:52] [error] No handler found for packet ID 40.
+
+

@@ -2,25 +2,40 @@
 
 namespace TerrariZ\TerrariaProtocol;
 
-use TerrariZ\Server;
 use TerrariZ\Player\Player;
+use TerrariZ\Server;
+use TerrariZ\Utils\Logger;
 
-class PlayerHPPacket implements PacketInterface
+final class PlayerHPPacket implements PacketInterface
 {
+    public const ID = 16;
+
+    public static function getId(): int
+    {
+        return self::ID;
+    }
+
     public function handle(array $data, $clientSocket, Server $server): void
     {
-        $pkt = new Packet($data['data']);
+        $raw = (string) ($data['data'] ?? '');
+        if (strlen($raw) < 5) {
+            return;
+        }
 
+        $pkt = new Packet($raw);
         $playerId = $pkt->readByte();
         $hp       = $pkt->readInt16();
         $maxHp    = $pkt->readInt16();
 
         $player = $server->getPlayerBySocket($clientSocket);
+        if (!$player) {
+            Logger::log('debug', "PlayerHP from unknown socket (pid={$playerId})");
+            return;
+        }
 
         $player->setCurrentHP($hp);
         $player->setMaxHP($maxHp);
 
-        // broadcast to others
         foreach ($server->getPlayers() as $other) {
             if ($other !== $player) {
                 self::send($other, $player, $server);
@@ -28,18 +43,35 @@ class PlayerHPPacket implements PacketInterface
         }
     }
 
+    public static function sendToSocket(
+        $clientSocket,
+        Server $server,
+        int $playerId,
+        int $hp,
+        int $maxHp,
+        bool $flushNow = true
+    ): void {
+        $payload =
+            chr($playerId & 0xFF) .
+            Packet::writeInt16($hp) .
+            Packet::writeInt16($maxHp);
+
+        Packet::writePacket($clientSocket, self::ID, $payload, $server, $flushNow);
+    }
+
     public static function send(Player $target, Player $source, Server $server): void
     {
-        $payload =
-            chr($source->getId()) .
-            Packet::writeInt16($source->getCurrentHP()) .
-            Packet::writeInt16($source->getMaxHP());
-
-        Packet::writePacket(
-            $server->getClientStream($target),
-            16,
-            $payload,
-            $server
+        $sock = $server->getClientStream($target);
+        if (!is_resource($sock)) {
+            return;
+        }
+        self::sendToSocket(
+            $sock,
+            $server,
+            (int) ($source->getId() ?? 0),
+            (int) $source->getCurrentHP(),
+            (int) $source->getMaxHP(),
+            true
         );
     }
 }

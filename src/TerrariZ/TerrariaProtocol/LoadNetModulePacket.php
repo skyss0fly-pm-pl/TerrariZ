@@ -7,22 +7,37 @@ use TerrariZ\Utils\Logger;
 class LoadNetModulePacket implements PacketInterface
 {
     public const PACKET_ID = 82;
+    public const ID = 82;
+
+    public static function getId(): int
+    {
+        return self::ID;
+    }
 
     public function handle(array $data, $clientSocket, Server $server): void
     {
-        $pkt = new Packet($data['data']);
-
-        $moduleId = $pkt->readUInt16();
-        $remaining = substr($data['data'], $pkt->getPos());
-
-        if ($server->isDebugEnabled) {
-            Logger::log(
-                "debug",
-                "NetModule {$moduleId} len=" . strlen($remaining)
-            );
+        $raw = (string) ($data['data'] ?? '');
+        if (strlen($raw) < 2) {
+            return;
         }
 
-        // Minimal behavior: ignore
-        // Later: handle modules (chat, pvp, etc.)
+        $pkt = new Packet($raw);
+
+        try {
+            $moduleId  = $pkt->readUInt16();
+            $remaining = substr($raw, $pkt->getPos());
+        } catch (\Throwable $e) {
+            Logger::log('debug', 'LoadNetModule parse error: ' . $e->getMessage());
+            return;
+        }
+
+        if ($server->isDebugEnabled) {
+            $extra = '';
+            if ($moduleId === 6 && strlen($remaining) >= 2) {
+                $powerId = unpack('v', substr($remaining, 0, 2))[1];
+                $extra = " powerId={$powerId}";
+            }
+            Logger::log('debug', "NetModule {$moduleId} len=" . strlen($remaining) . $extra);
+        }
     }
 }
