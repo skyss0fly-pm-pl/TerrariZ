@@ -44,38 +44,18 @@ final class EssentialTilesPacket implements PacketInterface
         $prioW = min(200, $width - $prioX);
         $prioH = min(150, $height - $prioY);
 
-        $ranges = [];
-        $frames = [];
+        // BISECT: 1 section only, uncompressed (compressed = false)
+        $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, false);
+        if ($firstFrame !== null) {
+            $server->enqueueClientWrite($clientSocket, $firstFrame, true);
+        }
 
-        $firstFrame = SendSectionPacket::encodeFrame($world, $prioX, $prioY, $prioW, $prioH, true);
-        $ranges[] = [
+        $ranges = [[
             intdiv($prioX, 200),
             intdiv($prioY, 150),
             intdiv($prioX + $prioW - 1, 200),
             intdiv($prioY + $prioH - 1, 150),
-        ];
-        $server->enqueueClientWrite($clientSocket, $firstFrame, true);
-
-        for ($x = 0; $x < $width; $x += 200) {
-            for ($y = 0; $y < $height; $y += 150) {
-                if ($x === $prioX && $y === $prioY) {
-                    continue;
-                }
-                $w = min(200, $width - $x);
-                $h = min(150, $height - $y);
-                $frames[] = SendSectionPacket::encodeFrame($world, $x, $y, $w, $h, true);
-                $ranges[] = [
-                    intdiv($x, 200),
-                    intdiv($y, 150),
-                    intdiv($x + $w - 1, 200),
-                    intdiv($y + $h - 1, 150),
-                ];
-            }
-        }
-
-        if ($frames !== []) {
-            $server->queueSectionFrames($clientSocket, $frames);
-        }
+        ]];
         $server->queueSectionFrames11($clientSocket, $ranges);
     }
 }
