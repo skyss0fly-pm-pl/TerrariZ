@@ -3,9 +3,6 @@ namespace TerrariZ\TerrariaProtocol;
 
 use TerrariZ\Server;
 use TerrariZ\Utils\Logger;
-use TerrariZ\TerrariaProtocol\StatusPacket;
-use TerrariZ\TerrariaProtocol\SendSectionPacket;
-
 
 class EssentialTilesPacket implements PacketInterface
 {
@@ -14,71 +11,52 @@ class EssentialTilesPacket implements PacketInterface
     public function handle(array $data, $clientSocket, Server $server): void
     {
         $pkt = new Packet($data['data']);
+        $player = $server->getPlayerBySocket($clientSocket);
+        if (!$player || $player->hasReceivedWorld()) {
+            return;
+        }
 
         try {
             $spawnX = $pkt->readInt32();
             $spawnY = $pkt->readInt32();
+            $player->setReceivedWorld(true);
 
-            if ($server->isDebugEnabled) {
-                Logger::log(
-                    "debug",
-                    "Client requested essential tiles at spawn ($spawnX, $spawnY)"
-                );
-            }
-$player = $server->getPlayerBySocket($clientSocket);
-if (!$player) return;
-
-if ($player->hasReceivedWorld()) {
-    return; // ignore repeated requests
-}
-
-$player->setReceivedWorld(true);
             $world = $server->getWorld();
-            $width  = $world->getWidth();
+            $width = $world->getWidth();
             $height = $world->getHeight();
 
-            // ---- STATUS ----
             $sectionsX = intdiv($width, 200);
             $sectionsY = intdiv($height, 150);
-            $statusMax = $sectionsX * $sectionsY;
+            StatusPacket::send($clientSocket, $sectionsX * $sectionsY, 'Receiving world data', $server);
 
-            StatusPacket::send(
-                $clientSocket,
-                $statusMax,
-                "Receiving world data",
-                $server
-            );
-
-            // ---- SPAWN TILE AREA (vanilla ~400×300) ----
+            // Priority 1: spawn area flushed right away
             SendSectionPacket::send(
                 $clientSocket,
                 $world,
-                $spawnX - 200,
-                $spawnY - 150,
+                max(0, $spawnX - 200),
+                max(0, $spawnY - 150),
                 400,
                 300,
-                $server
+                $server,
+                true,
+                true
             );
 
-            // ---- STREAM FULL WORLD SECTIONS ----
+            // Priority 2: queue remaining sections to stream across ticks
+            $frames = [];
             for ($sx = 0; $sx < $width; $sx += 200) {
                 for ($sy = 0; $sy < $height; $sy += 150) {
-                    SendSectionPacket::send(
-                        $clientSocket,
-                        $world,
-                        $sx,
-                        $sy,
-                        200,
-                        150,
-                        $server
-                    );
+                    $frames[] = SendSectionPacket::encodeFrame($world, $sx, $sy, 200, 150, true);
                 }
             }
+            $server->queueSectionFrames($clientSocket, $frames);
 
-           CompleteConnectionAndSpawnPacket::send($clientSocket, $player, $server);
-
+            if (!$server->isSpawnSent($clientSocket)) {
+                $server->markSpawnSent($clientSocket);
+                CompleteConnectionAndSpawnPacket::send($clientSocket, $player, $server);
+            }
         } catch (\Throwable $e) {
-            Logger::log("error", "Failed parsing Packet 8: " . $e->getMessage());
+            Logger::log('error', 'Failed parsing Packet 8: ' . $e->getMessage());
         }
     }
 }
